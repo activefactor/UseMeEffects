@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="スクロール進捗を示すプログレスバーの実装サンプル。Pure JS。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src 'self';">
+  <title>Scroll Progress Bar — Scroll Gallery — Web Effect Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../src/assets/css/base.css">
+  <link rel="stylesheet" href="../../../src/assets/css/layout.css">
+  <link rel="stylesheet" href="../../../src/assets/css/components.css">
+  <link rel="stylesheet" href="../../../src/assets/css/gallery.css">
+</head>
+<body>
+<div class="site-wrapper">
+  <header class="site-header" role="banner">
+    <div class="container"><div class="header-inner">
+      <a href="../../../index.html" class="logo"><span class="logo__mark" aria-hidden="true">W</span><span>Web Effect Gallery</span></a>
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <ul class="site-nav__list" role="list">
+          <li><a href="../../../gallery/header/index.html" class="nav-link">Header</a></li>
+          <li><a href="../../../gallery/button/index.html" class="nav-link">Button</a></li>
+          <li><a href="../../../gallery/footer/index.html" class="nav-link">Footer</a></li>
+          <li><a href="../../../gallery/scroll/index.html" class="nav-link">Scroll</a></li>
+          <li><a href="../../../gallery/loading/index.html" class="nav-link">Loading</a></li>
+          <li><a href="../../../gallery/background/index.html" class="nav-link">Background</a></li>
+          <li><a href="../../../gallery/video/index.html" class="nav-link">Video</a></li>
+        </ul>
+        <button class="hamburger" aria-label="メニューを開く" aria-expanded="false"><span class="hamburger__line" aria-hidden="true"></span><span class="hamburger__line" aria-hidden="true"></span><span class="hamburger__line" aria-hidden="true"></span></button>
+      </nav>
+    </div></div>
+  </header>
+  <main class="site-main" id="main-content">
+    <div class="container"><div class="sample-page">
+      <nav class="breadcrumb" aria-label="パンくずリスト">
+        <a href="../../../index.html" class="breadcrumb__item">Top</a><span class="breadcrumb__separator">/</span>
+        <a href="../index.html" class="breadcrumb__item">Scroll</a><span class="breadcrumb__separator">/</span>
+        <span class="breadcrumb__item breadcrumb__item--current">Scroll Progress Bar</span>
+      </nav>
+      <div class="sample-header">
+        <div class="sample-header__tags"><span class="tag tag--accent">JS</span><span class="tag">Progress</span><span class="tag">Accessibility</span><span class="tag">Pure JS</span></div>
+        <h1 class="sample-header__title">Scroll Progress Bar</h1>
+        <p class="sample-header__description">ページのスクロール進捗率をヘッダー下部のバーで表示。scrollY / (scrollHeight - innerHeight) で計算。role="progressbar" でアクセシビリティ対応。</p>
+      </div>
+      <div class="demo-section">
+        <p class="demo-section__label" aria-hidden="true">Live Preview</p>
+        <div class="demo-frame"><iframe src="preview.html" title="Scroll Progress Bar デモ" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+      </div>
+      <div class="code-section">
+        <h2 class="code-section__title">コード</h2>
+        <div class="code-tabs" data-tabs>
+          <div class="code-tabs__list" role="tablist">
+            <button class="code-tabs__btn is-active" role="tab" aria-selected="true" data-tab="html">HTML</button>
+            <button class="code-tabs__btn" role="tab" aria-selected="false" data-tab="css">CSS</button>
+            <button class="code-tabs__btn" role="tab" aria-selected="false" data-tab="js">JS</button>
+          </div>
+          <div class="code-tabs__panel is-active" data-panel="html">
+            <div class="code-block"><button class="code-copy-btn" type="button">コピー</button>
+<pre><code>&lt;!-- ヘッダー直下に配置 --&gt;
+&lt;div class="scroll-progress"
+     role="progressbar"
+     aria-valuemin="0"
+     aria-valuemax="100"
+     aria-valuenow="0"
+     aria-label="ページ読み取り進捗"&gt;
+  &lt;div class="scroll-progress__fill" id="progress-fill"&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+          </div>
+          <div class="code-tabs__panel" data-panel="css">
+            <div class="code-block"><button class="code-copy-btn" type="button">コピー</button>
+<pre><code>.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.06);
+  z-index: 9999;
+}
+
+.scroll-progress__fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(to right, #7c3aed, #06b6d4);
+  transition: width 0.1s linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress__fill { transition: none; }
+}</code></pre>
+            </div>
+          </div>
+          <div class="code-tabs__panel" data-panel="js">
+            <div class="code-block"><button class="code-copy-btn" type="button">コピー</button>
+<pre><code>(function () {
+  const bar  = document.querySelector('.scroll-progress');
+  const fill = document.getElementById('progress-fill');
+  if (!bar || !fill) return;
+
+  let ticking = false;
+
+  function update() {
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = scrollable > 0
+      ? Math.round((window.scrollY / scrollable) * 100)
+      : 0;
+    fill.style.width = pct + '%';
+    bar.setAttribute('aria-valuenow', pct);
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', function () {
+    if (!ticking) {
+      requestAnimationFrame(update);
+      ticking = true;
+    }
+  }, { passive: true });
+})();</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="library-section">
+        <h2 class="library-section__title"><span aria-hidden="true">📦</span> 使用ライブラリ</h2>
+        <p class="library-none">外部ライブラリ不要。Vanilla JS のみで動作します。</p>
+      </div>
+      <div class="install-section">
+        <h2 class="install-section__title">設置方法</h2>
+        <ol class="install-steps">
+          <li class="install-step"><div class="install-step__number" aria-hidden="true">1</div><div class="install-step__body"><p class="install-step__title">HTMLを &lt;body&gt; 直下か header 直後に配置する</p><p class="install-step__text"><code style="font-family:monospace;font-size:0.85em;color:#a78bfa;">position: fixed; top: 0;</code> にするので、ページ内のどこに書いても視覚的には同じです。</p></div></li>
+          <li class="install-step"><div class="install-step__number" aria-hidden="true">2</div><div class="install-step__body"><p class="install-step__title">CSSのグラデーションカラーを変更する</p><p class="install-step__text">ブランドカラーに合わせて <code style="font-family:monospace;font-size:0.85em;color:#a78bfa;">background</code> の色を変更してください。</p></div></li>
+          <li class="install-step"><div class="install-step__number" aria-hidden="true">3</div><div class="install-step__body"><p class="install-step__title">aria 属性を必ず設定する</p><p class="install-step__text"><code style="font-family:monospace;font-size:0.85em;color:#a78bfa;">role="progressbar"</code>、<code style="font-family:monospace;font-size:0.85em;color:#a78bfa;">aria-valuemin/max/now</code> を揃えることでスクリーンリーダー対応になります。</p></div></li>
+        </ol>
+      </div>
+      <nav class="sample-nav" aria-label="前後のエフェクト">
+        <a href="../02-parallax/index.html" class="sample-nav__link"><span class="sample-nav__label">← 前のエフェクト</span><span class="sample-nav__title">Parallax Scroll</span></a>
+        <a href="../index.html" class="sample-nav__link" style="text-align:right;"><span class="sample-nav__label">ギャラリーへ戻る</span><span class="sample-nav__title">Scroll Gallery</span></a>
+      </nav>
+    </div></div>
+  </main>
+  <footer class="site-footer" role="contentinfo"><div class="container"><div class="footer-inner">
+    <span class="footer-logo">Web Effect Gallery</span>
+    <nav class="footer-links"><a href="../../../index.html" class="footer-link">Top</a><a href="../index.html" class="footer-link">Scroll Gallery</a></nav>
+    <p class="footer-copy">&copy; <span class="js-year"></span> Web Effect Gallery.</p>
+  </div></div></footer>
+</div>
+<script src="../../../src/assets/js/main.js"></script>
+<script>
+  document.querySelectorAll('.js-year').forEach(function(el){ el.textContent = new Date().getFullYear(); });
+  document.querySelectorAll('[data-tabs]').forEach(function(tabs) {
+    const btns = tabs.querySelectorAll('.code-tabs__btn'), panels = tabs.querySelectorAll('.code-tabs__panel');
+    btns.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        const t = btn.getAttribute('data-tab');
+        btns.forEach(function(b){ b.classList.remove('is-active'); b.setAttribute('aria-selected','false'); });
+        panels.forEach(function(p){ p.classList.remove('is-active'); });
+        btn.classList.add('is-active'); btn.setAttribute('aria-selected','true');
+        tabs.querySelector('[data-panel="'+t+'"]').classList.add('is-active');
+      });
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preview: Fade In on Scroll</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, "Segoe UI", sans-serif; background: #0a0a18; color: #f0f0f0; }
+    .demo-hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 24px; gap: 16px; background: radial-gradient(ellipse 70% 60% at 50% 40%, rgba(124,58,237,0.15), transparent); }
+    .demo-hero h1 { font-size: clamp(22px,4vw,36px); font-weight: 800; letter-spacing: -0.03em; }
+    .demo-hero h1 span { background: linear-gradient(135deg, #a78bfa, #67e8f9); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .demo-hero p { font-size: 13px; color: rgba(255,255,255,0.4); }
+
+    .demo-section { padding: 60px 24px; max-width: 800px; margin: 0 auto; }
+    .demo-section-title { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #06b6d4; margin-bottom: 24px; }
+
+    /* ============================
+       Fade In on Scroll
+       .js-reveal: 初期は opacity:0 + translateY
+       .is-visible 付与で表示
+    */
+    .js-reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .js-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* カードグリッド */
+    .demo-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+    .demo-card {
+      padding: 20px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+    }
+    .demo-card__icon { font-size: 24px; margin-bottom: 10px; }
+    .demo-card__title { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+    .demo-card__desc { font-size: 11px; color: rgba(255,255,255,0.4); line-height: 1.6; }
+
+    /* テキストブロック */
+    .demo-text-block { padding: 24px; background: rgba(124,58,237,0.06); border: 1px solid rgba(124,58,237,0.15); border-radius: 12px; margin-bottom: 16px; }
+    .demo-text-block__title { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+    .demo-text-block__text { font-size: 12px; color: rgba(255,255,255,0.45); line-height: 1.7; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .js-reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-hero">
+    <h1>Fade In<br><span>on Scroll Demo</span></h1>
+    <p>下にスクロールすると要素がフェードインします</p>
+  </div>
+
+  <div class="demo-section">
+    <p class="demo-section-title js-reveal">Cards</p>
+    <div class="demo-cards">
+      <div class="demo-card js-reveal"><div class="demo-card__icon">✨</div><div class="demo-card__title">Effect 01</div><div class="demo-card__desc">IntersectionObserver で効率的に監視</div></div>
+      <div class="demo-card js-reveal" style="transition-delay:0.1s"><div class="demo-card__icon">🎨</div><div class="demo-card__title">Effect 02</div><div class="demo-card__desc">CSS transition で滑らかなアニメーション</div></div>
+      <div class="demo-card js-reveal" style="transition-delay:0.2s"><div class="demo-card__icon">⚡</div><div class="demo-card__title">Effect 03</div><div class="demo-card__desc">ライブラリ不要・Vanilla JS のみ</div></div>
+    </div>
+  </div>
+
+  <div class="demo-section">
+    <p class="demo-section-title js-reveal">Text Blocks</p>
+    <div class="demo-text-block js-reveal">
+      <div class="demo-text-block__title">Intersection Observer API</div>
+      <div class="demo-text-block__text">scroll イベントの代わりに IntersectionObserver を使うことで、メインスレッドへの負荷を大幅に削減できます。</div>
+    </div>
+    <div class="demo-text-block js-reveal" style="transition-delay:0.15s">
+      <div class="demo-text-block__title">prefers-reduced-motion 対応</div>
+      <div class="demo-text-block__text">アニメーション感度が高いユーザーのために、モーション軽減設定を検出してアニメーションをスキップします。</div>
+    </div>
+  </div>
+
+  <div class="demo-section" style="padding-bottom:80px">
+    <div class="demo-cards">
+      <div class="demo-card js-reveal"><div class="demo-card__icon">📱</div><div class="demo-card__title">Responsive</div><div class="demo-card__desc">あらゆるデバイスで動作</div></div>
+      <div class="demo-card js-reveal" style="transition-delay:0.1s"><div class="demo-card__icon">♿</div><div class="demo-card__title">Accessible</div><div class="demo-card__desc">アクセシビリティ配慮済み</div></div>
+      <div class="demo-card js-reveal" style="transition-delay:0.2s"><div class="demo-card__icon">🔒</div><div class="demo-card__title">Secure</div><div class="demo-card__desc">外部リソース不要</div></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const targets = document.querySelectorAll('.js-reveal');
+
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+      targets.forEach(function (el) { observer.observe(el); });
+    })();
+  </script>
+</body>
+</html>

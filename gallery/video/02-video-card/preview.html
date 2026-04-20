@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preview: Video Card</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: #0a0a18;
+      font-family: -apple-system, "Segoe UI", sans-serif;
+      color: #f0f0f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .video-card {
+      width: 240px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #111;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .video-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+    }
+
+    .video-card__thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16/9;
+      overflow: hidden;
+    }
+
+    /* サムネイル（動画の代わりにグラデーション） */
+    .video-card__bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #160730, #071424);
+      transition: opacity 0.3s ease;
+    }
+
+    .video-card__video-mock {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #1a0a3a 0%, #071424 50%, #0f0720 100%);
+      background-size: 300% 300%;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      animation: card-video 3s ease infinite;
+    }
+
+    .video-card:hover .video-card__bg { opacity: 0; }
+    .video-card:hover .video-card__video-mock { opacity: 1; }
+
+    @keyframes card-video {
+      0%, 100% { background-position: 0% 50%; }
+      50%       { background-position: 100% 50%; }
+    }
+
+    /* プレイボタン */
+    .video-card__play {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.3s ease;
+    }
+
+    .video-card__play-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(255,255,255,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .video-card:hover .video-card__play-btn {
+      background: rgba(124,58,237,0.5);
+      transform: scale(1.1);
+    }
+
+    /* 再生時間バッジ */
+    .video-card__duration {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #fff;
+      background: rgba(0,0,0,0.65);
+      padding: 2px 6px;
+      border-radius: 4px;
+      letter-spacing: 0.02em;
+    }
+
+    .video-card__body {
+      padding: 14px 16px;
+    }
+
+    .video-card__title {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: rgba(255,255,255,0.9);
+    }
+
+    .video-card__meta {
+      font-size: 11px;
+      color: rgba(255,255,255,0.35);
+    }
+
+    .demo-label {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 11px;
+      color: rgba(255,255,255,0.3);
+    }
+  </style>
+</head>
+<body>
+  <div class="video-card">
+    <div class="video-card__thumb">
+      <div class="video-card__bg"></div>
+      <div class="video-card__video-mock"></div>
+      <div class="video-card__play">
+        <div class="video-card__play-btn">▶</div>
+      </div>
+      <span class="video-card__duration">2:34</span>
+    </div>
+    <div class="video-card__body">
+      <p class="video-card__title">Video Title Here</p>
+      <p class="video-card__meta">Web Effect Gallery · 1.2K views</p>
+    </div>
+  </div>
+
+  <div class="video-card">
+    <div class="video-card__thumb">
+      <div class="video-card__bg" style="background:linear-gradient(135deg,#071424,#0f2030);"></div>
+      <div class="video-card__video-mock" style="animation-delay:-1.5s;"></div>
+      <div class="video-card__play">
+        <div class="video-card__play-btn">▶</div>
+      </div>
+      <span class="video-card__duration">4:12</span>
+    </div>
+    <div class="video-card__body">
+      <p class="video-card__title">Another Video</p>
+      <p class="video-card__meta">Web Effect Gallery · 890 views</p>
+    </div>
+  </div>
+
+  <p class="demo-label">ホバーで動画風アニメーションが再生</p>
+</body>
+</html>

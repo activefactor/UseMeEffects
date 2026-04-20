@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ホバーで液体が充填されるボタンエフェクトの実装サンプル。Pure CSS、::before 疑似要素。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src 'self';">
+  <title>Liquid Fill Button — Button Gallery — Web Effect Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../src/assets/css/base.css">
+  <link rel="stylesheet" href="../../../src/assets/css/layout.css">
+  <link rel="stylesheet" href="../../../src/assets/css/components.css">
+  <link rel="stylesheet" href="../../../src/assets/css/gallery.css">
+</head>
+<body>
+<div class="site-wrapper">
+  <header class="site-header" role="banner">
+    <div class="container"><div class="header-inner">
+      <a href="../../../index.html" class="logo" aria-label="Web Effect Gallery トップへ"><span class="logo__mark" aria-hidden="true">W</span><span>Web Effect Gallery</span></a>
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <ul class="site-nav__list" role="list">
+          <li><a href="../../../gallery/header/index.html" class="nav-link">Header</a></li>
+          <li><a href="../../../gallery/button/index.html" class="nav-link">Button</a></li>
+          <li><a href="../../../gallery/footer/index.html" class="nav-link">Footer</a></li>
+          <li><a href="../../../gallery/scroll/index.html" class="nav-link">Scroll</a></li>
+          <li><a href="../../../gallery/loading/index.html" class="nav-link">Loading</a></li>
+          <li><a href="../../../gallery/background/index.html" class="nav-link">Background</a></li>
+          <li><a href="../../../gallery/video/index.html" class="nav-link">Video</a></li>
+        </ul>
+        <button class="hamburger" aria-label="メニューを開く" aria-expanded="false"><span class="hamburger__line" aria-hidden="true"></span><span class="hamburger__line" aria-hidden="true"></span><span class="hamburger__line" aria-hidden="true"></span></button>
+      </nav>
+    </div></div>
+  </header>
+  <main class="site-main" id="main-content">
+    <div class="container"><div class="sample-page">
+      <nav class="breadcrumb" aria-label="パンくずリスト">
+        <a href="../../../index.html" class="breadcrumb__item">Top</a><span class="breadcrumb__separator">/</span>
+        <a href="../index.html" class="breadcrumb__item">Button</a><span class="breadcrumb__separator">/</span>
+        <span class="breadcrumb__item breadcrumb__item--current">Liquid Fill Button</span>
+      </nav>
+      <div class="sample-header">
+        <div class="sample-header__tags"><span class="tag tag--cyan">CSS</span><span class="tag">::before</span><span class="tag">Hover</span><span class="tag">Pure CSS</span></div>
+        <h1 class="sample-header__title">Liquid Fill Button</h1>
+        <p class="sample-header__description">
+          ホバーで液体が下から満ちるようなアニメーション。<code style="font-family:monospace;color:#67e8f9;">::before</code> 疑似要素の
+          <code style="font-family:monospace;color:#67e8f9;">height</code> を <code style="font-family:monospace;color:#67e8f9;">0%</code> から <code style="font-family:monospace;color:#67e8f9;">100%</code> に変化させるだけのシンプルな Pure CSS 実装。
+        </p>
+      </div>
+      <div class="demo-section">
+        <p class="demo-section__label" aria-hidden="true">Live Preview</p>
+        <div class="demo-frame"><iframe src="preview.html" title="Liquid Fill Button デモ" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+      </div>
+      <div class="code-section">
+        <h2 class="code-section__title">コード</h2>
+        <div class="code-tabs" data-tabs>
+          <div class="code-tabs__list" role="tablist">
+            <button class="code-tabs__btn is-active" role="tab" aria-selected="true" data-tab="html">HTML</button>
+            <button class="code-tabs__btn" role="tab" aria-selected="false" data-tab="css">CSS</button>
+          </div>
+          <div class="code-tabs__panel is-active" data-panel="html">
+            <div class="code-block"><button class="code-copy-btn" type="button">コピー</button>
+<pre><code>&lt;a href="#" class="btn-liquid"&gt;Get Started&lt;/a&gt;
+&lt;a href="#" class="btn-liquid btn-liquid--cyan"&gt;Learn More&lt;/a&gt;
+&lt;a href="#" class="btn-liquid btn-liquid--pill"&gt;Pill Shape&lt;/a&gt;</code></pre>
+            </div>
+          </div>
+          <div class="code-tabs__panel" data-panel="css">
+            <div class="code-block"><button class="code-copy-btn" type="button">コピー</button>
+<pre><code>.btn-liquid {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 36px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #c4b5fd;
+  border: 1.5px solid rgba(124, 58, 237, 0.55);
+  border-radius: 6px;
+  overflow: hidden;    /* 液体がはみ出さないように */
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.35s ease, border-color 0.35s ease;
+  isolation: isolate;  /* z-index コンテキストを分離 */
+}
+
+/* 液体レイヤー */
+.btn-liquid::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 0%;   /* 初期: 空 */
+  background: linear-gradient(to top, #7c3aed, rgba(124, 58, 237, 0.6));
+  transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: -1;
+}
+
+.btn-liquid:hover::before,
+.btn-liquid:focus-visible::before {
+  height: 100%; /* ホバー: 満杯 */
+}
+
+.btn-liquid:hover,
+.btn-liquid:focus-visible {
+  color: #fff;
+  border-color: #7c3aed;
+}
+
+/* シアン版 */
+.btn-liquid--cyan {
+  color: #67e8f9;
+  border-color: rgba(6, 182, 212, 0.5);
+}
+.btn-liquid--cyan::before {
+  background: linear-gradient(to top, #0891b2, rgba(6, 182, 212, 0.6));
+}
+.btn-liquid--cyan:hover { color: #fff; border-color: #06b6d4; }
+
+/* ピル形 */
+.btn-liquid--pill { border-radius: 999px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-liquid::before { transition: none; }
+  .btn-liquid { transition: none; }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="library-section">
+        <h2 class="library-section__title"><span aria-hidden="true">📦</span> 使用ライブラリ</h2>
+        <p class="library-none">外部ライブラリ不要。Pure CSS のみで動作します。</p>
+      </div>
+      <div class="install-section">
+        <h2 class="install-section__title">設置方法</h2>
+        <ol class="install-steps">
+          <li class="install-step"><div class="install-step__number" aria-hidden="true">1</div><div class="install-step__body"><p class="install-step__title">overflow: hidden を忘れずに</p><p class="install-step__text"><code style="font-family:monospace;font-size:0.85em;color:#67e8f9;">::before</code> の液体がボタンの外にはみ出さないよう、親要素に <code style="font-family:monospace;font-size:0.85em;color:#67e8f9;">overflow: hidden</code> が必須です。</p></div></li>
+          <li class="install-step"><div class="install-step__number" aria-hidden="true">2</div><div class="install-step__body"><p class="install-step__title">z-index の競合に注意</p><p class="install-step__text"><code style="font-family:monospace;font-size:0.85em;color:#67e8f9;">isolation: isolate</code> でスタッキングコンテキストを分離しています。テキストが液体の下に隠れる場合は <code style="font-family:monospace;font-size:0.85em;color:#67e8f9;">z-index</code> を調整してください。</p></div></li>
+          <li class="install-step"><div class="install-step__number" aria-hidden="true">3</div><div class="install-step__body"><p class="install-step__title">充填方向を変える</p><p class="install-step__text"><code style="font-family:monospace;font-size:0.85em;color:#67e8f9;">bottom: 0</code> を <code style="font-family:monospace;font-size:0.85em;color:#67e8f9;">top: 0</code> に変えると上から充填、<code style="font-family:monospace;font-size:0.85em;color:#67e8f9;">height</code> → <code style="font-family:monospace;font-size:0.85em;color:#67e8f9;">width</code> にすると横方向充填になります。</p></div></li>
+        </ol>
+      </div>
+      <nav class="sample-nav" aria-label="前後のエフェクト">
+        <a href="../02-magnetic/index.html" class="sample-nav__link"><span class="sample-nav__label">← 前のエフェクト</span><span class="sample-nav__title">Magnetic Button</span></a>
+        <a href="../index.html" class="sample-nav__link" style="text-align:right;"><span class="sample-nav__label">ギャラリーへ戻る</span><span class="sample-nav__title">Button Gallery</span></a>
+      </nav>
+    </div></div>
+  </main>
+  <footer class="site-footer" role="contentinfo"><div class="container"><div class="footer-inner">
+    <span class="footer-logo">Web Effect Gallery</span>
+    <nav class="footer-links" aria-label="フッターナビゲーション"><a href="../../../index.html" class="footer-link">Top</a><a href="../index.html" class="footer-link">Button Gallery</a></nav>
+    <p class="footer-copy">&copy; <span class="js-year"></span> Web Effect Gallery.</p>
+  </div></div></footer>
+</div>
+<script src="../../../src/assets/js/main.js"></script>
+<script>
+  document.querySelectorAll('.js-year').forEach(function(el){ el.textContent = new Date().getFullYear(); });
+  document.querySelectorAll('[data-tabs]').forEach(function(tabs) {
+    const btns = tabs.querySelectorAll('.code-tabs__btn');
+    const panels = tabs.querySelectorAll('.code-tabs__panel');
+    btns.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        const t = btn.getAttribute('data-tab');
+        btns.forEach(function(b){ b.classList.remove('is-active'); b.setAttribute('aria-selected','false'); });
+        panels.forEach(function(p){ p.classList.remove('is-active'); });
+        btn.classList.add('is-active'); btn.setAttribute('aria-selected','true');
+        tabs.querySelector('[data-panel="'+t+'"]').classList.add('is-active');
+      });
+    });
+  });
+</script>
+</body>
+</html>

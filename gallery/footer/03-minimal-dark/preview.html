@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preview: Minimal Dark Footer</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, "Segoe UI", sans-serif; background: #080808; color: #f0f0f0; min-height: 100vh; display: flex; flex-direction: column; }
+    .demo-main { flex: 1; padding: 60px 24px 40px; max-width: 800px; margin: 0 auto; width: 100%; display: flex; flex-direction: column; gap: 16px; justify-content: center; }
+    .demo-block { height: 12px; background: rgba(255,255,255,0.04); border-radius: 6px; }
+    .demo-hero { text-align: center; margin-bottom: 48px; }
+    .demo-hero h2 { font-size: 28px; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 8px; background: linear-gradient(135deg, #a78bfa, #67e8f9); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .demo-hero p { font-size: 13px; color: rgba(255,255,255,0.3); }
+
+    /* ============================
+       Minimal Dark Footer
+    */
+    .minimal-footer { margin-top: auto; }
+
+    .minimal-footer__glow-line {
+      height: 1px;
+      background: linear-gradient(to right, transparent 0%, #7c3aed 30%, #06b6d4 70%, transparent 100%);
+      opacity: 0.5;
+    }
+
+    .minimal-footer__body {
+      background: #080808;
+      padding: 28px 24px;
+    }
+
+    .minimal-footer__inner {
+      max-width: 800px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px;
+    }
+
+    .minimal-footer__logo { font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.35); }
+
+    .minimal-footer__nav { display: flex; gap: 20px; flex-wrap: wrap; }
+    .minimal-footer__nav-link { font-size: 12px; color: rgba(255,255,255,0.22); text-decoration: none; transition: color 0.15s; }
+    .minimal-footer__nav-link:hover { color: rgba(255,255,255,0.55); }
+
+    .minimal-footer__copy { font-size: 11px; color: rgba(255,255,255,0.15); }
+
+    /* Variant 2: centered */
+    .minimal-footer--centered .minimal-footer__inner {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="demo-main">
+    <div class="demo-hero">
+      <h2>Minimal Dark Footer</h2>
+      <p>グラデーションラインで区切るミニマルなフッター</p>
+    </div>
+    <div class="demo-block" style="width:85%"></div>
+    <div class="demo-block" style="width:70%"></div>
+    <div class="demo-block" style="width:60%"></div>
+  </main>
+
+  <footer class="minimal-footer" role="contentinfo">
+    <div class="minimal-footer__glow-line" aria-hidden="true"></div>
+    <div class="minimal-footer__body">
+      <div class="minimal-footer__inner">
+        <span class="minimal-footer__logo">Web Effect Gallery</span>
+        <nav class="minimal-footer__nav" aria-label="フッターナビゲーション">
+          <a href="#" class="minimal-footer__nav-link">Header</a>
+          <a href="#" class="minimal-footer__nav-link">Button</a>
+          <a href="#" class="minimal-footer__nav-link">Scroll</a>
+          <a href="#" class="minimal-footer__nav-link">GitHub</a>
+        </nav>
+        <p class="minimal-footer__copy">&copy; 2026 MIT License</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

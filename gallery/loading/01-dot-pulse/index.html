@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ドットが順番にパルスするローディングアニメーションの実装サンプル。Pure CSS。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src 'self';">
+  <title>Dot Pulse Loader — Loading Gallery — Web Effect Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../src/assets/css/base.css">
+  <link rel="stylesheet" href="../../../src/assets/css/layout.css">
+  <link rel="stylesheet" href="../../../src/assets/css/components.css">
+  <link rel="stylesheet" href="../../../src/assets/css/gallery.css">
+</head>
+<body>
+<div class="site-wrapper">
+  <header class="site-header" role="banner">
+    <div class="container"><div class="header-inner">
+      <a href="../../../index.html" class="logo"><span class="logo__mark" aria-hidden="true">W</span><span>Web Effect Gallery</span></a>
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <ul class="site-nav__list" role="list">
+          <li><a href="../../../gallery/header/index.html" class="nav-link">Header</a></li>
+          <li><a href="../../../gallery/button/index.html" class="nav-link">Button</a></li>
+          <li><a href="../../../gallery/footer/index.html" class="nav-link">Footer</a></li>
+          <li><a href="../../../gallery/scroll/index.html" class="nav-link">Scroll</a></li>
+          <li><a href="../../../gallery/loading/index.html" class="nav-link">Loading</a></li>
+          <li><a href="../../../gallery/background/index.html" class="nav-link">Background</a></li>
+          <li><a href="../../../gallery/video/index.html" class="nav-link">Video</a></li>
+        </ul>
+        <button class="hamburger" aria-label="メニューを開く" aria-expanded="false"><span class="hamburger__line" aria-hidden="true"></span><span class="hamburger__line" aria-hidden="true"></span><span class="hamburger__line" aria-hidden="true"></span></button>
+      </nav>
+    </div></div>
+  </header>
+  <main class="site-main" id="main-content">
+    <div class="container"><div class="sample-page">
+      <nav class="breadcrumb" aria-label="パンくずリスト">
+        <a href="../../../index.html" class="breadcrumb__item">Top</a><span class="breadcrumb__separator">/</span>
+        <a href="../index.html" class="breadcrumb__item">Loading</a><span class="breadcrumb__separator">/</span>
+        <span class="breadcrumb__item breadcrumb__item--current">Dot Pulse Loader</span>
+      </nav>
+      <div class="sample-header">
+        <div class="sample-header__tags"><span class="tag tag--cyan">CSS</span><span class="tag">Animation</span><span class="tag">Loader</span><span class="tag">Pure CSS</span></div>
+        <h1 class="sample-header__title">Dot Pulse Loader</h1>
+        <p class="sample-header__description">3つのドットが順番にスケール＆フェードするローディングインジケーター。animation-delay のずらしだけで実装。ボタン内や小さなスペースにも使いやすい。</p>
+      </div>
+      <div class="demo-section">
+        <p class="demo-section__label" aria-hidden="true">Live Preview</p>
+        <div class="demo-frame"><iframe src="preview.html" title="Dot Pulse Loader デモ" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+      </div>
+      <div class="code-section">
+        <h2 class="code-section__title">コード</h2>
+        <div class="code-tabs" data-tabs>
+          <div class="code-tabs__list" role="tablist">
+            <button class="code-tabs__btn is-active" role="tab" aria-selected="true" data-tab="html">HTML</button>
+            <button class="code-tabs__btn" role="tab" aria-selected="false" data-tab="css">CSS</button>
+          </div>
+          <div class="code-tabs__panel is-active" data-panel="html">
+            <div class="code-block"><button class="code-copy-btn" type="button">コピー</button>
+<pre><code>&lt;div class="dot-loader" role="status" aria-label="読み込み中"&gt;
+  &lt;span class="dot-loader__dot" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="dot-loader__dot" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="dot-loader__dot" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="sr-only"&gt;読み込み中...&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+          </div>
+          <div class="code-tabs__panel" data-panel="css">
+            <div class="code-block"><button class="code-copy-btn" type="button">コピー</button>
+<pre><code>.dot-loader {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.dot-loader__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7c3aed, #06b6d4);
+  animation: dot-pulse 1.2s ease-in-out infinite;
+}
+
+.dot-loader__dot:nth-child(2) { animation-delay: 0.2s; }
+.dot-loader__dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes dot-pulse {
+  0%, 80%, 100% {
+    transform: scale(0.6);
+    opacity: 0.4;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot-loader__dot { animation: none; opacity: 0.6; }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="library-section">
+        <h2 class="library-section__title"><span aria-hidden="true">📦</span> 使用ライブラリ</h2>
+        <p class="library-none">外部ライブラリ不要。Pure CSS のみで動作します。</p>
+      </div>
+      <div class="install-section">
+        <h2 class="install-section__title">設置方法</h2>
+        <ol class="install-steps">
+          <li class="install-step"><div class="install-step__number" aria-hidden="true">1</div><div class="install-step__body"><p class="install-step__title">HTMLをコピーして配置する</p><p class="install-step__text"><code style="font-family:monospace;font-size:0.85em;color:#67e8f9;">role="status"</code> と <code style="font-family:monospace;font-size:0.85em;color:#67e8f9;">.sr-only</code> テキストでスクリーンリーダー対応になります。</p></div></li>
+          <li class="install-step"><div class="install-step__number" aria-hidden="true">2</div><div class="install-step__body"><p class="install-step__title">ドットの色とサイズを変更する</p><p class="install-step__text">background のグラデーションカラーと width/height を変えてサイズ・色を調整します。</p></div></li>
+          <li class="install-step"><div class="install-step__number" aria-hidden="true">3</div><div class="install-step__body"><p class="install-step__title">ローディング完了後に非表示にする</p><p class="install-step__text">JSで <code style="font-family:monospace;font-size:0.85em;color:#67e8f9;">display: none</code> や <code style="font-family:monospace;font-size:0.85em;color:#67e8f9;">aria-hidden="true"</code> を切り替えて完了を通知します。</p></div></li>
+        </ol>
+      </div>
+      <nav class="sample-nav" aria-label="前後のエフェクト">
+        <div></div>
+        <a href="../02-morphing-shape/index.html" class="sample-nav__link" style="text-align:right;"><span class="sample-nav__label">次のエフェクト →</span><span class="sample-nav__title">Morphing Shape Loader</span></a>
+      </nav>
+    </div></div>
+  </main>
+  <footer class="site-footer" role="contentinfo"><div class="container"><div class="footer-inner">
+    <span class="footer-logo">Web Effect Gallery</span>
+    <nav class="footer-links"><a href="../../../index.html" class="footer-link">Top</a><a href="../index.html" class="footer-link">Loading Gallery</a></nav>
+    <p class="footer-copy">&copy; <span class="js-year"></span> Web Effect Gallery.</p>
+  </div></div></footer>
+</div>
+<script src="../../../src/assets/js/main.js"></script>
+<script>
+  document.querySelectorAll('.js-year').forEach(function(el){ el.textContent = new Date().getFullYear(); });
+  document.querySelectorAll('[data-tabs]').forEach(function(tabs) {
+    const btns = tabs.querySelectorAll('.code-tabs__btn'), panels = tabs.querySelectorAll('.code-tabs__panel');
+    btns.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        const t = btn.getAttribute('data-tab');
+        btns.forEach(function(b){ b.classList.remove('is-active'); b.setAttribute('aria-selected','false'); });
+        panels.forEach(function(p){ p.classList.remove('is-active'); });
+        btn.classList.add('is-active'); btn.setAttribute('aria-selected','true');
+        tabs.querySelector('[data-panel="'+t+'"]').classList.add('is-active');
+      });
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="フッターのデザイン・エフェクトギャラリー。ウェーブアニメーション・グリッドリンク・ミニマルダークなど。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src 'self';">
+  <title>Footer Gallery — Web Effect Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../src/assets/css/base.css">
+  <link rel="stylesheet" href="../../src/assets/css/layout.css">
+  <link rel="stylesheet" href="../../src/assets/css/components.css">
+  <link rel="stylesheet" href="../../src/assets/css/gallery.css">
+</head>
+<body>
+<div class="site-wrapper">
+  <header class="site-header" role="banner">
+    <div class="container"><div class="header-inner">
+      <a href="../../index.html" class="logo" aria-label="Web Effect Gallery トップへ"><span class="logo__mark" aria-hidden="true">W</span><span>Web Effect Gallery</span></a>
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <ul class="site-nav__list" role="list">
+          <li><a href="../../gallery/header/index.html" class="nav-link">Header</a></li>
+          <li><a href="../../gallery/button/index.html" class="nav-link">Button</a></li>
+          <li><a href="../../gallery/footer/index.html" class="nav-link">Footer</a></li>
+          <li><a href="../../gallery/scroll/index.html" class="nav-link">Scroll</a></li>
+          <li><a href="../../gallery/loading/index.html" class="nav-link">Loading</a></li>
+          <li><a href="../../gallery/background/index.html" class="nav-link">Background</a></li>
+          <li><a href="../../gallery/video/index.html" class="nav-link">Video</a></li>
+        </ul>
+        <button class="hamburger" aria-label="メニューを開く" aria-expanded="false"><span class="hamburger__line" aria-hidden="true"></span><span class="hamburger__line" aria-hidden="true"></span><span class="hamburger__line" aria-hidden="true"></span></button>
+      </nav>
+    </div></div>
+  </header>
+  <main class="site-main" id="main-content">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="パンくずリスト">
+        <a href="../../index.html" class="breadcrumb__item">Top</a><span class="breadcrumb__separator">/</span>
+        <span class="breadcrumb__item breadcrumb__item--current">Footer</span>
+      </nav>
+      <div class="gallery-page-header">
+        <p class="section__eyebrow">Footer Gallery</p>
+        <h1 class="section__title">フッターエフェクト</h1>
+        <p class="section__description">ウェーブアニメーション・グリッドリンク・ミニマルデザインなど、サイトの締めくくりを彩るフッター実装集。</p>
+      </div>
+      <ul class="effect-grid" role="list">
+        <li>
+          <article class="effect-card" data-reveal>
+            <div class="effect-card__preview" aria-hidden="true">
+              <div class="preview-wave-footer">
+                <div class="preview-wave-footer__content">
+                  <div class="preview-wave-footer__line" style="width:60%"></div>
+                  <div class="preview-wave-footer__line" style="width:40%"></div>
+                </div>
+                <div class="preview-wave-footer__wave">
+                  <svg viewBox="0 0 400 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0,20 C50,0 100,40 150,20 C200,0 250,40 300,20 C350,0 400,40 400,20 L400,40 L0,40 Z" fill="url(#wg)" opacity="0.8"/>
+                    <path d="M0,25 C60,5 120,45 180,25 C240,5 300,45 360,25 C380,18 400,28 400,25 L400,40 L0,40 Z" fill="url(#wg2)" opacity="0.5"/>
+                    <defs>
+                      <linearGradient id="wg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient>
+                      <linearGradient id="wg2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#5b21b6"/><stop offset="100%" stop-color="#0891b2"/></linearGradient>
+                    </defs>
+                  </svg>
+                </div>
+                <div class="preview-wave-footer__foot">
+                  <div class="preview-wave-footer__logo"></div>
+                  <div class="preview-wave-footer__links">
+                    <div class="preview-wave-footer__link"></div>
+                    <div class="preview-wave-footer__link"></div>
+                    <div class="preview-wave-footer__link"></div>
+                  </div>
+                </div>
+              </div>
+              <span class="effect-card__preview-label">CSS + SVG</span>
+            </div>
+            <div class="effect-card__body">
+              <div class="effect-card__tags"><span class="tag tag--accent">CSS</span><span class="tag">SVG</span><span class="tag">Animation</span></div>
+              <h2 class="effect-card__title">Wave Footer</h2>
+              <p class="effect-card__description">SVGウェーブアニメーションでコンテンツとフッターを区切るデザイン。グラデーション波がゆらゆらと動く。</p>
+              <div class="effect-card__footer">
+                <a href="01-wave-footer/index.html" class="effect-card__link">詳細を見る <span aria-hidden="true">→</span></a>
+                <span class="tag">ライブラリなし</span>
+              </div>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="effect-card" data-reveal>
+            <div class="effect-card__preview" aria-hidden="true">
+              <div class="preview-grid-footer">
+                <div class="preview-grid-footer__top"></div>
+                <div class="preview-grid-footer__body">
+                  <div class="preview-grid-footer__col">
+                    <div class="preview-grid-footer__heading" style="width:80%"></div>
+                    <div class="preview-grid-footer__item" style="width:70%"></div>
+                    <div class="preview-grid-footer__item" style="width:55%"></div>
+                    <div class="preview-grid-footer__item" style="width:65%"></div>
+                  </div>
+                  <div class="preview-grid-footer__col">
+                    <div class="preview-grid-footer__heading"></div>
+                    <div class="preview-grid-footer__item" style="width:80%"></div>
+                    <div class="preview-grid-footer__item" style="width:60%"></div>
+                  </div>
+                  <div class="preview-grid-footer__col">
+                    <div class="preview-grid-footer__heading"></div>
+                    <div class="preview-grid-footer__item" style="width:90%"></div>
+                    <div class="preview-grid-footer__item" style="width:70%"></div>
+                  </div>
+                  <div class="preview-grid-footer__col">
+                    <div class="preview-grid-footer__heading"></div>
+                    <div class="preview-grid-footer__item" style="width:75%"></div>
+                    <div class="preview-grid-footer__item" style="width:85%"></div>
+                  </div>
+                </div>
+                <div class="preview-grid-footer__bottom">
+                  <div class="preview-grid-footer__copy"></div>
+                  <div class="preview-grid-footer__copy" style="width:50px;"></div>
+                </div>
+              </div>
+              <span class="effect-card__preview-label">CSS</span>
+            </div>
+            <div class="effect-card__body">
+              <div class="effect-card__tags"><span class="tag tag--cyan">CSS</span><span class="tag">Grid</span><span class="tag">Layout</span></div>
+              <h2 class="effect-card__title">Grid Links Footer</h2>
+              <p class="effect-card__description">CSS Gridで複数カラムに整理されたリンク集フッター。サービスサイトやコーポレートサイトに最適。</p>
+              <div class="effect-card__footer">
+                <a href="02-grid-links/index.html" class="effect-card__link">詳細を見る <span aria-hidden="true">→</span></a>
+                <span class="tag">ライブラリなし</span>
+              </div>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="effect-card" data-reveal>
+            <div class="effect-card__preview" aria-hidden="true">
+              <div class="preview-minimal-footer">
+                <div class="preview-minimal-footer__content">
+                  <div class="preview-minimal-footer__line" style="width:60%"></div>
+                  <div class="preview-minimal-footer__line" style="width:40%"></div>
+                </div>
+                <div class="preview-minimal-footer__divider"></div>
+                <div class="preview-minimal-footer__foot">
+                  <div class="preview-minimal-footer__logo"></div>
+                  <div class="preview-minimal-footer__nav">
+                    <div class="preview-minimal-footer__nav-item"></div>
+                    <div class="preview-minimal-footer__nav-item"></div>
+                    <div class="preview-minimal-footer__nav-item"></div>
+                  </div>
+                </div>
+              </div>
+              <span class="effect-card__preview-label">CSS</span>
+            </div>
+            <div class="effect-card__body">
+              <div class="effect-card__tags"><span class="tag tag--accent">CSS</span><span class="tag">Minimal</span><span class="tag">Gradient</span></div>
+              <h2 class="effect-card__title">Minimal Dark Footer</h2>
+              <p class="effect-card__description">グラデーションラインで区切るミニマルなダークフッター。ポートフォリオやランディングページに最適。</p>
+              <div class="effect-card__footer">
+                <a href="03-minimal-dark/index.html" class="effect-card__link">詳細を見る <span aria-hidden="true">→</span></a>
+                <span class="tag">ライブラリなし</span>
+              </div>
+            </div>
+          </article>
+        </li>
+      </ul>
+    </div>
+  </main>
+  <footer class="site-footer" role="contentinfo"><div class="container"><div class="footer-inner">
+    <span class="footer-logo">Web Effect Gallery</span>
+    <nav class="footer-links"><a href="../../index.html" class="footer-link">Top</a></nav>
+    <p class="footer-copy">&copy; <span class="js-year"></span> Web Effect Gallery.</p>
+  </div></div></footer>
+</div>
+<script src="../../src/assets/js/main.js"></script>
+<script>document.querySelectorAll('.js-year').forEach(function(el){ el.textContent = new Date().getFullYear(); });</script>
+</body>
+</html>

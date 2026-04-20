@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preview: Morphing Shape Loader</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, "Segoe UI", sans-serif; background: #060614; color: #f0f0f0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 48px; padding: 40px 20px; }
+    .demo-label { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.2); }
+    .demo-group { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+    .demo-row { display: flex; gap: 40px; align-items: center; }
+
+    /* ============================
+       Morphing Shape Loader
+       border-radius の各コーナーを変化させて形状をモーフ。
+    */
+    .morph-loader {
+      width: 56px; height: 56px;
+      background: linear-gradient(135deg, #7c3aed, #06b6d4);
+      animation: morph 3s ease-in-out infinite;
+    }
+
+    @keyframes morph {
+      0%   { border-radius: 50%; transform: rotate(0deg) scale(1); }
+      25%  { border-radius: 0%; transform: rotate(90deg) scale(0.9); }
+      50%  { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; transform: rotate(180deg) scale(1.1); }
+      75%  { border-radius: 50% 50% 0% 0%; transform: rotate(270deg) scale(0.9); }
+      100% { border-radius: 50%; transform: rotate(360deg) scale(1); }
+    }
+
+    /* バリアント: アウトライン */
+    .morph-loader--outline {
+      background: transparent;
+      border: 3px solid #7c3aed;
+      box-shadow: 0 0 20px rgba(124,58,237,0.3);
+    }
+
+    /* バリアント: ピンク */
+    .morph-loader--pink {
+      background: linear-gradient(135deg, #f472b6, #7c3aed);
+    }
+
+    /* バリアント: 小 */
+    .morph-loader--sm { width: 32px; height: 32px; }
+
+    /* バリアント: 大 */
+    .morph-loader--lg { width: 80px; height: 80px; animation-duration: 4s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .morph-loader { animation: none; border-radius: 50%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-group">
+    <p class="demo-label">Gradient Fill</p>
+    <div class="morph-loader" role="status" aria-label="読み込み中"></div>
+  </div>
+
+  <div class="demo-group">
+    <p class="demo-label">Variants</p>
+    <div class="demo-row">
+      <div class="morph-loader morph-loader--sm" role="status" aria-label="読み込み中"></div>
+      <div class="morph-loader morph-loader--outline" role="status" aria-label="読み込み中"></div>
+      <div class="morph-loader morph-loader--pink" role="status" aria-label="読み込み中"></div>
+      <div class="morph-loader morph-loader--lg" role="status" aria-label="読み込み中"></div>
+    </div>
+  </div>
+</body>
+</html>

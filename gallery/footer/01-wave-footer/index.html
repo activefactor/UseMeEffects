@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SVGウェーブアニメーションのフッター実装サンプル。CSS + SVG。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src 'self';">
+  <title>Wave Footer — Footer Gallery — Web Effect Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../src/assets/css/base.css">
+  <link rel="stylesheet" href="../../../src/assets/css/layout.css">
+  <link rel="stylesheet" href="../../../src/assets/css/components.css">
+  <link rel="stylesheet" href="../../../src/assets/css/gallery.css">
+</head>
+<body>
+<div class="site-wrapper">
+  <header class="site-header" role="banner">
+    <div class="container"><div class="header-inner">
+      <a href="../../../index.html" class="logo"><span class="logo__mark" aria-hidden="true">W</span><span>Web Effect Gallery</span></a>
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <ul class="site-nav__list" role="list">
+          <li><a href="../../../gallery/header/index.html" class="nav-link">Header</a></li>
+          <li><a href="../../../gallery/button/index.html" class="nav-link">Button</a></li>
+          <li><a href="../../../gallery/footer/index.html" class="nav-link">Footer</a></li>
+          <li><a href="../../../gallery/scroll/index.html" class="nav-link">Scroll</a></li>
+          <li><a href="../../../gallery/loading/index.html" class="nav-link">Loading</a></li>
+          <li><a href="../../../gallery/background/index.html" class="nav-link">Background</a></li>
+          <li><a href="../../../gallery/video/index.html" class="nav-link">Video</a></li>
+        </ul>
+        <button class="hamburger" aria-label="メニューを開く" aria-expanded="false"><span class="hamburger__line" aria-hidden="true"></span><span class="hamburger__line" aria-hidden="true"></span><span class="hamburger__line" aria-hidden="true"></span></button>
+      </nav>
+    </div></div>
+  </header>
+  <main class="site-main" id="main-content">
+    <div class="container"><div class="sample-page">
+      <nav class="breadcrumb" aria-label="パンくずリスト">
+        <a href="../../../index.html" class="breadcrumb__item">Top</a><span class="breadcrumb__separator">/</span>
+        <a href="../index.html" class="breadcrumb__item">Footer</a><span class="breadcrumb__separator">/</span>
+        <span class="breadcrumb__item breadcrumb__item--current">Wave Footer</span>
+      </nav>
+      <div class="sample-header">
+        <div class="sample-header__tags"><span class="tag tag--accent">CSS</span><span class="tag">SVG</span><span class="tag">Animation</span><span class="tag">Pure CSS</span></div>
+        <h1 class="sample-header__title">Wave Footer</h1>
+        <p class="sample-header__description">SVGのパスを使ったウェーブ形状をCSSアニメーションで流すフッターデザイン。グラデーション付きの2層ウェーブで奥行きを表現。外部ライブラリ不要。</p>
+      </div>
+      <div class="demo-section">
+        <p class="demo-section__label" aria-hidden="true">Live Preview</p>
+        <div class="demo-frame"><iframe src="preview.html" title="Wave Footer デモ" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+      </div>
+      <div class="code-section">
+        <h2 class="code-section__title">コード</h2>
+        <div class="code-tabs" data-tabs>
+          <div class="code-tabs__list" role="tablist">
+            <button class="code-tabs__btn is-active" role="tab" aria-selected="true" data-tab="html">HTML</button>
+            <button class="code-tabs__btn" role="tab" aria-selected="false" data-tab="css">CSS</button>
+          </div>
+          <div class="code-tabs__panel is-active" data-panel="html">
+            <div class="code-block"><button class="code-copy-btn" type="button">コピー</button>
+<pre><code>&lt;footer class="wave-footer"&gt;
+  &lt;!-- ウェーブSVG --&gt;
+  &lt;div class="wave-footer__wave" aria-hidden="true"&gt;
+    &lt;svg class="wave-footer__wave-1"
+      viewBox="0 0 800 80"
+      preserveAspectRatio="none"
+      xmlns="http://www.w3.org/2000/svg"&gt;
+      &lt;path d="M0,40 C100,10 200,70 300,40
+               C400,10 500,70 600,40
+               C700,10 800,70 800,40
+               L800,80 L0,80 Z"
+        fill="url(#wave-gradient)"/&gt;
+      &lt;defs&gt;
+        &lt;linearGradient id="wave-gradient" x1="0" y1="0" x2="1" y2="0"&gt;
+          &lt;stop offset="0%" stop-color="#7c3aed"/&gt;
+          &lt;stop offset="100%" stop-color="#06b6d4"/&gt;
+        &lt;/linearGradient&gt;
+      &lt;/defs&gt;
+    &lt;/svg&gt;
+  &lt;/div&gt;
+
+  &lt;!-- フッター本体 --&gt;
+  &lt;div class="wave-footer__body"&gt;
+    &lt;div class="wave-footer__inner"&gt;
+      &lt;!-- コンテンツ --&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/footer&gt;</code></pre>
+            </div>
+          </div>
+          <div class="code-tabs__panel" data-panel="css">
+            <div class="code-block"><button class="code-copy-btn" type="button">コピー</button>
+<pre><code>.wave-footer__wave {
+  position: relative;
+  height: 80px;
+  overflow: hidden;
+  line-height: 0;
+}
+
+/* SVGを幅200%にして左から右へ流すことで
+   シームレスなループを実現 */
+.wave-footer__wave svg {
+  position: absolute;
+  bottom: 0;
+  width: 200%;
+  height: 100%;
+}
+
+.wave-footer__wave-1 {
+  animation: wave-move 6s linear infinite;
+}
+
+.wave-footer__wave-2 {
+  animation: wave-move 9s linear infinite reverse;
+  opacity: 0.6;
+}
+
+@keyframes wave-move {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.wave-footer__body {
+  background: linear-gradient(135deg, #160730, #071424);
+  padding: 40px 24px 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave-footer__wave-1,
+  .wave-footer__wave-2 { animation: none; }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="library-section">
+        <h2 class="library-section__title"><span aria-hidden="true">📦</span> 使用ライブラリ</h2>
+        <p class="library-none">外部ライブラリ不要。CSS + インラインSVG のみで動作します。</p>
+      </div>
+      <div class="install-section">
+        <h2 class="install-section__title">設置方法</h2>
+        <ol class="install-steps">
+          <li class="install-step"><div class="install-step__number" aria-hidden="true">1</div><div class="install-step__body"><p class="install-step__title">SVGのパスをカスタマイズする</p><p class="install-step__text">パス文字列の数値を変えることでウェーブの山・谷の高さを調整できます。<code style="font-family:monospace;font-size:0.85em;color:#a78bfa;">viewBox</code> の高さとパスの数値は合わせて調整してください。</p></div></li>
+          <li class="install-step"><div class="install-step__number" aria-hidden="true">2</div><div class="install-step__body"><p class="install-step__title">2層ウェーブで奥行きを出す</p><p class="install-step__text">同じ構造のSVGを2つ重ね、アニメーション速度と opacity を変えることで奥行き感が生まれます。</p></div></li>
+          <li class="install-step"><div class="install-step__number" aria-hidden="true">3</div><div class="install-step__body"><p class="install-step__title">グラデーションカラーを変更する</p><p class="install-step__text">SVG内の <code style="font-family:monospace;font-size:0.85em;color:#a78bfa;">linearGradient</code> の stop-color をサイトのブランドカラーに変更します。</p></div></li>
+        </ol>
+      </div>
+      <nav class="sample-nav" aria-label="前後のエフェクト">
+        <div></div>
+        <a href="../02-grid-links/index.html" class="sample-nav__link" style="text-align:right;"><span class="sample-nav__label">次のエフェクト →</span><span class="sample-nav__title">Grid Links Footer</span></a>
+      </nav>
+    </div></div>
+  </main>
+  <footer class="site-footer" role="contentinfo"><div class="container"><div class="footer-inner">
+    <span class="footer-logo">Web Effect Gallery</span>
+    <nav class="footer-links"><a href="../../../index.html" class="footer-link">Top</a><a href="../index.html" class="footer-link">Footer Gallery</a></nav>
+    <p class="footer-copy">&copy; <span class="js-year"></span> Web Effect Gallery.</p>
+  </div></div></footer>
+</div>
+<script src="../../../src/assets/js/main.js"></script>
+<script>
+  document.querySelectorAll('.js-year').forEach(function(el){ el.textContent = new Date().getFullYear(); });
+  document.querySelectorAll('[data-tabs]').forEach(function(tabs) {
+    const btns = tabs.querySelectorAll('.code-tabs__btn'), panels = tabs.querySelectorAll('.code-tabs__panel');
+    btns.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        const t = btn.getAttribute('data-tab');
+        btns.forEach(function(b){ b.classList.remove('is-active'); b.setAttribute('aria-selected','false'); });
+        panels.forEach(function(p){ p.classList.remove('is-active'); });
+        btn.classList.add('is-active'); btn.setAttribute('aria-selected','true');
+        tabs.querySelector('[data-panel="'+t+'"]').classList.add('is-active');
+      });
+    });
+  });
+</script>
+</body>
+</html>

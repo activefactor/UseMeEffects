@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preview: Scroll Progress Bar</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, "Segoe UI", sans-serif; background: #0a0a18; color: #f0f0f0; }
+
+    /* ============================
+       Scroll Progress Bar
+       JS で scroll 位置を読み取り width% を更新。
+    */
+    .progress-bar {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(to right, #7c3aed, #06b6d4);
+      z-index: 200;
+      border-radius: 0 2px 2px 0;
+      box-shadow: 0 0 10px rgba(124,58,237,0.6), 0 0 20px rgba(6,182,212,0.3);
+      transition: width 0.1s linear;
+    }
+
+    /* 読了率テキスト（オプション） */
+    .progress-pct {
+      position: fixed;
+      top: 10px;
+      right: 16px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: monospace;
+      color: rgba(255,255,255,0.35);
+      z-index: 201;
+    }
+
+    /* フェイクヘッダー */
+    .demo-header {
+      position: fixed; top: 0; left: 0; right: 0;
+      height: 52px;
+      background: rgba(10,10,24,0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      display: flex; align-items: center; padding: 0 20px;
+      font-weight: 700; font-size: 13px;
+      z-index: 100;
+    }
+
+    /* コンテンツ */
+    .demo-article {
+      padding-top: 68px;
+      max-width: 680px;
+      margin: 0 auto;
+      padding-inline: 24px;
+      padding-bottom: 80px;
+    }
+
+    .demo-article h1 { font-size: clamp(20px,3.5vw,32px); font-weight: 800; letter-spacing: -0.03em; margin: 32px 0 16px; background: linear-gradient(135deg,#a78bfa,#67e8f9); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .demo-article h2 { font-size: 16px; font-weight: 700; margin: 32px 0 12px; }
+    .demo-article p { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.8; margin-bottom: 16px; }
+    .demo-article .placeholder { height: 12px; background: rgba(255,255,255,0.05); border-radius: 6px; margin-bottom: 10px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .progress-bar { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- プログレスバー -->
+  <div class="progress-bar" id="progress-bar" role="progressbar" aria-label="スクロール進捗" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+  <div class="progress-pct" id="progress-pct" aria-hidden="true">0%</div>
+
+  <header class="demo-header">Web Effect Gallery — Scroll Progress Bar</header>
+
+  <article class="demo-article">
+    <h1>Scroll Progress Bar Demo</h1>
+    <p>ページ上部のカラーバーがスクロール量に応じて伸びます。読み物コンテンツや長い記事ページでよく使われます。</p>
+
+    <h2>実装のポイント</h2>
+    <p>スクロール可能な高さは <code style="font-family:monospace;color:#a78bfa;">document.documentElement.scrollHeight - window.innerHeight</code> で取得できます。現在のスクロール量をこれで割ることで進捗率（0〜1）が得られます。</p>
+    <div class="placeholder" style="width:85%"></div>
+    <div class="placeholder" style="width:70%"></div>
+
+    <h2>パフォーマンス</h2>
+    <p>scroll イベントに <code style="font-family:monospace;color:#a78bfa;">passive: true</code> を付与することで、スクロールのジャンク（引っかかり）を防ぎます。また <code style="font-family:monospace;color:#a78bfa;">width</code> の変更は CSS transition で滑らかに補間します。</p>
+    <div class="placeholder" style="width:90%"></div>
+    <div class="placeholder" style="width:65%"></div>
+    <div class="placeholder" style="width:80%"></div>
+
+    <h2>アクセシビリティ</h2>
+    <p>プログレスバーには <code style="font-family:monospace;color:#a78bfa;">role="progressbar"</code> と <code style="font-family:monospace;color:#a78bfa;">aria-valuenow</code> を付与してスクリーンリーダーに伝えます。</p>
+    <div class="placeholder" style="width:75%"></div>
+    <div class="placeholder" style="width:55%"></div>
+
+    <h2>カスタマイズ</h2>
+    <p>バーの高さ（height）、グラデーションの色、box-shadow のグロウ強度を変更することで様々なスタイルにアレンジできます。トップに固定する以外に、ページ内特定コンテナに対して相対進捗を示すことも可能です。</p>
+    <div class="placeholder" style="width:88%"></div>
+    <div class="placeholder" style="width:72%"></div>
+    <div class="placeholder" style="width:60%"></div>
+
+    <h2>まとめ</h2>
+    <p>Scroll Progress Bar は数十行のコードで実装でき、ユーザーのエンゲージメント向上に貢献します。ここまでスクロールしていただければ、バーが満杯になっているはずです。</p>
+  </article>
+
+  <script>
+    (function () {
+      const bar = document.getElementById('progress-bar');
+      const pct = document.getElementById('progress-pct');
+
+      function onScroll() {
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+        const rounded = Math.round(progress);
+        bar.style.width = rounded + '%';
+        bar.setAttribute('aria-valuenow', rounded);
+        if (pct) pct.textContent = rounded + '%';
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
+</body>
+</html>

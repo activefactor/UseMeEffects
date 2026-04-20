@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preview: Noise Texture</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { min-height: 100vh; overflow: hidden; font-family: -apple-system, "Segoe UI", sans-serif; color: #f0f0f0; }
+
+    .noise-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background: linear-gradient(135deg, #0f0720, #071424);
+    }
+
+    /* SVG feTurbulence ノイズを data URI で background-image に使用 */
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      opacity: 0.06;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+      pointer-events: none;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      padding: 40px 24px;
+    }
+
+    h1 {
+      font-size: clamp(22px, 4vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #a78bfa, #67e8f9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    p { font-size: 13px; color: rgba(255,255,255,0.4); text-align: center; }
+
+    .cards {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .card {
+      width: 160px;
+      padding: 20px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(8px);
+      text-align: center;
+    }
+
+    .card__icon {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .card__label {
+      font-size: 12px;
+      color: rgba(255,255,255,0.5);
+    }
+  </style>
+</head>
+<body>
+  <div class="noise-bg" aria-hidden="true"></div>
+  <div class="noise-overlay" aria-hidden="true"></div>
+  <div class="content">
+    <h1>Noise Texture</h1>
+    <p>SVG feTurbulence フィルターでグレインテクスチャを追加</p>
+    <div class="cards">
+      <div class="card">
+        <div class="card__icon">✦</div>
+        <div class="card__label">Grain Effect</div>
+      </div>
+      <div class="card">
+        <div class="card__icon">◈</div>
+        <div class="card__label">Film Look</div>
+      </div>
+      <div class="card">
+        <div class="card__icon">⬡</div>
+        <div class="card__label">Texture Layer</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

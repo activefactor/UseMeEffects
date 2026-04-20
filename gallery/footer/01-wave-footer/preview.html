@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preview: Wave Footer</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, "Segoe UI", sans-serif; background: #0d0d1a; color: #f0f0f0; min-height: 100vh; display: flex; flex-direction: column; }
+    .demo-main { flex: 1; padding: 40px 24px 0; max-width: 900px; margin: 0 auto; width: 100%; display: flex; flex-direction: column; gap: 16px; }
+    .demo-content-block { height: 14px; background: rgba(255,255,255,0.05); border-radius: 7px; }
+    .demo-section-title { height: 20px; width: 40%; background: rgba(255,255,255,0.08); border-radius: 5px; margin-bottom: 12px; }
+    .demo-section { margin-bottom: 32px; }
+
+    /* ============================
+       Wave Footer
+    */
+    .wave-footer { margin-top: auto; }
+
+    .wave-footer__wave {
+      position: relative;
+      height: 80px;
+      overflow: hidden;
+      line-height: 0;
+    }
+
+    .wave-footer__wave svg {
+      position: absolute;
+      bottom: 0;
+      width: 200%;
+      height: 100%;
+    }
+
+    .wave-footer__wave-1 { animation: wave-move1 6s linear infinite; }
+    .wave-footer__wave-2 { animation: wave-move2 9s linear infinite reverse; opacity: 0.6; }
+
+    @keyframes wave-move1 { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @keyframes wave-move2 { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    .wave-footer__body {
+      background: linear-gradient(135deg, #160730, #071424);
+      padding: 40px 24px 20px;
+    }
+
+    .wave-footer__inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 32px;
+    }
+
+    .wave-footer__brand { display: flex; flex-direction: column; gap: 12px; }
+
+    .wave-footer__logo {
+      display: flex; align-items: center; gap: 8px;
+      font-weight: 800; font-size: 16px; color: #fff;
+    }
+
+    .wave-footer__logo-mark {
+      width: 28px; height: 28px;
+      background: linear-gradient(135deg, #7c3aed, #06b6d4);
+      border-radius: 7px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 900;
+    }
+
+    .wave-footer__tagline { font-size: 12px; color: rgba(255,255,255,0.4); line-height: 1.6; max-width: 220px; }
+
+    .wave-footer__col-title { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 12px; }
+
+    .wave-footer__col-links { display: flex; flex-direction: column; gap: 8px; }
+
+    .wave-footer__link { font-size: 13px; color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.15s; }
+    .wave-footer__link:hover { color: #fff; }
+
+    .wave-footer__bottom {
+      max-width: 900px; margin: 0 auto;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 20px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+    }
+
+    .wave-footer__copy { font-size: 11px; color: rgba(255,255,255,0.25); }
+
+    .wave-footer__social { display: flex; gap: 12px; }
+    .wave-footer__social-link {
+      width: 32px; height: 32px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; color: rgba(255,255,255,0.4);
+      text-decoration: none;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .wave-footer__social-link:hover { border-color: rgba(124,58,237,0.5); color: #a78bfa; }
+
+    @media (max-width: 600px) {
+      .wave-footer__inner { grid-template-columns: 1fr; gap: 24px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .wave-footer__wave-1, .wave-footer__wave-2 { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="demo-main">
+    <div class="demo-section"><div class="demo-section-title"></div>
+      <div class="demo-content-block" style="width:90%"></div>
+      <div class="demo-content-block" style="width:70%;margin-top:8px"></div>
+      <div class="demo-content-block" style="width:80%;margin-top:8px"></div>
+    </div>
+    <div class="demo-section"><div class="demo-section-title"></div>
+      <div class="demo-content-block" style="width:100%"></div>
+      <div class="demo-content-block" style="width:85%;margin-top:8px"></div>
+    </div>
+  </main>
+
+  <footer class="wave-footer" role="contentinfo">
+    <div class="wave-footer__wave" aria-hidden="true">
+      <svg class="wave-footer__wave-1" viewBox="0 0 800 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,40 C100,10 200,70 300,40 C400,10 500,70 600,40 C700,10 800,70 800,40 L800,80 L0,80 Z" fill="url(#wg1)"/>
+        <defs><linearGradient id="wg1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs>
+      </svg>
+      <svg class="wave-footer__wave-2" viewBox="0 0 800 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" style="position:absolute;bottom:0;width:200%;">
+        <path d="M0,50 C120,20 240,80 360,50 C480,20 600,80 720,50 C760,36 800,56 800,50 L800,80 L0,80 Z" fill="url(#wg2)" opacity="0.7"/>
+        <defs><linearGradient id="wg2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#5b21b6"/><stop offset="100%" stop-color="#0891b2"/></linearGradient></defs>
+      </svg>
+    </div>
+    <div class="wave-footer__body">
+      <div class="wave-footer__inner">
+        <div class="wave-footer__brand">
+          <div class="wave-footer__logo"><div class="wave-footer__logo-mark">W</div>Web Effect Gallery</div>
+          <p class="wave-footer__tagline">使いたくなるエフェクトがここにある。Webパーツのインスピレーションを手に入れよう。</p>
+        </div>
+        <div>
+          <p class="wave-footer__col-title">Gallery</p>
+          <div class="wave-footer__col-links">
+            <a href="#" class="wave-footer__link">Header</a>
+            <a href="#" class="wave-footer__link">Button</a>
+            <a href="#" class="wave-footer__link">Footer</a>
+            <a href="#" class="wave-footer__link">Scroll</a>
+          </div>
+        </div>
+        <div>
+          <p class="wave-footer__col-title">More</p>
+          <div class="wave-footer__col-links">
+            <a href="#" class="wave-footer__link">Loading</a>
+            <a href="#" class="wave-footer__link">Background</a>
+            <a href="#" class="wave-footer__link">Video</a>
+          </div>
+        </div>
+      </div>
+      <div class="wave-footer__bottom">
+        <p class="wave-footer__copy">&copy; 2026 Web Effect Gallery. MIT License.</p>
+        <div class="wave-footer__social">
+          <a href="#" class="wave-footer__social-link" aria-label="GitHub">⭐</a>
+          <a href="#" class="wave-footer__social-link" aria-label="Twitter">✕</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

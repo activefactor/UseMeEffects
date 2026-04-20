@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preview: Video Overlay</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: #050510;
+      font-family: -apple-system, "Segoe UI", sans-serif;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 24px;
+    }
+
+    .video-overlay {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      aspect-ratio: 16/9;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #0a0a18;
+    }
+
+    /* 動画代替アニメーション */
+    .video-overlay__video-mock {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #160730 0%, #071424 50%, #0f2030 100%);
+      background-size: 300% 300%;
+      animation: mock-vid 6s ease infinite;
+    }
+
+    @keyframes mock-vid {
+      0%, 100% { background-position: 0% 0%; }
+      50%       { background-position: 100% 100%; }
+    }
+
+    /* ダークオーバーレイ */
+    .video-overlay__dark {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,0) 40%,
+        rgba(0,0,0,0.75) 100%
+      );
+    }
+
+    /* LIVEバッジ */
+    .video-overlay__badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: #ef4444;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      padding: 4px 10px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .video-overlay__badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #fff;
+      animation: blink 1.2s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.3; }
+    }
+
+    /* 時間表示 */
+    .video-overlay__time {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.7);
+      font-family: monospace;
+    }
+
+    /* 下部情報パネル（glassmorphism） */
+    .video-overlay__panel {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 20px 18px 18px;
+      background: rgba(0,0,0,0.35);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .video-overlay__title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .video-overlay__meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .video-overlay__channel {
+      font-size: 12px;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .video-overlay__actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .video-overlay__btn {
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+    }
+
+    .video-overlay__btn--primary {
+      background: linear-gradient(135deg, #7c3aed, #06b6d4);
+      color: #fff;
+    }
+
+    .video-overlay__btn--ghost {
+      background: rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.7);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .video-overlay__video-mock { animation: none; }
+      .video-overlay__badge::before { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="video-overlay">
+    <div class="video-overlay__video-mock" aria-hidden="true"></div>
+    <div class="video-overlay__dark" aria-hidden="true"></div>
+
+    <div class="video-overlay__badge" role="status">LIVE</div>
+    <p class="video-overlay__time" aria-label="再生時間">1:24:08</p>
+
+    <div class="video-overlay__panel">
+      <p class="video-overlay__title">Web Effect Gallery ライブ配信</p>
+      <div class="video-overlay__meta">
+        <span class="video-overlay__channel">@webeffectgallery · 2.4K 視聴中</span>
+        <div class="video-overlay__actions">
+          <button class="video-overlay__btn video-overlay__btn--ghost" type="button">♡</button>
+          <button class="video-overlay__btn video-overlay__btn--primary" type="button">フォロー</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

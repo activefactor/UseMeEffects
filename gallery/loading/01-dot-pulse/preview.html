@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preview: Dot Pulse Loader</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, "Segoe UI", sans-serif; background: #060614; color: #f0f0f0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 48px; padding: 40px 20px; }
+    .demo-label { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.2); }
+    .demo-group { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+
+    /* ============================
+       Dot Pulse Loader — パターン1: 基本
+    */
+    .dot-loader {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot-loader__dot {
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: #7c3aed;
+      animation: dot-pulse 1.4s ease-in-out infinite;
+    }
+
+    .dot-loader__dot:nth-child(1) { animation-delay: 0s; }
+    .dot-loader__dot:nth-child(2) { animation-delay: 0.2s; }
+    .dot-loader__dot:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes dot-pulse {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+      40%            { transform: scale(1.2); opacity: 1; }
+    }
+
+    /* パターン2: シアン */
+    .dot-loader--cyan .dot-loader__dot { background: #06b6d4; }
+
+    /* パターン3: 大きいサイズ */
+    .dot-loader--lg .dot-loader__dot { width: 18px; height: 18px; gap: 12px; }
+    .dot-loader--lg { gap: 12px; }
+
+    /* パターン4: ボタン内ローダー */
+    .btn-loading {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 12px 28px;
+      background: #7c3aed;
+      border-radius: 8px;
+      font-size: 13px; font-weight: 700; color: #fff;
+      border: none; cursor: default;
+    }
+
+    .btn-loading .dot-loader__dot { width: 6px; height: 6px; background: rgba(255,255,255,0.7); }
+    .btn-loading .dot-loader { gap: 4px; }
+
+    /* パターン5: 横に流れる */
+    .dot-loader--bounce .dot-loader__dot {
+      animation: dot-bounce 1.4s ease-in-out infinite;
+    }
+    .dot-loader--bounce .dot-loader__dot:nth-child(2) { animation-delay: 0.15s; }
+    .dot-loader--bounce .dot-loader__dot:nth-child(3) { animation-delay: 0.3s; }
+
+    @keyframes dot-bounce {
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.5; }
+      40%            { transform: translateY(-10px); opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .dot-loader__dot { animation: none; opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-group">
+    <p class="demo-label">Basic Pulse</p>
+    <div class="dot-loader" role="status" aria-label="読み込み中">
+      <div class="dot-loader__dot"></div>
+      <div class="dot-loader__dot"></div>
+      <div class="dot-loader__dot"></div>
+    </div>
+  </div>
+
+  <div class="demo-group">
+    <p class="demo-label">Cyan Variant</p>
+    <div class="dot-loader dot-loader--cyan" role="status" aria-label="読み込み中">
+      <div class="dot-loader__dot"></div>
+      <div class="dot-loader__dot"></div>
+      <div class="dot-loader__dot"></div>
+    </div>
+  </div>
+
+  <div class="demo-group">
+    <p class="demo-label">Bounce</p>
+    <div class="dot-loader dot-loader--bounce" role="status" aria-label="読み込み中">
+      <div class="dot-loader__dot"></div>
+      <div class="dot-loader__dot"></div>
+      <div class="dot-loader__dot"></div>
+    </div>
+  </div>
+
+  <div class="demo-group">
+    <p class="demo-label">In Button</p>
+    <button class="btn-loading" aria-label="読み込み中" disabled>
+      <div class="dot-loader" aria-hidden="true">
+        <div class="dot-loader__dot"></div>
+        <div class="dot-loader__dot"></div>
+        <div class="dot-loader__dot"></div>
+      </div>
+      Loading
+    </button>
+  </div>
+</body>
+</html>

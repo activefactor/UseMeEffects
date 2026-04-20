@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preview: Split Header</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, "Segoe UI", sans-serif;
+      background: #111;
+      color: #f0f0f0;
+    }
+
+    /* ============================
+       Split Header
+       ============================
+       ロゴ側とナビ側を分割。
+       ::after 疑似要素で斜めの境界線。
+       純粋なCSS + Flexbox のみ。
+    */
+    .demo-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      height: 64px;
+      display: flex;
+    }
+
+    /* ロゴ側（カラー） */
+    .demo-header__brand {
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      background: linear-gradient(135deg, #6d28d9, #7c3aed);
+      /* 斜めカット */
+      clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 100%, 0 100%);
+      padding-right: 44px; /* clip分の余白 */
+      min-width: 220px;
+      z-index: 2;
+    }
+
+    .demo-header__logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+    }
+
+    .demo-header__logo-mark {
+      width: 28px;
+      height: 28px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    /* ナビ側（ダーク） */
+    .demo-header__nav-area {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      background: #1c1c1c;
+      border-bottom: 1px solid #2a2a2a;
+    }
+
+    .demo-header__nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: auto;
+    }
+
+    .demo-header__nav a {
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(240, 240, 240, 0.55);
+      padding: 6px 12px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: color 0.15s, background 0.15s;
+    }
+
+    .demo-header__nav a:hover {
+      color: #f0f0f0;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .demo-header__nav-cta {
+      margin-left: 6px;
+      font-size: 12px !important;
+      font-weight: 700 !important;
+      color: #fff !important;
+      padding: 7px 16px !important;
+      background: linear-gradient(135deg, #7c3aed, #5b21b6);
+      border-radius: 7px !important;
+      transition: opacity 0.15s !important;
+    }
+
+    .demo-header__nav-cta:hover {
+      opacity: 0.85;
+      background: linear-gradient(135deg, #7c3aed, #5b21b6) !important;
+    }
+
+    /* メインコンテンツ */
+    .demo-main {
+      padding-top: 64px;
+    }
+
+    /* ヒーロー */
+    .demo-hero {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* 左：カラーカラム */
+    .demo-hero__left {
+      width: 220px;
+      flex-shrink: 0;
+      background: linear-gradient(180deg, #4c1d95 0%, #2e1065 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 40px 24px;
+      gap: 16px;
+    }
+
+    .demo-hero__left-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+    }
+
+    .demo-hero__left-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.75);
+      padding: 8px 10px;
+      border-radius: 8px;
+      width: 100%;
+      cursor: default;
+      transition: background 0.15s;
+    }
+
+    .demo-hero__left-item:hover {
+      background: rgba(255,255,255,0.08);
+    }
+
+    .demo-hero__left-item--active {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+    }
+
+    .demo-hero__left-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.3);
+      flex-shrink: 0;
+    }
+
+    .demo-hero__left-dot--active {
+      background: #a78bfa;
+    }
+
+    /* 右：コンテンツ */
+    .demo-hero__right {
+      flex: 1;
+      padding: 48px 48px;
+      background: #111;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .demo-hero__right h1 {
+      font-size: clamp(24px, 3.5vw, 42px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .demo-hero__right h1 span {
+      background: linear-gradient(135deg, #a78bfa, #67e8f9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .demo-hero__right p {
+      font-size: 14px;
+      color: rgba(240,240,240,0.45);
+      line-height: 1.7;
+      max-width: 380px;
+      margin-bottom: 28px;
+    }
+
+    .demo-hero__right-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      padding: 10px 22px;
+      background: linear-gradient(135deg, #7c3aed, #5b21b6);
+      border-radius: 8px;
+      text-decoration: none;
+      align-self: flex-start;
+      transition: opacity 0.15s;
+    }
+
+    .demo-hero__right-btn:hover { opacity: 0.85; }
+
+    @media (max-width: 600px) {
+      .demo-hero { flex-direction: column; }
+      .demo-header__brand { min-width: 160px; }
+      .demo-hero__left { width: 100%; flex-direction: row; flex-wrap: wrap; min-height: auto; padding: 20px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Split Header -->
+  <header class="demo-header">
+    <div class="demo-header__brand">
+      <a href="#" class="demo-header__logo">
+        <div class="demo-header__logo-mark">W</div>
+        <span>Gallery</span>
+      </a>
+    </div>
+    <div class="demo-header__nav-area">
+      <nav class="demo-header__nav" aria-label="デモナビゲーション">
+        <a href="#">Home</a>
+        <a href="#">Works</a>
+        <a href="#">Blog</a>
+        <a href="#" class="demo-header__nav-cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="demo-main">
+    <div class="demo-hero">
+      <!-- サイドメニュー（カラーカラム） -->
+      <aside class="demo-hero__left" aria-label="サイドナビゲーション">
+        <p class="demo-hero__left-label">Menu</p>
+        <div class="demo-hero__left-item demo-hero__left-item--active">
+          <div class="demo-hero__left-dot demo-hero__left-dot--active"></div>
+          Dashboard
+        </div>
+        <div class="demo-hero__left-item">
+          <div class="demo-hero__left-dot"></div>
+          Projects
+        </div>
+        <div class="demo-hero__left-item">
+          <div class="demo-hero__left-dot"></div>
+          Team
+        </div>
+        <div class="demo-hero__left-item">
+          <div class="demo-hero__left-dot"></div>
+          Settings
+        </div>
+      </aside>
+
+      <!-- コンテンツエリア -->
+      <div class="demo-hero__right">
+        <h1>Split<br><span>Header Demo</span></h1>
+        <p>ロゴエリアとナビゲーションを色分けした2分割ヘッダー。<br>clip-path で斜めの境界を実現しています。</p>
+        <a href="#" class="demo-hero__right-btn">Get Started →</a>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>

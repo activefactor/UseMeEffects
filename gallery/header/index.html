@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ヘッダーのエフェクト・デザインギャラリー。スクロール追従・グラスモーフィズム・スプリットヘッダーなど。">
+  <meta http-equiv="Content-Security-Policy"
+    content="
+      default-src 'self';
+      script-src 'self' 'unsafe-inline';
+      style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+      font-src 'self' https://fonts.gstatic.com;
+      img-src 'self' data:;
+      frame-src 'self';
+    ">
+  <title>Header Gallery — Web Effect Gallery</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../src/assets/css/base.css">
+  <link rel="stylesheet" href="../../src/assets/css/layout.css">
+  <link rel="stylesheet" href="../../src/assets/css/components.css">
+  <link rel="stylesheet" href="../../src/assets/css/gallery.css">
+</head>
+<body>
+
+<div class="site-wrapper">
+
+  <!-- ヘッダー -->
+  <header class="site-header" role="banner">
+    <div class="container">
+      <div class="header-inner">
+        <a href="../../index.html" class="logo" aria-label="Web Effect Gallery トップへ">
+          <span class="logo__mark" aria-hidden="true">W</span>
+          <span>Web Effect Gallery</span>
+        </a>
+        <nav class="site-nav" aria-label="メインナビゲーション">
+          <ul class="site-nav__list" role="list">
+            <li><a href="../../gallery/header/index.html" class="nav-link">Header</a></li>
+            <li><a href="../../gallery/button/index.html" class="nav-link">Button</a></li>
+            <li><a href="../../gallery/footer/index.html" class="nav-link">Footer</a></li>
+            <li><a href="../../gallery/scroll/index.html" class="nav-link">Scroll</a></li>
+            <li><a href="../../gallery/loading/index.html" class="nav-link">Loading</a></li>
+            <li><a href="../../gallery/background/index.html" class="nav-link">Background</a></li>
+            <li><a href="../../gallery/video/index.html" class="nav-link">Video</a></li>
+          </ul>
+          <button class="hamburger" aria-label="メニューを開く" aria-expanded="false">
+            <span class="hamburger__line" aria-hidden="true"></span>
+            <span class="hamburger__line" aria-hidden="true"></span>
+            <span class="hamburger__line" aria-hidden="true"></span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="site-main" id="main-content">
+    <div class="container">
+
+      <!-- パンくず -->
+      <nav class="breadcrumb" aria-label="パンくずリスト">
+        <a href="../../index.html" class="breadcrumb__item">Top</a>
+        <span class="breadcrumb__separator" aria-hidden="true">/</span>
+        <span class="breadcrumb__item breadcrumb__item--current">Header</span>
+      </nav>
+
+      <!-- ページヘッダー -->
+      <div class="gallery-page-header">
+        <p class="section__eyebrow">Header Gallery</p>
+        <h1 class="section__title">ヘッダーエフェクト</h1>
+        <p class="section__description">
+          スクロール追従・グラスモーフィズム・スプリットデザインなど、
+          サイトの第一印象を決めるヘッダーの実装パターン集。
+        </p>
+      </div>
+
+      <!-- エフェクトグリッド -->
+      <ul class="effect-grid" role="list">
+
+        <!-- 01: Sticky Fade -->
+        <li>
+          <article class="effect-card" data-reveal>
+            <div class="effect-card__preview" aria-hidden="true">
+              <div class="preview-sticky-fade">
+                <div class="preview-sticky-fade__header">
+                  <div class="preview-sticky-fade__header-dot"></div>
+                  <span style="font-size:9px; opacity:0.8;">Web Effect Gallery</span>
+                  <div style="display:flex; gap:6px; margin-left:auto;">
+                    <div style="width:24px;height:5px;background:rgba(255,255,255,0.2);border-radius:3px;"></div>
+                    <div style="width:24px;height:5px;background:rgba(255,255,255,0.2);border-radius:3px;"></div>
+                    <div style="width:24px;height:5px;background:rgba(255,255,255,0.2);border-radius:3px;"></div>
+                  </div>
+                </div>
+                <div class="preview-sticky-fade__lines">
+                  <div class="preview-sticky-fade__line"></div>
+                  <div class="preview-sticky-fade__line"></div>
+                  <div class="preview-sticky-fade__line"></div>
+                  <div class="preview-sticky-fade__line"></div>
+                </div>
+              </div>
+              <span class="effect-card__preview-label">CSS + JS</span>
+            </div>
+            <div class="effect-card__body">
+              <div class="effect-card__tags">
+                <span class="tag tag--accent">CSS</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">Scroll</span>
+              </div>
+              <h2 class="effect-card__title">Sticky Fade Header</h2>
+              <p class="effect-card__description">
+                ページ最上部では透明、スクロールで背景が現れるヘッダー。
+                上へスクロールすると再び透明になるリバース対応付き。
+              </p>
+              <div class="effect-card__footer">
+                <a href="01-sticky-fade/index.html" class="effect-card__link">
+                  詳細を見る <span aria-hidden="true">→</span>
+                </a>
+                <span class="tag">ライブラリなし</span>
+              </div>
+            </div>
+          </article>
+        </li>
+
+        <!-- 02: Glass Morphism -->
+        <li>
+          <article class="effect-card" data-reveal>
+            <div class="effect-card__preview" aria-hidden="true">
+              <div class="preview-glass">
+                <div class="preview-glass__bg-circle preview-glass__bg-circle--1"></div>
+                <div class="preview-glass__bg-circle preview-glass__bg-circle--2"></div>
+                <div class="preview-glass__header">
+                  <div class="preview-glass__logo"></div>
+                  <span style="font-size:9px; color:rgba(255,255,255,0.8); font-weight:700; margin-left:4px;">Gallery</span>
+                  <div class="preview-glass__nav">
+                    <div class="preview-glass__nav-item"></div>
+                    <div class="preview-glass__nav-item"></div>
+                    <div class="preview-glass__nav-item"></div>
+                  </div>
+                </div>
+                <div style="position:absolute; top:80px; left:16px; right:16px; display:flex; flex-direction:column; gap:8px;">
+                  <div style="height:10px;background:rgba(255,255,255,0.08);border-radius:5px;width:65%;"></div>
+                  <div style="height:7px;background:rgba(255,255,255,0.05);border-radius:4px;width:45%;"></div>
+                </div>
+              </div>
+              <span class="effect-card__preview-label">CSS</span>
+            </div>
+            <div class="effect-card__body">
+              <div class="effect-card__tags">
+                <span class="tag tag--cyan">CSS</span>
+                <span class="tag">Glassmorphism</span>
+                <span class="tag">backdrop-filter</span>
+              </div>
+              <h2 class="effect-card__title">Glass Morphism Header</h2>
+              <p class="effect-card__description">
+                backdrop-filter: blur を使ったフロストガラス風ヘッダー。
+                カラフルな背景に映えるモダンなデザイン。
+              </p>
+              <div class="effect-card__footer">
+                <a href="02-glass-morphism/index.html" class="effect-card__link">
+                  詳細を見る <span aria-hidden="true">→</span>
+                </a>
+                <span class="tag">ライブラリなし</span>
+              </div>
+            </div>
+          </article>
+        </li>
+
+        <!-- 03: Split Header -->
+        <li>
+          <article class="effect-card" data-reveal>
+            <div class="effect-card__preview" aria-hidden="true">
+              <div class="preview-split">
+                <div class="preview-split__header">
+                  <div class="preview-split__left">
+                    <div class="preview-split__logo-mark"></div>
+                    <div class="preview-split__logo-text"></div>
+                  </div>
+                  <div class="preview-split__right">
+                    <div class="preview-split__nav-dot"></div>
+                    <div class="preview-split__nav-dot"></div>
+                    <div class="preview-split__nav-dot"></div>
+                  </div>
+                </div>
+                <div class="preview-split__content">
+                  <div class="preview-split__content-line" style="width:70%;"></div>
+                  <div class="preview-split__content-line" style="width:50%;"></div>
+                  <div class="preview-split__content-line" style="width:80%; margin-top:12px;"></div>
+                  <div class="preview-split__content-line" style="width:55%;"></div>
+                </div>
+              </div>
+              <span class="effect-card__preview-label">CSS</span>
+            </div>
+            <div class="effect-card__body">
+              <div class="effect-card__tags">
+                <span class="tag tag--accent">CSS</span>
+                <span class="tag">Layout</span>
+                <span class="tag">Flexbox</span>
+              </div>
+              <h2 class="effect-card__title">Split Header</h2>
+              <p class="effect-card__description">
+                ロゴエリアとナビゲーションエリアを色分けした2分割ヘッダー。
+                ブランドカラーを強調したい時に効果的。
+              </p>
+              <div class="effect-card__footer">
+                <a href="03-split-header/index.html" class="effect-card__link">
+                  詳細を見る <span aria-hidden="true">→</span>
+                </a>
+                <span class="tag">ライブラリなし</span>
+              </div>
+            </div>
+          </article>
+        </li>
+
+      </ul>
+
+    </div>
+  </main>
+
+  <!-- フッター -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-inner">
+        <span class="footer-logo">Web Effect Gallery</span>
+        <nav class="footer-links" aria-label="フッターナビゲーション">
+          <a href="../../index.html" class="footer-link">Top</a>
+          <a href="../../docs/security-policy.md" class="footer-link">Security</a>
+        </nav>
+        <p class="footer-copy">&copy; <span class="js-year"></span> Web Effect Gallery.</p>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<script src="../../src/assets/js/main.js"></script>
+<script>
+  document.querySelectorAll('.js-year').forEach(function(el){ el.textContent = new Date().getFullYear(); });
+</script>
+
+</body>
+</html>

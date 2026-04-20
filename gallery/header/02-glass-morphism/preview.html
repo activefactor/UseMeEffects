@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preview: Glass Morphism Header</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, "Segoe UI", sans-serif;
+      background: #0d0818;
+      color: #f0f0f0;
+      min-height: 100vh;
+    }
+
+    /* 背景グラデーション＋オーブ */
+    .bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background: linear-gradient(160deg, #1e0a3c 0%, #0d0818 40%, #061a24 100%);
+      overflow: hidden;
+    }
+
+    .bg__orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+    }
+
+    .bg__orb--1 {
+      width: 400px;
+      height: 400px;
+      background: rgba(124, 58, 237, 0.35);
+      top: -100px;
+      right: -80px;
+      animation: float1 9s ease-in-out infinite;
+    }
+
+    .bg__orb--2 {
+      width: 300px;
+      height: 300px;
+      background: rgba(6, 182, 212, 0.3);
+      bottom: -60px;
+      left: -40px;
+      animation: float2 11s ease-in-out infinite;
+    }
+
+    .bg__orb--3 {
+      width: 200px;
+      height: 200px;
+      background: rgba(244, 114, 182, 0.2);
+      top: 40%;
+      left: 30%;
+      animation: float3 7s ease-in-out infinite;
+    }
+
+    @keyframes float1 {
+      0%, 100% { transform: translate(0,0); }
+      50% { transform: translate(-30px, 20px); }
+    }
+    @keyframes float2 {
+      0%, 100% { transform: translate(0,0); }
+      50% { transform: translate(20px, -15px); }
+    }
+    @keyframes float3 {
+      0%, 100% { transform: translate(0,0) scale(1); }
+      50% { transform: translate(15px, 10px) scale(1.1); }
+    }
+
+    /* ============================
+       Glass Morphism Header
+       ============================
+       backdrop-filter: blur で
+       フロストガラス効果を実現。
+       Safari対応に -webkit- prefix 付与。
+    */
+    .demo-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 12px 20px;
+    }
+
+    .demo-header__inner {
+      max-width: 900px;
+      margin: 0 auto;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      /* ガラス効果 */
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .demo-header__logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 14px;
+      text-decoration: none;
+      color: #fff;
+    }
+
+    .demo-header__logo-mark {
+      width: 26px;
+      height: 26px;
+      background: linear-gradient(135deg, #7c3aed, #06b6d4);
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 900;
+    }
+
+    .demo-header__nav {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      margin-left: auto;
+    }
+
+    .demo-header__nav a {
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.65);
+      padding: 6px 12px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: color 0.15s, background 0.15s;
+    }
+
+    .demo-header__nav a:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .demo-header__cta {
+      margin-left: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      padding: 6px 14px;
+      background: rgba(124, 58, 237, 0.6);
+      border: 1px solid rgba(124, 58, 237, 0.6);
+      border-radius: 8px;
+      text-decoration: none;
+      backdrop-filter: blur(4px);
+      transition: background 0.15s;
+    }
+
+    .demo-header__cta:hover {
+      background: rgba(124, 58, 237, 0.85);
+    }
+
+    /* メインコンテンツ */
+    .demo-main {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 100px 24px 60px;
+      text-align: center;
+    }
+
+    .demo-main h1 {
+      font-size: clamp(26px, 4.5vw, 44px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .demo-main h1 span {
+      background: linear-gradient(135deg, #c4b5fd, #67e8f9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .demo-main p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.7;
+      max-width: 420px;
+    }
+
+    /* カード群（背景の見えるものとして配置） */
+    .demo-cards {
+      display: flex;
+      gap: 16px;
+      margin-top: 48px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .demo-card {
+      width: 140px;
+      height: 90px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      backdrop-filter: blur(4px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bg__orb { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg" aria-hidden="true">
+    <div class="bg__orb bg__orb--1"></div>
+    <div class="bg__orb bg__orb--2"></div>
+    <div class="bg__orb bg__orb--3"></div>
+  </div>
+
+  <!-- Glass Morphism Header -->
+  <header class="demo-header">
+    <div class="demo-header__inner">
+      <a href="#" class="demo-header__logo">
+        <div class="demo-header__logo-mark">W</div>
+        <span>Gallery</span>
+      </a>
+      <nav class="demo-header__nav" aria-label="デモナビゲーション">
+        <a href="#">Home</a>
+        <a href="#">Works</a>
+        <a href="#">About</a>
+        <a href="#" class="demo-header__cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="demo-main">
+    <h1>Glass Morphism<br><span>Header Demo</span></h1>
+    <p>backdrop-filter: blur でフロストガラス効果を実現。<br>背景の色が透けて見えます。</p>
+    <div class="demo-cards" aria-hidden="true">
+      <div class="demo-card"></div>
+      <div class="demo-card"></div>
+      <div class="demo-card"></div>
+    </div>
+  </main>
+
+</body>
+</html>

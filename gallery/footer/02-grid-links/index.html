@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CSS Gridを使ったマルチカラムフッターの実装サンプル。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src 'self';">
+  <title>Grid Links Footer — Footer Gallery — Web Effect Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../src/assets/css/base.css">
+  <link rel="stylesheet" href="../../../src/assets/css/layout.css">
+  <link rel="stylesheet" href="../../../src/assets/css/components.css">
+  <link rel="stylesheet" href="../../../src/assets/css/gallery.css">
+</head>
+<body>
+<div class="site-wrapper">
+  <header class="site-header" role="banner">
+    <div class="container"><div class="header-inner">
+      <a href="../../../index.html" class="logo"><span class="logo__mark" aria-hidden="true">W</span><span>Web Effect Gallery</span></a>
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <ul class="site-nav__list" role="list">
+          <li><a href="../../../gallery/header/index.html" class="nav-link">Header</a></li>
+          <li><a href="../../../gallery/button/index.html" class="nav-link">Button</a></li>
+          <li><a href="../../../gallery/footer/index.html" class="nav-link">Footer</a></li>
+          <li><a href="../../../gallery/scroll/index.html" class="nav-link">Scroll</a></li>
+          <li><a href="../../../gallery/loading/index.html" class="nav-link">Loading</a></li>
+          <li><a href="../../../gallery/background/index.html" class="nav-link">Background</a></li>
+          <li><a href="../../../gallery/video/index.html" class="nav-link">Video</a></li>
+        </ul>
+        <button class="hamburger" aria-label="メニューを開く" aria-expanded="false"><span class="hamburger__line" aria-hidden="true"></span><span class="hamburger__line" aria-hidden="true"></span><span class="hamburger__line" aria-hidden="true"></span></button>
+      </nav>
+    </div></div>
+  </header>
+  <main class="site-main" id="main-content">
+    <div class="container"><div class="sample-page">
+      <nav class="breadcrumb" aria-label="パンくずリスト">
+        <a href="../../../index.html" class="breadcrumb__item">Top</a><span class="breadcrumb__separator">/</span>
+        <a href="../index.html" class="breadcrumb__item">Footer</a><span class="breadcrumb__separator">/</span>
+        <span class="breadcrumb__item breadcrumb__item--current">Grid Links Footer</span>
+      </nav>
+      <div class="sample-header">
+        <div class="sample-header__tags"><span class="tag tag--cyan">CSS</span><span class="tag">Grid</span><span class="tag">Layout</span><span class="tag">Responsive</span></div>
+        <h1 class="sample-header__title">Grid Links Footer</h1>
+        <p class="sample-header__description">CSS Grid でブランド情報・リンクカラムを整理したフッター。ニュースレター登録フォーム付き。レスポンシブでカラム数が自動調整される。</p>
+      </div>
+      <div class="demo-section">
+        <p class="demo-section__label" aria-hidden="true">Live Preview</p>
+        <div class="demo-frame"><iframe src="preview.html" title="Grid Links Footer デモ" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+      </div>
+      <div class="code-section">
+        <h2 class="code-section__title">コード</h2>
+        <div class="code-tabs" data-tabs>
+          <div class="code-tabs__list" role="tablist">
+            <button class="code-tabs__btn is-active" role="tab" aria-selected="true" data-tab="html">HTML</button>
+            <button class="code-tabs__btn" role="tab" aria-selected="false" data-tab="css">CSS</button>
+          </div>
+          <div class="code-tabs__panel is-active" data-panel="html">
+            <div class="code-block"><button class="code-copy-btn" type="button">コピー</button>
+<pre><code>&lt;footer class="grid-footer"&gt;
+  &lt;div class="grid-footer__top"&gt;
+    &lt;div class="grid-footer__inner"&gt;
+      &lt;!-- ブランドカラム --&gt;
+      &lt;div class="grid-footer__brand"&gt;
+        &lt;a href="/" class="grid-footer__logo"&gt;Brand&lt;/a&gt;
+        &lt;p class="grid-footer__desc"&gt;サイトの説明文&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;!-- リンクカラム（必要数だけ追加） --&gt;
+      &lt;div&gt;
+        &lt;p class="grid-footer__col-title"&gt;Category&lt;/p&gt;
+        &lt;nav class="grid-footer__links"&gt;
+          &lt;a href="#" class="grid-footer__link"&gt;Link 1&lt;/a&gt;
+          &lt;a href="#" class="grid-footer__link"&gt;Link 2&lt;/a&gt;
+        &lt;/nav&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="grid-footer__bottom"&gt;
+    &lt;div class="grid-footer__bottom-inner"&gt;
+      &lt;p class="grid-footer__copy"&gt;&amp;copy; 2026 Brand.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/footer&gt;</code></pre>
+            </div>
+          </div>
+          <div class="code-tabs__panel" data-panel="css">
+            <div class="code-block"><button class="code-copy-btn" type="button">コピー</button>
+<pre><code>.grid-footer__inner {
+  display: grid;
+  /* 先頭カラムを広く、残りは均等 */
+  grid-template-columns: 2.5fr 1fr 1fr 1fr 1fr;
+  gap: 32px;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 48px 24px 36px;
+}
+
+.grid-footer__col-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.3);
+  margin-bottom: 16px;
+}
+
+.grid-footer__links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.grid-footer__link {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.45);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.grid-footer__link:hover { color: #fff; }
+
+/* レスポンシブ */
+@media (max-width: 768px) {
+  .grid-footer__inner {
+    grid-template-columns: 1fr 1fr;
+  }
+  .grid-footer__brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 480px) {
+  .grid-footer__inner {
+    grid-template-columns: 1fr;
+  }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="library-section">
+        <h2 class="library-section__title"><span aria-hidden="true">📦</span> 使用ライブラリ</h2>
+        <p class="library-none">外部ライブラリ不要。Pure CSS Grid のみで動作します。</p>
+      </div>
+      <div class="install-section">
+        <h2 class="install-section__title">設置方法</h2>
+        <ol class="install-steps">
+          <li class="install-step"><div class="install-step__number" aria-hidden="true">1</div><div class="install-step__body"><p class="install-step__title">カラム数を調整する</p><p class="install-step__text"><code style="font-family:monospace;font-size:0.85em;color:#67e8f9;">grid-template-columns</code> の値を変更してカラム数を調整します。ブランドカラムの <code style="font-family:monospace;font-size:0.85em;color:#67e8f9;">2.5fr</code> はブランド情報を広く見せるためです。</p></div></li>
+          <li class="install-step"><div class="install-step__number" aria-hidden="true">2</div><div class="install-step__body"><p class="install-step__title">リンクカラムを追加・削除する</p><p class="install-step__text">HTMLのカラム <code style="font-family:monospace;font-size:0.85em;color:#67e8f9;">&lt;div&gt;</code> を追加・削除し、CSSの <code style="font-family:monospace;font-size:0.85em;color:#67e8f9;">grid-template-columns</code> のカラム数を合わせて変更します。</p></div></li>
+          <li class="install-step"><div class="install-step__number" aria-hidden="true">3</div><div class="install-step__body"><p class="install-step__title">レスポンシブ対応を確認する</p><p class="install-step__text">メディアクエリで SP では1カラム、タブレットでは2カラムに切り替わります。ブレークポイントは必要に応じて調整してください。</p></div></li>
+        </ol>
+      </div>
+      <nav class="sample-nav" aria-label="前後のエフェクト">
+        <a href="../01-wave-footer/index.html" class="sample-nav__link"><span class="sample-nav__label">← 前のエフェクト</span><span class="sample-nav__title">Wave Footer</span></a>
+        <a href="../03-minimal-dark/index.html" class="sample-nav__link" style="text-align:right;"><span class="sample-nav__label">次のエフェクト →</span><span class="sample-nav__title">Minimal Dark Footer</span></a>
+      </nav>
+    </div></div>
+  </main>
+  <footer class="site-footer" role="contentinfo"><div class="container"><div class="footer-inner">
+    <span class="footer-logo">Web Effect Gallery</span>
+    <nav class="footer-links"><a href="../../../index.html" class="footer-link">Top</a><a href="../index.html" class="footer-link">Footer Gallery</a></nav>
+    <p class="footer-copy">&copy; <span class="js-year"></span> Web Effect Gallery.</p>
+  </div></div></footer>
+</div>
+<script src="../../../src/assets/js/main.js"></script>
+<script>
+  document.querySelectorAll('.js-year').forEach(function(el){ el.textContent = new Date().getFullYear(); });
+  document.querySelectorAll('[data-tabs]').forEach(function(tabs) {
+    const btns = tabs.querySelectorAll('.code-tabs__btn'), panels = tabs.querySelectorAll('.code-tabs__panel');
+    btns.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        const t = btn.getAttribute('data-tab');
+        btns.forEach(function(b){ b.classList.remove('is-active'); b.setAttribute('aria-selected','false'); });
+        panels.forEach(function(p){ p.classList.remove('is-active'); });
+        btn.classList.add('is-active'); btn.setAttribute('aria-selected','true');
+        tabs.querySelector('[data-panel="'+t+'"]').classList.add('is-active');
+      });
+    });
+  });
+</script>
+</body>
+</html>

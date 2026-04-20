@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="マウスに引き寄せられるマグネティックボタンの実装サンプル。CSS変数 + Vanilla JS。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src 'self';">
+  <title>Magnetic Button — Button Gallery — Web Effect Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../src/assets/css/base.css">
+  <link rel="stylesheet" href="../../../src/assets/css/layout.css">
+  <link rel="stylesheet" href="../../../src/assets/css/components.css">
+  <link rel="stylesheet" href="../../../src/assets/css/gallery.css">
+</head>
+<body>
+<div class="site-wrapper">
+  <header class="site-header" role="banner">
+    <div class="container"><div class="header-inner">
+      <a href="../../../index.html" class="logo" aria-label="Web Effect Gallery トップへ"><span class="logo__mark" aria-hidden="true">W</span><span>Web Effect Gallery</span></a>
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <ul class="site-nav__list" role="list">
+          <li><a href="../../../gallery/header/index.html" class="nav-link">Header</a></li>
+          <li><a href="../../../gallery/button/index.html" class="nav-link">Button</a></li>
+          <li><a href="../../../gallery/footer/index.html" class="nav-link">Footer</a></li>
+          <li><a href="../../../gallery/scroll/index.html" class="nav-link">Scroll</a></li>
+          <li><a href="../../../gallery/loading/index.html" class="nav-link">Loading</a></li>
+          <li><a href="../../../gallery/background/index.html" class="nav-link">Background</a></li>
+          <li><a href="../../../gallery/video/index.html" class="nav-link">Video</a></li>
+        </ul>
+        <button class="hamburger" aria-label="メニューを開く" aria-expanded="false"><span class="hamburger__line" aria-hidden="true"></span><span class="hamburger__line" aria-hidden="true"></span><span class="hamburger__line" aria-hidden="true"></span></button>
+      </nav>
+    </div></div>
+  </header>
+  <main class="site-main" id="main-content">
+    <div class="container"><div class="sample-page">
+      <nav class="breadcrumb" aria-label="パンくずリスト">
+        <a href="../../../index.html" class="breadcrumb__item">Top</a><span class="breadcrumb__separator">/</span>
+        <a href="../index.html" class="breadcrumb__item">Button</a><span class="breadcrumb__separator">/</span>
+        <span class="breadcrumb__item breadcrumb__item--current">Magnetic Button</span>
+      </nav>
+      <div class="sample-header">
+        <div class="sample-header__tags"><span class="tag tag--accent">CSS</span><span class="tag">JavaScript</span><span class="tag">Mouse Tracking</span><span class="tag">CSS Variables</span></div>
+        <h1 class="sample-header__title">Magnetic Button</h1>
+        <p class="sample-header__description">
+          マウスカーソルに引き寄せられるマグネティックエフェクト。
+          <code style="font-family:monospace;color:#a78bfa;">mousemove</code> でカーソルとボタン中心の差分を計算し、
+          CSSカスタムプロパティ経由で <code style="font-family:monospace;color:#a78bfa;">transform: translate()</code> に反映。
+        </p>
+      </div>
+      <div class="demo-section">
+        <p class="demo-section__label" aria-hidden="true">Live Preview</p>
+        <div class="demo-frame"><iframe src="preview.html" title="Magnetic Button デモ" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+      </div>
+      <div class="code-section">
+        <h2 class="code-section__title">コード</h2>
+        <div class="code-tabs" data-tabs>
+          <div class="code-tabs__list" role="tablist">
+            <button class="code-tabs__btn is-active" role="tab" aria-selected="true" data-tab="html">HTML</button>
+            <button class="code-tabs__btn" role="tab" aria-selected="false" data-tab="css">CSS</button>
+            <button class="code-tabs__btn" role="tab" aria-selected="false" data-tab="js">JavaScript</button>
+          </div>
+          <div class="code-tabs__panel is-active" data-panel="html">
+            <div class="code-block"><button class="code-copy-btn" type="button">コピー</button>
+<pre><code>&lt;!-- data-magnetic 属性を付けたボタン --&gt;
+&lt;a href="#" class="btn-magnetic" data-magnetic&gt;
+  &lt;span class="btn-magnetic__text"&gt;Magnetic&lt;/span&gt;
+&lt;/a&gt;</code></pre>
+            </div>
+          </div>
+          <div class="code-tabs__panel" data-panel="css">
+            <div class="code-block"><button class="code-copy-btn" type="button">コピー</button>
+<pre><code>.btn-magnetic {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 40px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #7c3aed, #5b21b6);
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 4px 24px rgba(124, 58, 237, 0.35);
+
+  /* JS が --tx / --ty を更新する */
+  transform: translate(var(--tx, 0px), var(--ty, 0px));
+  transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1),
+              box-shadow 0.2s ease;
+}
+
+.btn-magnetic:hover {
+  box-shadow: 0 8px 40px rgba(124, 58, 237, 0.55);
+}
+
+/* テキストをボタンより少し多くずらして立体感を出す */
+.btn-magnetic__text {
+  pointer-events: none;
+  transform: translate(
+    calc(var(--tx, 0px) * 0.4),
+    calc(var(--ty, 0px) * 0.4)
+  );
+  transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* ホバーリング */
+.btn-magnetic::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border: 1px solid rgba(124, 58, 237, 0.35);
+  border-radius: 16px;
+  opacity: 0;
+  transition: opacity 0.2s, transform 0.2s;
+  transform: scale(0.95);
+}
+.btn-magnetic:hover::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-magnetic,
+  .btn-magnetic__text { transition: none; }
+}</code></pre>
+            </div>
+          </div>
+          <div class="code-tabs__panel" data-panel="js">
+            <div class="code-block"><button class="code-copy-btn" type="button">コピー</button>
+<pre><code>(function () {
+  const btns = document.querySelectorAll('[data-magnetic]');
+
+  btns.forEach(function (btn) {
+    btn.addEventListener('mousemove', function (e) {
+      const rect = btn.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dx = e.clientX - cx;
+      const dy = e.clientY - cy;
+      const strength = 0.35; // 引き寄せ強度（0〜1）
+
+      btn.style.setProperty('--tx', (dx * strength) + 'px');
+      btn.style.setProperty('--ty', (dy * strength) + 'px');
+    });
+
+    btn.addEventListener('mouseleave', function () {
+      btn.style.setProperty('--tx', '0px');
+      btn.style.setProperty('--ty', '0px');
+    });
+  });
+})();</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="library-section">
+        <h2 class="library-section__title"><span aria-hidden="true">📦</span> 使用ライブラリ</h2>
+        <p class="library-none">外部ライブラリ不要。CSS カスタムプロパティ + Vanilla JS のみで動作します。</p>
+      </div>
+      <div class="install-section">
+        <h2 class="install-section__title">設置方法</h2>
+        <ol class="install-steps">
+          <li class="install-step"><div class="install-step__number" aria-hidden="true">1</div><div class="install-step__body"><p class="install-step__title">HTMLに data-magnetic を付ける</p><p class="install-step__text">効果を適用したいボタンに <code style="font-family:monospace;font-size:0.85em;color:#a78bfa;">data-magnetic</code> 属性を追加し、テキストを <code style="font-family:monospace;font-size:0.85em;color:#a78bfa;">.btn-magnetic__text</code> でラップします。</p></div></li>
+          <li class="install-step"><div class="install-step__number" aria-hidden="true">2</div><div class="install-step__body"><p class="install-step__title">CSSとJSをコピーする</p><p class="install-step__text">引き寄せ強度は JS の <code style="font-family:monospace;font-size:0.85em;color:#a78bfa;">strength</code> 変数（0〜1）で調整します。0.5以上にすると過度な動きになります。</p></div></li>
+          <li class="install-step"><div class="install-step__number" aria-hidden="true">3</div><div class="install-step__body"><p class="install-step__title">タッチデバイスに注意</p><p class="install-step__text">mousemove は PC 専用のため、タッチデバイスでは通常のボタンとして表示されます。追加の対応は不要です。</p></div></li>
+        </ol>
+      </div>
+      <nav class="sample-nav" aria-label="前後のエフェクト">
+        <a href="../01-neon-glow/index.html" class="sample-nav__link"><span class="sample-nav__label">← 前のエフェクト</span><span class="sample-nav__title">Neon Glow Button</span></a>
+        <a href="../03-liquid-fill/index.html" class="sample-nav__link" style="text-align:right;"><span class="sample-nav__label">次のエフェクト →</span><span class="sample-nav__title">Liquid Fill Button</span></a>
+      </nav>
+    </div></div>
+  </main>
+  <footer class="site-footer" role="contentinfo"><div class="container"><div class="footer-inner">
+    <span class="footer-logo">Web Effect Gallery</span>
+    <nav class="footer-links" aria-label="フッターナビゲーション"><a href="../../../index.html" class="footer-link">Top</a><a href="../index.html" class="footer-link">Button Gallery</a></nav>
+    <p class="footer-copy">&copy; <span class="js-year"></span> Web Effect Gallery.</p>
+  </div></div></footer>
+</div>
+<script src="../../../src/assets/js/main.js"></script>
+<script>
+  document.querySelectorAll('.js-year').forEach(function(el){ el.textContent = new Date().getFullYear(); });
+  document.querySelectorAll('[data-tabs]').forEach(function(tabs) {
+    const btns = tabs.querySelectorAll('.code-tabs__btn');
+    const panels = tabs.querySelectorAll('.code-tabs__panel');
+    btns.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        const t = btn.getAttribute('data-tab');
+        btns.forEach(function(b){ b.classList.remove('is-active'); b.setAttribute('aria-selected','false'); });
+        panels.forEach(function(p){ p.classList.remove('is-active'); });
+        btn.classList.add('is-active'); btn.setAttribute('aria-selected','true');
+        tabs.querySelector('[data-panel="'+t+'"]').classList.add('is-active');
+      });
+    });
+  });
+</script>
+</body>
+</html>

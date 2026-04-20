@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preview: Grid Links Footer</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, "Segoe UI", sans-serif; background: #0f0f0f; color: #f0f0f0; min-height: 100vh; display: flex; flex-direction: column; }
+    .demo-main { flex: 1; padding: 40px 24px 0; max-width: 1000px; margin: 0 auto; width: 100%; }
+    .demo-block { height: 12px; background: rgba(255,255,255,0.05); border-radius: 6px; margin-bottom: 10px; }
+
+    /* ============================
+       Grid Links Footer
+    */
+    .grid-footer { margin-top: auto; border-top: 1px solid #1f1f1f; }
+
+    .grid-footer__top {
+      background: #141414;
+      padding: 48px 24px 36px;
+    }
+
+    .grid-footer__inner {
+      max-width: 1000px; margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2.5fr 1fr 1fr 1fr 1fr;
+      gap: 32px;
+    }
+
+    .grid-footer__brand { display: flex; flex-direction: column; gap: 16px; }
+
+    .grid-footer__logo { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 15px; color: #fff; text-decoration: none; }
+    .grid-footer__logo-mark { width: 26px; height: 26px; background: linear-gradient(135deg, #7c3aed, #06b6d4); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 900; }
+    .grid-footer__desc { font-size: 12px; color: rgba(255,255,255,0.35); line-height: 1.7; max-width: 200px; }
+
+    .grid-footer__newsletter { margin-top: 8px; }
+    .grid-footer__newsletter-label { font-size: 11px; color: rgba(255,255,255,0.4); margin-bottom: 8px; }
+    .grid-footer__newsletter-form { display: flex; gap: 6px; }
+    .grid-footer__newsletter-input {
+      flex: 1; padding: 8px 12px; font-size: 12px; color: #fff;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 6px; font-family: inherit;
+    }
+    .grid-footer__newsletter-input::placeholder { color: rgba(255,255,255,0.25); }
+    .grid-footer__newsletter-input:focus { outline: 2px solid rgba(124,58,237,0.5); outline-offset: 0; }
+    .grid-footer__newsletter-btn {
+      padding: 8px 14px; font-size: 11px; font-weight: 700; color: #fff;
+      background: #7c3aed; border: none; border-radius: 6px; cursor: pointer;
+      transition: background 0.15s;
+    }
+    .grid-footer__newsletter-btn:hover { background: #8b5cf6; }
+
+    .grid-footer__col-title { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 16px; }
+    .grid-footer__links { display: flex; flex-direction: column; gap: 10px; }
+    .grid-footer__link { font-size: 13px; color: rgba(255,255,255,0.45); text-decoration: none; transition: color 0.15s; }
+    .grid-footer__link:hover { color: #fff; }
+
+    .grid-footer__bottom {
+      background: #0f0f0f;
+      border-top: 1px solid #1a1a1a;
+      padding: 16px 24px;
+    }
+
+    .grid-footer__bottom-inner {
+      max-width: 1000px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+    }
+
+    .grid-footer__copy { font-size: 11px; color: rgba(255,255,255,0.2); }
+    .grid-footer__legal { display: flex; gap: 16px; }
+    .grid-footer__legal-link { font-size: 11px; color: rgba(255,255,255,0.2); text-decoration: none; transition: color 0.15s; }
+    .grid-footer__legal-link:hover { color: rgba(255,255,255,0.5); }
+
+    @media (max-width: 768px) {
+      .grid-footer__inner { grid-template-columns: 1fr 1fr; }
+      .grid-footer__brand { grid-column: 1 / -1; }
+    }
+    @media (max-width: 480px) {
+      .grid-footer__inner { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="demo-main">
+    <div class="demo-block" style="width:50%;height:18px;margin-bottom:20px"></div>
+    <div class="demo-block" style="width:90%"></div>
+    <div class="demo-block" style="width:75%"></div>
+    <div class="demo-block" style="width:85%"></div>
+    <div class="demo-block" style="width:60%;margin-top:24px;height:16px"></div>
+    <div class="demo-block" style="width:80%"></div>
+    <div class="demo-block" style="width:70%"></div>
+  </main>
+
+  <footer class="grid-footer" role="contentinfo">
+    <div class="grid-footer__top">
+      <div class="grid-footer__inner">
+        <div class="grid-footer__brand">
+          <a href="#" class="grid-footer__logo"><div class="grid-footer__logo-mark">W</div>Web Effect Gallery</a>
+          <p class="grid-footer__desc">使いたくなるWebエフェクト・パーツのギャラリーサイト。</p>
+          <div class="grid-footer__newsletter">
+            <p class="grid-footer__newsletter-label">アップデートを受け取る</p>
+            <div class="grid-footer__newsletter-form">
+              <input type="email" class="grid-footer__newsletter-input" placeholder="email@example.com" aria-label="メールアドレス">
+              <button class="grid-footer__newsletter-btn" type="button">登録</button>
+            </div>
+          </div>
+        </div>
+        <div>
+          <p class="grid-footer__col-title">Gallery</p>
+          <div class="grid-footer__links">
+            <a href="#" class="grid-footer__link">Header</a>
+            <a href="#" class="grid-footer__link">Button</a>
+            <a href="#" class="grid-footer__link">Footer</a>
+          </div>
+        </div>
+        <div>
+          <p class="grid-footer__col-title">Effects</p>
+          <div class="grid-footer__links">
+            <a href="#" class="grid-footer__link">Scroll</a>
+            <a href="#" class="grid-footer__link">Loading</a>
+            <a href="#" class="grid-footer__link">Background</a>
+          </div>
+        </div>
+        <div>
+          <p class="grid-footer__col-title">Media</p>
+          <div class="grid-footer__links">
+            <a href="#" class="grid-footer__link">Video</a>
+            <a href="#" class="grid-footer__link">Animation</a>
+          </div>
+        </div>
+        <div>
+          <p class="grid-footer__col-title">Links</p>
+          <div class="grid-footer__links">
+            <a href="#" class="grid-footer__link">GitHub</a>
+            <a href="#" class="grid-footer__link">Design</a>
+            <a href="#" class="grid-footer__link">Security</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="grid-footer__bottom">
+      <div class="grid-footer__bottom-inner">
+        <p class="grid-footer__copy">&copy; 2026 Web Effect Gallery. MIT License.</p>
+        <div class="grid-footer__legal">
+          <a href="#" class="grid-footer__legal-link">Privacy</a>
+          <a href="#" class="grid-footer__legal-link">Terms</a>
+          <a href="#" class="grid-footer__legal-link">Security</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="スクロールで背景が現れるSticky Fadeヘッダーの実装サンプル。CSS + Vanilla JS。">
+  <meta http-equiv="Content-Security-Policy"
+    content="
+      default-src 'self';
+      script-src 'self' 'unsafe-inline';
+      style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+      font-src 'self' https://fonts.gstatic.com;
+      img-src 'self' data:;
+      frame-src 'self';
+    ">
+  <title>Sticky Fade Header — Header Gallery — Web Effect Gallery</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../../src/assets/css/base.css">
+  <link rel="stylesheet" href="../../../src/assets/css/layout.css">
+  <link rel="stylesheet" href="../../../src/assets/css/components.css">
+  <link rel="stylesheet" href="../../../src/assets/css/gallery.css">
+</head>
+<body>
+
+<div class="site-wrapper">
+
+  <!-- ヘッダー -->
+  <header class="site-header" role="banner">
+    <div class="container">
+      <div class="header-inner">
+        <a href="../../../index.html" class="logo" aria-label="Web Effect Gallery トップへ">
+          <span class="logo__mark" aria-hidden="true">W</span>
+          <span>Web Effect Gallery</span>
+        </a>
+        <nav class="site-nav" aria-label="メインナビゲーション">
+          <ul class="site-nav__list" role="list">
+            <li><a href="../../../gallery/header/index.html" class="nav-link">Header</a></li>
+            <li><a href="../../../gallery/button/index.html" class="nav-link">Button</a></li>
+            <li><a href="../../../gallery/footer/index.html" class="nav-link">Footer</a></li>
+            <li><a href="../../../gallery/scroll/index.html" class="nav-link">Scroll</a></li>
+            <li><a href="../../../gallery/loading/index.html" class="nav-link">Loading</a></li>
+            <li><a href="../../../gallery/background/index.html" class="nav-link">Background</a></li>
+            <li><a href="../../../gallery/video/index.html" class="nav-link">Video</a></li>
+          </ul>
+          <button class="hamburger" aria-label="メニューを開く" aria-expanded="false">
+            <span class="hamburger__line" aria-hidden="true"></span>
+            <span class="hamburger__line" aria-hidden="true"></span>
+            <span class="hamburger__line" aria-hidden="true"></span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="site-main" id="main-content">
+    <div class="container">
+      <div class="sample-page">
+
+        <!-- パンくず -->
+        <nav class="breadcrumb" aria-label="パンくずリスト">
+          <a href="../../../index.html" class="breadcrumb__item">Top</a>
+          <span class="breadcrumb__separator" aria-hidden="true">/</span>
+          <a href="../index.html" class="breadcrumb__item">Header</a>
+          <span class="breadcrumb__separator" aria-hidden="true">/</span>
+          <span class="breadcrumb__item breadcrumb__item--current">Sticky Fade Header</span>
+        </nav>
+
+        <!-- サンプルヘッダー -->
+        <div class="sample-header">
+          <div class="sample-header__tags">
+            <span class="tag tag--accent">CSS</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Scroll</span>
+            <span class="tag">Vanilla JS</span>
+          </div>
+          <h1 class="sample-header__title">Sticky Fade Header</h1>
+          <p class="sample-header__description">
+            ページ最上部では透明なヘッダーが、スクロールすると背景・ブラーが現れるエフェクト。
+            スクロール位置を監視してCSSクラスを付け外しするシンプルな実装。外部ライブラリ不要。
+          </p>
+        </div>
+
+        <!-- ライブデモ -->
+        <div class="demo-section">
+          <p class="demo-section__label" aria-hidden="true">Live Preview</p>
+          <div class="demo-frame">
+            <iframe
+              src="preview.html"
+              title="Sticky Fade Header デモ"
+              sandbox="allow-scripts allow-same-origin"
+              loading="lazy">
+            </iframe>
+          </div>
+        </div>
+
+        <!-- コード -->
+        <div class="code-section">
+          <h2 class="code-section__title">コード</h2>
+
+          <div class="code-tabs" data-tabs>
+            <div class="code-tabs__list" role="tablist">
+              <button class="code-tabs__btn is-active" role="tab" aria-selected="true" data-tab="html">HTML</button>
+              <button class="code-tabs__btn" role="tab" aria-selected="false" data-tab="css">CSS</button>
+              <button class="code-tabs__btn" role="tab" aria-selected="false" data-tab="js">JavaScript</button>
+            </div>
+
+            <!-- HTML -->
+            <div class="code-tabs__panel is-active" data-panel="html">
+              <div class="code-block">
+                <button class="code-copy-btn" type="button" aria-label="HTMLコードをコピー">コピー</button>
+                <pre><code>&lt;header class="site-header" id="site-header"&gt;
+  &lt;div class="header-inner"&gt;
+    &lt;a href="/" class="logo"&gt;Logo&lt;/a&gt;
+    &lt;nav class="site-nav"&gt;
+      &lt;a href="#"&gt;Home&lt;/a&gt;
+      &lt;a href="#"&gt;Works&lt;/a&gt;
+      &lt;a href="#"&gt;Contact&lt;/a&gt;
+    &lt;/nav&gt;
+  &lt;/div&gt;
+&lt;/header&gt;</code></pre>
+              </div>
+            </div>
+
+            <!-- CSS -->
+            <div class="code-tabs__panel" data-panel="css">
+              <div class="code-block">
+                <button class="code-copy-btn" type="button" aria-label="CSSコードをコピー">コピー</button>
+                <pre><code>.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+
+  /* 初期状態: 透明 */
+  background: rgba(13, 13, 26, 0);
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0);
+
+  transition:
+    background 0.35s ease,
+    backdrop-filter 0.35s ease,
+    border-color 0.35s ease;
+}
+
+/* スクロール時に付与するクラス */
+.site-header.is-scrolled {
+  background: rgba(13, 13, 26, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}</code></pre>
+              </div>
+            </div>
+
+            <!-- JS -->
+            <div class="code-tabs__panel" data-panel="js">
+              <div class="code-block">
+                <button class="code-copy-btn" type="button" aria-label="JavaScriptコードをコピー">コピー</button>
+                <pre><code>(function () {
+  var header = document.getElementById('site-header');
+
+  function onScroll() {
+    if (window.scrollY &gt; 60) {
+      header.classList.add('is-scrolled');
+    } else {
+      header.classList.remove('is-scrolled');
+    }
+  }
+
+  // passive: true でスクロールパフォーマンスを確保
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll(); // 初期状態を設定
+})();</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ライブラリ情報 -->
+        <div class="library-section">
+          <h2 class="library-section__title">
+            <span aria-hidden="true">📦</span> 使用ライブラリ
+          </h2>
+          <p class="library-none">このエフェクトは外部ライブラリ不要です。HTML / CSS / Vanilla JS のみで動作します。</p>
+        </div>
+
+        <!-- 設置方法 -->
+        <div class="install-section">
+          <h2 class="install-section__title">設置方法</h2>
+          <ol class="install-steps">
+            <li class="install-step">
+              <div class="install-step__number" aria-hidden="true">1</div>
+              <div class="install-step__body">
+                <p class="install-step__title">HTMLをコピーする</p>
+                <p class="install-step__text">
+                  上記のHTMLをコピーし、ページの <code style="font-family:monospace;font-size:0.85em;color:#a78bfa;">&lt;body&gt;</code> 直下に貼り付けます。
+                </p>
+              </div>
+            </li>
+            <li class="install-step">
+              <div class="install-step__number" aria-hidden="true">2</div>
+              <div class="install-step__body">
+                <p class="install-step__title">CSSをコピーする</p>
+                <p class="install-step__text">
+                  CSSをスタイルシートに追加します。背景色（<code style="font-family:monospace;font-size:0.85em;color:#a78bfa;">rgba(13, 13, 26, 0.88)</code>）はサイトのカラーに合わせて変更してください。
+                </p>
+              </div>
+            </li>
+            <li class="install-step">
+              <div class="install-step__number" aria-hidden="true">3</div>
+              <div class="install-step__body">
+                <p class="install-step__title">JavaScriptを追加する</p>
+                <p class="install-step__text">
+                  JSを <code style="font-family:monospace;font-size:0.85em;color:#a78bfa;">&lt;/body&gt;</code> 直前に貼り付けます。
+                  スクロール閾値（<code style="font-family:monospace;font-size:0.85em;color:#a78bfa;">60</code>px）は、ヒーローセクションの高さに合わせて調整してください。
+                </p>
+              </div>
+            </li>
+            <li class="install-step">
+              <div class="install-step__number" aria-hidden="true">4</div>
+              <div class="install-step__body">
+                <p class="install-step__title">prefers-reduced-motion に対応する（推奨）</p>
+                <p class="install-step__text">
+                  アニメーション感度が高いユーザーのために、以下のCSSも追加することを推奨します:<br>
+                  <code style="font-family:monospace;font-size:0.85em;color:#a78bfa;">@media (prefers-reduced-motion: reduce) { .site-header { transition: none; } }</code>
+                </p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <!-- 前後ナビ -->
+        <nav class="sample-nav" aria-label="前後のエフェクト">
+          <div></div>
+          <a href="../02-glass-morphism/index.html" class="sample-nav__link" style="text-align:right;">
+            <span class="sample-nav__label">次のエフェクト →</span>
+            <span class="sample-nav__title">Glass Morphism Header</span>
+          </a>
+        </nav>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- フッター -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-inner">
+        <span class="footer-logo">Web Effect Gallery</span>
+        <nav class="footer-links" aria-label="フッターナビゲーション">
+          <a href="../../../index.html" class="footer-link">Top</a>
+          <a href="../index.html" class="footer-link">Header Gallery</a>
+        </nav>
+        <p class="footer-copy">&copy; <span class="js-year"></span> Web Effect Gallery.</p>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<script src="../../../src/assets/js/main.js"></script>
+<script>
+  document.querySelectorAll('.js-year').forEach(function(el){ el.textContent = new Date().getFullYear(); });
+
+  // コードタブ切り替え
+  document.querySelectorAll('[data-tabs]').forEach(function(tabs) {
+    var btns = tabs.querySelectorAll('.code-tabs__btn');
+    var panels = tabs.querySelectorAll('.code-tabs__panel');
+
+    btns.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var target = btn.getAttribute('data-tab');
+        btns.forEach(function(b) {
+          b.classList.remove('is-active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        panels.forEach(function(p) { p.classList.remove('is-active'); });
+        btn.classList.add('is-active');
+        btn.setAttribute('aria-selected', 'true');
+        tabs.querySelector('[data-panel="' + target + '"]').classList.add('is-active');
+      });
+    });
+  });
+</script>
+
+</body>
+</html>

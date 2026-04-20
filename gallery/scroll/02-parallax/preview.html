@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preview: Parallax Background</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, "Segoe UI", sans-serif; color: #f0f0f0; overflow-x: hidden; }
+
+    /* ============================
+       Parallax Section
+       背景は data-parallax 属性で速度指定。
+       scroll イベントで translateY を更新。
+    */
+    .parallax-section {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #060614;
+    }
+
+    /* 背景レイヤー (parallax 対象) */
+    .parallax-bg {
+      position: absolute;
+      inset: -30%;
+      will-change: transform;
+      background:
+        radial-gradient(ellipse 50% 60% at 30% 40%, rgba(124,58,237,0.35), transparent),
+        radial-gradient(ellipse 40% 50% at 70% 60%, rgba(6,182,212,0.25), transparent),
+        radial-gradient(ellipse 60% 40% at 50% 80%, rgba(244,114,182,0.15), transparent),
+        #060614;
+    }
+
+    /* 装飾オーブ */
+    .parallax-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(50px);
+      will-change: transform;
+    }
+    .parallax-orb--1 { width: 300px; height: 300px; background: rgba(124,58,237,0.3); top: 10%; left: 5%; }
+    .parallax-orb--2 { width: 200px; height: 200px; background: rgba(6,182,212,0.25); bottom: 15%; right: 10%; }
+
+    /* フォアグラウンド */
+    .parallax-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 60px 24px;
+    }
+
+    .parallax-content h1 { font-size: clamp(24px,4.5vw,44px); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 12px; }
+    .parallax-content h1 span { background: linear-gradient(135deg, #a78bfa, #67e8f9); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .parallax-content p { font-size: 13px; color: rgba(255,255,255,0.4); margin-bottom: 32px; }
+
+    .scroll-hint { font-size: 11px; color: rgba(255,255,255,0.25); display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 40px; }
+    .scroll-arrow { width: 14px; height: 14px; border-right: 2px solid rgba(255,255,255,0.25); border-bottom: 2px solid rgba(255,255,255,0.25); transform: rotate(45deg); animation: bounce 2s ease-in-out infinite; }
+    @keyframes bounce { 0%,100%{transform:rotate(45deg) translateY(0)} 50%{transform:rotate(45deg) translateY(4px)} }
+
+    /* 次のセクション */
+    .content-section { padding: 80px 24px; max-width: 700px; margin: 0 auto; }
+    .content-block { height: 14px; background: rgba(255,255,255,0.05); border-radius: 7px; margin-bottom: 12px; }
+    .content-title { font-size: 18px; font-weight: 700; margin-bottom: 16px; }
+    .content-text { font-size: 13px; color: rgba(255,255,255,0.4); line-height: 1.8; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .parallax-bg, .parallax-orb { transition: none; }
+      .scroll-arrow { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <section class="parallax-section">
+    <div class="parallax-bg" data-parallax="0.4" id="parallax-bg"></div>
+    <div class="parallax-orb parallax-orb--1" data-parallax="0.25" id="parallax-orb1"></div>
+    <div class="parallax-orb parallax-orb--2" data-parallax="0.15" id="parallax-orb2"></div>
+    <div class="parallax-content">
+      <h1>Parallax<br><span>Background Demo</span></h1>
+      <p>背景とオーブが異なる速度でスクロールします</p>
+      <div class="scroll-hint" aria-hidden="true">
+        <span>スクロール</span>
+        <div class="scroll-arrow"></div>
+      </div>
+    </div>
+  </section>
+
+  <div style="background:#080818;">
+    <div class="content-section">
+      <h2 class="content-title">Parallax Effect</h2>
+      <p class="content-text">背景要素のスクロール速度をコンテンツより遅くすることで奥行き感が生まれます。transform: translateY() で GPU レンダリングを活用し、パフォーマンスを最大化しています。</p>
+    </div>
+    <div class="content-section" style="padding-top:0">
+      <div class="content-block" style="width:80%"></div>
+      <div class="content-block" style="width:65%"></div>
+      <div class="content-block" style="width:90%"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const bg   = document.getElementById('parallax-bg');
+      const orb1 = document.getElementById('parallax-orb1');
+      const orb2 = document.getElementById('parallax-orb2');
+
+      function onScroll() {
+        const y = window.scrollY;
+        bg.style.transform   = 'translateY(' + (y * 0.4)  + 'px)';
+        orb1.style.transform = 'translateY(' + (y * 0.25) + 'px)';
+        orb2.style.transform = 'translateY(' + (y * -0.15) + 'px)';
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+    })();
+  </script>
+</body>
+</html>

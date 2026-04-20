@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Webサイトで使用するエフェクトやパーツのギャラリー。一覧とタイトルで使いたいエフェクトが見つかる。">
+  <meta http-equiv="Content-Security-Policy"
+    content="
+      default-src 'self';
+      script-src 'self' 'unsafe-inline';
+      style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+      font-src 'self' https://fonts.gstatic.com;
+      img-src 'self' data:;
+      frame-src 'self';
+    ">
+  <title>Web Effect Gallery — 使いたくなるエフェクトがここにある</title>
+
+  <!-- Google Fonts: Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="src/assets/css/base.css">
+  <link rel="stylesheet" href="src/assets/css/layout.css">
+  <link rel="stylesheet" href="src/assets/css/components.css">
+</head>
+<body>
+
+<div class="site-wrapper">
+
+  <!-- =====================
+       ヘッダー
+       ===================== -->
+  <header class="site-header" role="banner">
+    <div class="container">
+      <div class="header-inner">
+
+        <a href="index.html" class="logo" aria-label="Web Effect Gallery トップへ">
+          <span class="logo__mark" aria-hidden="true">W</span>
+          <span>Web Effect Gallery</span>
+        </a>
+
+        <nav class="site-nav" aria-label="メインナビゲーション">
+          <ul class="site-nav__list" role="list">
+            <li><a href="gallery/header/index.html" class="nav-link">Header</a></li>
+            <li><a href="gallery/button/index.html" class="nav-link">Button</a></li>
+            <li><a href="gallery/footer/index.html" class="nav-link">Footer</a></li>
+            <li><a href="gallery/scroll/index.html" class="nav-link">Scroll</a></li>
+            <li><a href="gallery/loading/index.html" class="nav-link">Loading</a></li>
+            <li><a href="gallery/background/index.html" class="nav-link">Background</a></li>
+            <li><a href="gallery/video/index.html" class="nav-link">Video</a></li>
+          </ul>
+
+          <button
+            class="hamburger"
+            aria-label="メニューを開く"
+            aria-expanded="false"
+            aria-controls="site-nav-list">
+            <span class="hamburger__line" aria-hidden="true"></span>
+            <span class="hamburger__line" aria-hidden="true"></span>
+            <span class="hamburger__line" aria-hidden="true"></span>
+          </button>
+        </nav>
+
+      </div>
+    </div>
+  </header>
+
+  <main class="site-main" id="main-content">
+
+    <!-- =====================
+         ヒーロー
+         ===================== -->
+    <section class="hero section section--lg" aria-labelledby="hero-title">
+      <!-- 背景装飾 -->
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-bg__orb hero-bg__orb--1"></div>
+        <div class="hero-bg__orb hero-bg__orb--2"></div>
+      </div>
+
+      <div class="container">
+        <div class="hero__content">
+          <p class="hero__eyebrow">
+            <span class="hero__eyebrow-dot" aria-hidden="true"></span>
+            Web Effect Gallery
+          </p>
+
+          <h1 class="hero__title" id="hero-title">
+            使いたくなる<br>
+            <span class="hero__title-gradient">エフェクトがここにある</span>
+          </h1>
+
+          <p class="hero__description">
+            一覧とタイトルで、あなたの使いたいエフェクトが見つかる。<br>
+            ヘッダー・ボタン・スクロール・ローディング……<br>
+            Webパーツのインスピレーションをすぐに手に入れよう。
+          </p>
+
+          <div class="hero__actions">
+            <a href="#categories" class="btn btn--primary btn--lg">
+              ギャラリーを見る
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a href="https://github.com/" class="btn btn--secondary btn--lg" target="_blank" rel="noopener noreferrer">
+              <span aria-hidden="true">⭐</span>
+              GitHub
+            </a>
+          </div>
+
+          <div class="hero__scroll-hint" aria-hidden="true">
+            <span class="hero__scroll-arrow"></span>
+            <span>スクロールして見る</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================
+         カテゴリ
+         ===================== -->
+    <section class="section" id="categories" aria-labelledby="categories-title">
+      <div class="container">
+        <div class="glow-line" aria-hidden="true"></div>
+
+        <div class="section__header section__header--center">
+          <p class="section__eyebrow">Gallery Categories</p>
+          <h2 class="section__title" id="categories-title">カテゴリから探す</h2>
+          <p class="section__description">
+            使いたいパーツのカテゴリを選んで、気に入ったエフェクトのコードをそのまま使おう。
+          </p>
+        </div>
+
+        <ul class="category-grid" role="list">
+
+          <li>
+            <a href="gallery/header/index.html" class="category-card" data-reveal>
+              <span class="category-card__icon" aria-hidden="true">🔝</span>
+              <span class="category-card__arrow" aria-hidden="true">→</span>
+              <h3 class="category-card__name">Header</h3>
+              <p class="category-card__description">
+                スクロール追従・グラスモーフィズム・スプリットデザインなど、
+                印象的なヘッダーの実装例。
+              </p>
+              <span class="category-card__count">3 エフェクト</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="gallery/button/index.html" class="category-card" data-reveal>
+              <span class="category-card__icon" aria-hidden="true">🔘</span>
+              <span class="category-card__arrow" aria-hidden="true">→</span>
+              <h3 class="category-card__name">Button</h3>
+              <p class="category-card__description">
+                ネオングロウ・マグネティックホバー・液体充填アニメーションなど、
+                思わずクリックしたくなるボタン。
+              </p>
+              <span class="category-card__count">3 エフェクト</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="gallery/footer/index.html" class="category-card" data-reveal>
+              <span class="category-card__icon" aria-hidden="true">📋</span>
+              <span class="category-card__arrow" aria-hidden="true">→</span>
+              <h3 class="category-card__name">Footer</h3>
+              <p class="category-card__description">
+                ウェーブアニメーション・グリッドリンク・ミニマルダークなど、
+                完成度を高めるフッターデザイン。
+              </p>
+              <span class="category-card__count">3 エフェクト</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="gallery/scroll/index.html" class="category-card" data-reveal>
+              <span class="category-card__icon" aria-hidden="true">📜</span>
+              <span class="category-card__arrow" aria-hidden="true">→</span>
+              <h3 class="category-card__name">Scroll Effect</h3>
+              <p class="category-card__description">
+                フェードイン・パララックス・スクロール進捗バーなど、
+                スクロールに連動したダイナミックな演出。
+              </p>
+              <span class="category-card__count">3 エフェクト</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="gallery/loading/index.html" class="category-card" data-reveal>
+              <span class="category-card__icon" aria-hidden="true">⏳</span>
+              <span class="category-card__arrow" aria-hidden="true">→</span>
+              <h3 class="category-card__name">Loading</h3>
+              <p class="category-card__description">
+                ドットパルス・モーフィングシェイプ・プログレスバーなど、
+                待ち時間を楽しくするローディング演出。
+              </p>
+              <span class="category-card__count">3 エフェクト</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="gallery/background/index.html" class="category-card" data-reveal>
+              <span class="category-card__icon" aria-hidden="true">✨</span>
+              <span class="category-card__arrow" aria-hidden="true">→</span>
+              <h3 class="category-card__name">Background</h3>
+              <p class="category-card__description">
+                パーティクルネットワーク・グラデーションアニメーション・ノイズテクスチャなど、
+                空間を彩る背景エフェクト。
+              </p>
+              <span class="category-card__count">3 エフェクト</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="gallery/video/index.html" class="category-card" data-reveal>
+              <span class="category-card__icon" aria-hidden="true">🎬</span>
+              <span class="category-card__arrow" aria-hidden="true">→</span>
+              <h3 class="category-card__name">Video</h3>
+              <p class="category-card__description">
+                ビデオ背景ヒーロー・ホバー再生カード・テキストオーバーレイなど、
+                動画を活かしたWebパーツ。
+              </p>
+              <span class="category-card__count">3 エフェクト</span>
+            </a>
+          </li>
+
+        </ul>
+      </div>
+    </section>
+
+    <!-- =====================
+         利用について
+         ===================== -->
+    <section class="section section--sm" aria-labelledby="usage-title">
+      <div class="container">
+        <div class="divider divider--gradient" aria-hidden="true"></div>
+
+        <div class="section__header section__header--center">
+          <p class="section__eyebrow">How to Use</p>
+          <h2 class="section__title" id="usage-title">使い方</h2>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; max-width: 900px; margin: 0 auto;">
+
+          <div style="text-align: center; padding: 1.5rem;">
+            <div style="font-size: 2rem; margin-bottom: 1rem;" aria-hidden="true">🔍</div>
+            <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem;">1. 探す</h3>
+            <p style="font-size: 0.875rem; color: var(--color-text-muted); line-height: 1.6;">
+              カテゴリ一覧から使いたいパーツのジャンルを選んで、気に入ったエフェクトを見つける。
+            </p>
+          </div>
+
+          <div style="text-align: center; padding: 1.5rem;">
+            <div style="font-size: 2rem; margin-bottom: 1rem;" aria-hidden="true">👀</div>
+            <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem;">2. 確認する</h3>
+            <p style="font-size: 0.875rem; color: var(--color-text-muted); line-height: 1.6;">
+              プレビューで動きを確認。コードブロックでHTML・CSS・JSの実装を確認する。
+            </p>
+          </div>
+
+          <div style="text-align: center; padding: 1.5rem;">
+            <div style="font-size: 2rem; margin-bottom: 1rem;" aria-hidden="true">📋</div>
+            <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem;">3. 使う</h3>
+            <p style="font-size: 0.875rem; color: var(--color-text-muted); line-height: 1.6;">
+              コードをコピーして自分のプロジェクトに貼り付ける。外部ライブラリはCDNリンクを参照。
+            </p>
+          </div>
+
+        </div>
+
+        <!-- 免責事項 -->
+        <p style="
+          text-align: center;
+          font-size: 0.75rem;
+          color: var(--color-text-dim);
+          margin-top: 2rem;
+          padding: 1rem 1.5rem;
+          border: 1px solid var(--color-border);
+          border-radius: var(--radius-lg);
+          max-width: 700px;
+          margin-inline: auto;
+          margin-top: 3rem;
+        ">
+          ⚠️ 本サイトで紹介する外部ライブラリおよびCDNリンクのご利用は、
+          利用者の自己責任でお願いします。
+          各ライブラリのライセンス・利用規約を必ずご確認ください。
+        </p>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================
+       フッター
+       ===================== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-inner">
+        <span class="footer-logo">Web Effect Gallery</span>
+
+        <nav class="footer-links" aria-label="フッターナビゲーション">
+          <a href="docs/DESIGN.md" class="footer-link">Design</a>
+          <a href="docs/security-policy.md" class="footer-link">Security</a>
+          <a href="https://github.com/" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
+
+        <p class="footer-copy">
+          &copy; <span id="footer-year"></span> Web Effect Gallery. MIT License.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+</div><!-- /.site-wrapper -->
+
+<script src="src/assets/js/main.js"></script>
+<script>
+  // フッターの年を動的に設定
+  const yearEl = document.getElementById('footer-year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

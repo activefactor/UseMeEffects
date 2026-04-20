@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preview: Sticky Fade Header</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, "Segoe UI", sans-serif;
+      background: #0d0d1a;
+      color: #f0f0f0;
+    }
+
+    /* ============================
+       Sticky Fade Header
+       ============================
+       スクロールに応じてJSで .is-scrolled を付与。
+       背景・ブラーがトランジション。
+    */
+    .demo-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      background: rgba(13, 13, 26, 0);
+      backdrop-filter: blur(0px);
+      -webkit-backdrop-filter: blur(0px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0);
+      transition:
+        background 0.35s ease,
+        backdrop-filter 0.35s ease,
+        border-color 0.35s ease;
+    }
+
+    .demo-header.is-scrolled {
+      background: rgba(13, 13, 26, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .demo-header__logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+    }
+
+    .demo-header__logo-mark {
+      width: 28px;
+      height: 28px;
+      background: linear-gradient(135deg, #7c3aed, #06b6d4);
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .demo-header__nav {
+      display: flex;
+      gap: 4px;
+      margin-left: auto;
+    }
+
+    .demo-header__nav a {
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(240, 240, 240, 0.7);
+      padding: 6px 12px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .demo-header__nav a:hover {
+      color: #f0f0f0;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* メインコンテンツ */
+    .demo-main {
+      padding-top: 64px;
+    }
+
+    /* ヒーロー */
+    .demo-hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 24px;
+      background:
+        radial-gradient(ellipse 60% 50% at 80% 20%, rgba(124, 58, 237, 0.3), transparent),
+        radial-gradient(ellipse 50% 40% at 20% 80%, rgba(6, 182, 212, 0.2), transparent),
+        #0d0d1a;
+      position: relative;
+    }
+
+    .demo-hero__scroll-hint {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 12px;
+      color: rgba(255,255,255,0.3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .demo-hero__scroll-arrow {
+      width: 16px;
+      height: 16px;
+      border-right: 2px solid rgba(255,255,255,0.3);
+      border-bottom: 2px solid rgba(255,255,255,0.3);
+      transform: rotate(45deg);
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: rotate(45deg) translateY(0); }
+      50% { transform: rotate(45deg) translateY(4px); }
+    }
+
+    .demo-hero h1 {
+      font-size: clamp(28px, 5vw, 48px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .demo-hero h1 span {
+      background: linear-gradient(135deg, #a78bfa, #22d3ee);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .demo-hero p {
+      font-size: 15px;
+      color: rgba(240, 240, 240, 0.55);
+      line-height: 1.7;
+      max-width: 440px;
+    }
+
+    /* コンテンツエリア */
+    .demo-content {
+      padding: 60px 24px;
+      max-width: 700px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .demo-content__block {
+      height: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 7px;
+    }
+
+    .demo-content__block--short { width: 65%; }
+    .demo-content__block--med   { width: 80%; }
+    .demo-content__block--long  { width: 100%; }
+    .demo-content__block--gap   { height: 8px; width: 0; }
+
+    .demo-content__title {
+      height: 22px;
+      width: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 5px;
+      margin-bottom: 8px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .demo-header { transition: none; }
+      .demo-hero__scroll-arrow { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Fade Header -->
+  <header class="demo-header" id="demo-header">
+    <div class="demo-header__logo">
+      <div class="demo-header__logo-mark">W</div>
+      <span>Web Effect Gallery</span>
+    </div>
+    <nav class="demo-header__nav" aria-label="デモナビゲーション">
+      <a href="#">Home</a>
+      <a href="#">Works</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+    </nav>
+  </header>
+
+  <main class="demo-main">
+    <section class="demo-hero">
+      <h1>Sticky Fade<br><span>Header Demo</span></h1>
+      <p>スクロールすると背景が現れます。上へ戻ると透明に戻ります。</p>
+      <div class="demo-hero__scroll-hint" aria-hidden="true">
+        <span>スクロール</span>
+        <div class="demo-hero__scroll-arrow"></div>
+      </div>
+    </section>
+
+    <div class="demo-content" aria-hidden="true">
+      <div class="demo-content__title"></div>
+      <div class="demo-content__block demo-content__block--long"></div>
+      <div class="demo-content__block demo-content__block--med"></div>
+      <div class="demo-content__block demo-content__block--short"></div>
+      <div class="demo-content__block demo-content__block--gap"></div>
+      <div class="demo-content__title"></div>
+      <div class="demo-content__block demo-content__block--long"></div>
+      <div class="demo-content__block demo-content__block--long"></div>
+      <div class="demo-content__block demo-content__block--med"></div>
+      <div class="demo-content__block demo-content__block--short"></div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var header = document.getElementById('demo-header');
+      var lastY = 0;
+
+      function onScroll() {
+        var y = window.scrollY;
+        if (y > 60) {
+          header.classList.add('is-scrolled');
+        } else {
+          header.classList.remove('is-scrolled');
+        }
+        lastY = y;
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+    })();
+  </script>
+
+</body>
+</html>

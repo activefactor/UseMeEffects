@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preview: Progress Screen Loader</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, "Segoe UI", sans-serif; background: #0a0a18; color: #f0f0f0; overflow: hidden; }
+
+    /* ============================
+       Progress Screen Loader
+       DOMContentLoaded 後に非表示にする。
+       prefers-reduced-motion でアニメ省略。
+    */
+    .loading-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #0a0a18;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+
+    .loading-screen.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    /* ロゴ */
+    .loading-screen__logo {
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, #7c3aed, #06b6d4);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; font-weight: 900; color: #fff;
+      animation: logo-pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes logo-pulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(124,58,237,0); }
+      50% { transform: scale(1.05); box-shadow: 0 0 30px rgba(124,58,237,0.4); }
+    }
+
+    /* テキスト */
+    .loading-screen__title {
+      font-size: 16px; font-weight: 700;
+      letter-spacing: -0.02em;
+      color: rgba(255,255,255,0.8);
+    }
+
+    /* プログレストラック */
+    .loading-screen__track {
+      width: 200px; height: 3px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .loading-screen__fill {
+      height: 100%;
+      background: linear-gradient(to right, #7c3aed, #06b6d4);
+      border-radius: 2px;
+      width: 0%;
+      transition: width 0.2s linear;
+    }
+
+    /* パーセンテージ */
+    .loading-screen__pct {
+      font-size: 13px;
+      font-family: monospace;
+      font-weight: 600;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 0.05em;
+    }
+
+    /* 背景装飾 */
+    .loading-screen__bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 50% 40% at 20% 30%, rgba(124,58,237,0.12), transparent),
+        radial-gradient(ellipse 40% 50% at 80% 70%, rgba(6,182,212,0.08), transparent);
+      z-index: -1;
+    }
+
+    /* ページコンテンツ */
+    .page-content {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 24px;
+      gap: 16px;
+    }
+
+    .page-content h1 { font-size: clamp(22px,4vw,36px); font-weight: 800; letter-spacing: -0.03em; }
+    .page-content h1 span { background: linear-gradient(135deg, #a78bfa, #67e8f9); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .page-content p { font-size: 13px; color: rgba(255,255,255,0.4); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .loading-screen__logo { animation: none; }
+      .loading-screen__fill { transition: none; }
+      .loading-screen { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ローディング画面 -->
+  <div class="loading-screen" id="loading-screen" role="status" aria-label="読み込み中">
+    <div class="loading-screen__bg" aria-hidden="true"></div>
+    <div class="loading-screen__logo" aria-hidden="true">W</div>
+    <p class="loading-screen__title">Web Effect Gallery</p>
+    <div class="loading-screen__track" aria-hidden="true">
+      <div class="loading-screen__fill" id="loading-fill"></div>
+    </div>
+    <p class="loading-screen__pct" id="loading-pct" aria-live="polite">0%</p>
+  </div>
+
+  <!-- ページ本体 -->
+  <main class="page-content">
+    <h1>Loading Complete!<br><span>Page Loaded</span></h1>
+    <p>ローディング画面が非表示になりました。</p>
+  </main>
+
+  <script>
+    (function () {
+      const screen  = document.getElementById('loading-screen');
+      const fill    = document.getElementById('loading-fill');
+      const pctEl   = document.getElementById('loading-pct');
+      let progress  = 0;
+      let interval;
+
+      function updateProgress(value) {
+        progress = Math.min(value, 100);
+        fill.style.width = progress + '%';
+        pctEl.textContent = Math.round(progress) + '%';
+      }
+
+      // デモ用: 徐々に進捗を増やし、100% で画面を非表示
+      interval = setInterval(function () {
+        progress += Math.random() * 8 + 2;
+        if (progress >= 100) {
+          updateProgress(100);
+          clearInterval(interval);
+          setTimeout(function () {
+            screen.classList.add('is-hidden');
+            screen.addEventListener('transitionend', function () {
+              // ローディング完了後にループ再起動（デモ用）
+              setTimeout(function () {
+                screen.classList.remove('is-hidden');
+                updateProgress(0);
+                progress = 0;
+                interval = setInterval(arguments.callee, 80);
+              }, 2000);
+            }, { once: true });
+          }, 300);
+        } else {
+          updateProgress(progress);
+        }
+      }, 80);
+    })();
+  </script>
+
+</body>
+</html>

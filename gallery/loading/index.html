@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ローディングアニメーションギャラリー。ドットパルス・モーフィングシェイプ・プログレス画面など。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src 'self';">
+  <title>Loading Gallery — Web Effect Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../src/assets/css/base.css">
+  <link rel="stylesheet" href="../../src/assets/css/layout.css">
+  <link rel="stylesheet" href="../../src/assets/css/components.css">
+  <link rel="stylesheet" href="../../src/assets/css/gallery.css">
+</head>
+<body>
+<div class="site-wrapper">
+  <header class="site-header" role="banner">
+    <div class="container"><div class="header-inner">
+      <a href="../../index.html" class="logo" aria-label="Web Effect Gallery トップへ"><span class="logo__mark" aria-hidden="true">W</span><span>Web Effect Gallery</span></a>
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <ul class="site-nav__list" role="list">
+          <li><a href="../../gallery/header/index.html" class="nav-link">Header</a></li>
+          <li><a href="../../gallery/button/index.html" class="nav-link">Button</a></li>
+          <li><a href="../../gallery/footer/index.html" class="nav-link">Footer</a></li>
+          <li><a href="../../gallery/scroll/index.html" class="nav-link">Scroll</a></li>
+          <li><a href="../../gallery/loading/index.html" class="nav-link">Loading</a></li>
+          <li><a href="../../gallery/background/index.html" class="nav-link">Background</a></li>
+          <li><a href="../../gallery/video/index.html" class="nav-link">Video</a></li>
+        </ul>
+        <button class="hamburger" aria-label="メニューを開く" aria-expanded="false"><span class="hamburger__line" aria-hidden="true"></span><span class="hamburger__line" aria-hidden="true"></span><span class="hamburger__line" aria-hidden="true"></span></button>
+      </nav>
+    </div></div>
+  </header>
+  <main class="site-main" id="main-content">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="パンくずリスト"><a href="../../index.html" class="breadcrumb__item">Top</a><span class="breadcrumb__separator">/</span><span class="breadcrumb__item breadcrumb__item--current">Loading</span></nav>
+      <div class="gallery-page-header">
+        <p class="section__eyebrow">Loading Gallery</p>
+        <h1 class="section__title">ローディングエフェクト</h1>
+        <p class="section__description">ドットパルス・モーフィングシェイプ・プログレス画面など、待ち時間をデザインに変えるローディング実装集。</p>
+      </div>
+      <ul class="effect-grid" role="list">
+        <li>
+          <article class="effect-card" data-reveal>
+            <div class="effect-card__preview" aria-hidden="true">
+              <div class="preview-dot-pulse">
+                <div class="preview-dot-pulse__dot"></div>
+                <div class="preview-dot-pulse__dot"></div>
+                <div class="preview-dot-pulse__dot"></div>
+              </div>
+              <span class="effect-card__preview-label">CSS</span>
+            </div>
+            <div class="effect-card__body">
+              <div class="effect-card__tags"><span class="tag tag--accent">CSS</span><span class="tag">Animation</span><span class="tag">Keyframes</span></div>
+              <h2 class="effect-card__title">Dot Pulse Loader</h2>
+              <p class="effect-card__description">3つのドットが順番に脈動するローディングインジケーター。CSSアニメーションのみで実装。ボタン内への組み込みも可能。</p>
+              <div class="effect-card__footer"><a href="01-dot-pulse/index.html" class="effect-card__link">詳細を見る <span aria-hidden="true">→</span></a><span class="tag">ライブラリなし</span></div>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="effect-card" data-reveal>
+            <div class="effect-card__preview" aria-hidden="true">
+              <div class="preview-morphing">
+                <div class="preview-morphing__shape"></div>
+              </div>
+              <span class="effect-card__preview-label">CSS</span>
+            </div>
+            <div class="effect-card__body">
+              <div class="effect-card__tags"><span class="tag tag--cyan">CSS</span><span class="tag">border-radius</span><span class="tag">Keyframes</span></div>
+              <h2 class="effect-card__title">Morphing Shape Loader</h2>
+              <p class="effect-card__description">border-radius を変化させて形状がモーフィングするローダー。CSSアニメーションのみのシンプルな実装。</p>
+              <div class="effect-card__footer"><a href="02-morphing-shape/index.html" class="effect-card__link">詳細を見る <span aria-hidden="true">→</span></a><span class="tag">ライブラリなし</span></div>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="effect-card" data-reveal>
+            <div class="effect-card__preview" aria-hidden="true">
+              <div class="preview-progress-screen">
+                <div class="preview-progress-screen__logo"></div>
+                <div class="preview-progress-screen__track"><div class="preview-progress-screen__fill"></div></div>
+                <div class="preview-progress-screen__pct">Loading...</div>
+              </div>
+              <span class="effect-card__preview-label">CSS + JS</span>
+            </div>
+            <div class="effect-card__body">
+              <div class="effect-card__tags"><span class="tag tag--accent">CSS</span><span class="tag">JavaScript</span><span class="tag">Full Screen</span></div>
+              <h2 class="effect-card__title">Progress Screen Loader</h2>
+              <p class="effect-card__description">フルスクリーンのローディング画面。プログレスバーとパーセンテージカウンター付き。ページ読み込み完了で非表示。</p>
+              <div class="effect-card__footer"><a href="03-progress-screen/index.html" class="effect-card__link">詳細を見る <span aria-hidden="true">→</span></a><span class="tag">ライブラリなし</span></div>
+            </div>
+          </article>
+        </li>
+      </ul>
+    </div>
+  </main>
+  <footer class="site-footer" role="contentinfo"><div class="container"><div class="footer-inner">
+    <span class="footer-logo">Web Effect Gallery</span>
+    <nav class="footer-links"><a href="../../index.html" class="footer-link">Top</a></nav>
+    <p class="footer-copy">&copy; <span class="js-year"></span> Web Effect Gallery.</p>
+  </div></div></footer>
+</div>
+<script src="../../src/assets/js/main.js"></script>
+<script>document.querySelectorAll('.js-year').forEach(function(el){ el.textContent = new Date().getFullYear(); });</script>
+</body>
+</html>
