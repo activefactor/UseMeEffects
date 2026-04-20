@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preview: Video Split Comparison</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { min-height: 100vh; background: #0a0a18; font-family: -apple-system, "Segoe UI", sans-serif; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 32px 24px; }
+
+    .split-player {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      aspect-ratio: 16/9;
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: ew-resize;
+      user-select: none;
+    }
+
+    .split-player__video {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+
+    /* before側：フィルターなし（右半分をclip） */
+    .split-player__before {
+      z-index: 1;
+      clip-path: inset(0 50% 0 0);
+    }
+
+    /* after側：グレースケールフィルター */
+    .split-player__after {
+      z-index: 0;
+      filter: grayscale(100%);
+    }
+
+    /* 仕切り線 */
+    .split-player__divider {
+      position: absolute;
+      top: 0; bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: #fff;
+      z-index: 2;
+      transform: translateX(-50%);
+    }
+
+    /* ハンドル */
+    .split-player__handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: #fff;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: #333;
+      font-weight: 900;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    }
+
+    .split-label {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 560px;
+    }
+
+    .split-label span {
+      font-size: 11px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hint { font-size: 11px; color: rgba(255,255,255,0.25); }
+  </style>
+</head>
+<body>
+  <div class="split-player" id="split">
+    <video class="split-player__video split-player__before" id="before-vid"
+           src="../../../src/assets/video/sample_movie_01.mp4"
+           autoplay muted loop playsinline aria-hidden="true"></video>
+    <video class="split-player__video split-player__after" id="after-vid"
+           src="../../../src/assets/video/sample_movie_01.mp4"
+           autoplay muted loop playsinline aria-hidden="true"></video>
+    <div class="split-player__divider" id="divider"></div>
+    <div class="split-player__handle" aria-hidden="true">⇔</div>
+  </div>
+  <div class="split-label">
+    <span>Original</span>
+    <span>Grayscale</span>
+  </div>
+  <p class="hint">← ドラッグして比較 →</p>
+
+  <script>
+    var split = document.getElementById('split');
+    var beforeVid = document.getElementById('before-vid');
+    var divider = document.getElementById('divider');
+    var handle = split.querySelector('.split-player__handle');
+    var dragging = false;
+
+    function setPos(x) {
+      var rect = split.getBoundingClientRect();
+      var pct = Math.max(0, Math.min(100, (x - rect.left) / rect.width * 100));
+      beforeVid.style.clipPath = 'inset(0 ' + (100 - pct) + '% 0 0)';
+      divider.style.left = pct + '%';
+      handle.style.left = pct + '%';
+    }
+
+    split.addEventListener('mousedown', function(e) { dragging = true; setPos(e.clientX); });
+    window.addEventListener('mousemove', function(e) { if (dragging) setPos(e.clientX); });
+    window.addEventListener('mouseup', function() { dragging = false; });
+
+    split.addEventListener('touchstart', function(e) { dragging = true; setPos(e.touches[0].clientX); }, { passive: true });
+    window.addEventListener('touchmove', function(e) { if (dragging) setPos(e.touches[0].clientX); }, { passive: true });
+    window.addEventListener('touchend', function() { dragging = false; });
+  </script>
+</body>
+</html>

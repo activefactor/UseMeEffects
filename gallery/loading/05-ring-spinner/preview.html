@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preview: Ring Spinner</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { min-height: 100vh; background: #0a0a18; display: flex; align-items: center; justify-content: center; gap: 48px; flex-wrap: wrap; padding: 40px; font-family: -apple-system, "Segoe UI", sans-serif; }
+
+    .ring {
+      display: inline-block;
+      border-radius: 50%;
+      border-style: solid;
+      border-color: rgba(255,255,255,0.1);
+      animation: ring-spin 0.9s linear infinite;
+    }
+
+    .ring--sm  { width: 32px; height: 32px; border-width: 3px; }
+    .ring--md  { width: 48px; height: 48px; border-width: 4px; }
+    .ring--lg  { width: 64px; height: 64px; border-width: 5px; }
+
+    .ring--purple { border-top-color: #7c3aed; }
+    .ring--cyan   { border-top-color: #06b6d4; }
+    .ring--multi  {
+      border-top-color: #7c3aed;
+      border-right-color: #06b6d4;
+      border-bottom-color: #a78bfa;
+    }
+
+    @keyframes ring-spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .ring-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .ring-label {
+      font-size: 11px;
+      color: rgba(255,255,255,0.3);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ring { animation: none; border-top-color: #7c3aed; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ring-wrap">
+    <div class="ring ring--sm ring--purple" role="status" aria-label="読み込み中"></div>
+    <span class="ring-label">Small</span>
+  </div>
+  <div class="ring-wrap">
+    <div class="ring ring--md ring--cyan" role="status" aria-label="読み込み中"></div>
+    <span class="ring-label">Medium</span>
+  </div>
+  <div class="ring-wrap">
+    <div class="ring ring--lg ring--multi" role="status" aria-label="読み込み中"></div>
+    <span class="ring-label">Multi Color</span>
+  </div>
+</body>
+</html>

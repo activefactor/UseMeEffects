@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preview: Social Links Footer</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #080818; font-family: -apple-system, "Segoe UI", sans-serif; color: #fff; min-height: 100vh; display: flex; flex-direction: column; }
+    .spacer { flex: 1; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.15); font-size: 12px; }
+
+    .social-footer {
+      background: #0d0d22;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 40px 24px 28px;
+    }
+
+    .social-footer__inner {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .social-footer__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      margin-bottom: 24px;
+    }
+
+    .social-footer__brand { }
+    .social-footer__logo { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
+    .social-footer__tagline { font-size: 11px; color: rgba(255,255,255,0.35); }
+
+    .social-footer__icons {
+      display: flex;
+      gap: 10px;
+    }
+
+    .social-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s, border-color 0.2s;
+    }
+
+    .social-icon:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255,255,255,0.2);
+    }
+
+    .social-icon--x:hover      { background: rgba(0,0,0,0.4); }
+    .social-icon--github:hover  { background: rgba(36,41,46,0.8); }
+    .social-icon--dribbble:hover{ background: rgba(234,76,137,0.2); }
+    .social-icon--youtube:hover { background: rgba(255,0,0,0.2); }
+
+    .social-footer__bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .social-footer__nav { display: flex; gap: 16px; }
+    .social-footer__nav a { font-size: 11px; color: rgba(255,255,255,0.35); text-decoration: none; }
+    .social-footer__nav a:hover { color: rgba(255,255,255,0.7); }
+
+    .social-footer__copy { font-size: 11px; color: rgba(255,255,255,0.25); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .social-icon { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="spacer">↑ page content ↑</div>
+  <footer class="social-footer">
+    <div class="social-footer__inner">
+      <div class="social-footer__top">
+        <div class="social-footer__brand">
+          <p class="social-footer__logo">UseMe Effects</p>
+          <p class="social-footer__tagline">Web UI Effects Gallery</p>
+        </div>
+        <div class="social-footer__icons">
+          <a href="#" class="social-icon social-icon--x" aria-label="X (Twitter)">𝕏</a>
+          <a href="#" class="social-icon social-icon--github" aria-label="GitHub">⌥</a>
+          <a href="#" class="social-icon social-icon--dribbble" aria-label="Dribbble">◉</a>
+          <a href="#" class="social-icon social-icon--youtube" aria-label="YouTube">▶</a>
+        </div>
+      </div>
+      <div class="social-footer__bottom">
+        <nav class="social-footer__nav">
+          <a href="#">About</a>
+          <a href="#">Works</a>
+          <a href="#">Privacy</a>
+          <a href="#">Contact</a>
+        </nav>
+        <p class="social-footer__copy">&copy; 2026 UseMe Effects</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

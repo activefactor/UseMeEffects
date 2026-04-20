@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preview: Newsletter Footer</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0a0a18; font-family: -apple-system, "Segoe UI", sans-serif; color: #fff; min-height: 100vh; display: flex; flex-direction: column; }
+    .spacer { flex: 1; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.15); font-size: 12px; }
+
+    .nl-footer {
+      background: #0d0d1f;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 48px 24px 32px;
+    }
+
+    .nl-footer__inner {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .nl-footer__newsletter {
+      text-align: center;
+      padding: 32px;
+      background: linear-gradient(135deg, rgba(124,58,237,0.1), rgba(6,182,212,0.06));
+      border: 1px solid rgba(124,58,237,0.2);
+      border-radius: 16px;
+      margin-bottom: 40px;
+    }
+
+    .nl-footer__eyebrow {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #a78bfa;
+      margin-bottom: 12px;
+    }
+
+    .nl-footer__title {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .nl-footer__desc {
+      font-size: 12px;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 20px;
+    }
+
+    .nl-footer__form {
+      display: flex;
+      gap: 8px;
+      max-width: 380px;
+      margin: 0 auto;
+    }
+
+    .nl-footer__input {
+      flex: 1;
+      padding: 10px 16px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      color: #fff;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .nl-footer__input::placeholder { color: rgba(255,255,255,0.3); }
+    .nl-footer__input:focus { border-color: #7c3aed; }
+
+    .nl-footer__submit {
+      padding: 10px 20px;
+      background: linear-gradient(135deg, #7c3aed, #06b6d4);
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 0.2s;
+    }
+
+    .nl-footer__submit:hover { opacity: 0.85; }
+
+    .nl-footer__bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .nl-footer__logo { font-size: 13px; font-weight: 800; color: rgba(255,255,255,0.7); }
+
+    .nl-footer__links { display: flex; gap: 16px; }
+    .nl-footer__links a { font-size: 11px; color: rgba(255,255,255,0.35); text-decoration: none; }
+    .nl-footer__links a:hover { color: rgba(255,255,255,0.7); }
+
+    .nl-footer__copy { font-size: 11px; color: rgba(255,255,255,0.25); }
+  </style>
+</head>
+<body>
+  <div class="spacer">↑ page content ↑</div>
+  <footer class="nl-footer">
+    <div class="nl-footer__inner">
+      <div class="nl-footer__newsletter">
+        <p class="nl-footer__eyebrow">Newsletter</p>
+        <h2 class="nl-footer__title">最新エフェクトを受け取る</h2>
+        <p class="nl-footer__desc">新しいUIエフェクトが追加されたらお知らせします。</p>
+        <form class="nl-footer__form" onsubmit="return false;">
+          <input class="nl-footer__input" type="email" placeholder="メールアドレス">
+          <button class="nl-footer__submit" type="submit">登録</button>
+        </form>
+      </div>
+      <div class="nl-footer__bottom">
+        <span class="nl-footer__logo">UseMe Effects</span>
+        <nav class="nl-footer__links">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Contact</a>
+        </nav>
+        <p class="nl-footer__copy">&copy; 2026 UseMe Effects</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

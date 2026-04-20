@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preview: Count Up on Scroll</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #050510; font-family: -apple-system, "Segoe UI", sans-serif; color: #fff; }
+
+    .section-spacer {
+      min-height: 60vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.15);
+      font-size: 13px;
+    }
+
+    .stats-section {
+      padding: 80px 24px;
+      background: linear-gradient(180deg, rgba(124,58,237,0.04), rgba(6,182,212,0.04));
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      max-width: 560px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .stat-item { }
+
+    .stat-item__num {
+      font-size: clamp(32px, 6vw, 48px);
+      font-weight: 900;
+      background: linear-gradient(135deg, #a78bfa, #06b6d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .stat-item__suffix {
+      font-size: 0.55em;
+      font-weight: 700;
+    }
+
+    .stat-item__label {
+      font-size: 11px;
+      color: rgba(255,255,255,0.4);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .hint {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 11px;
+      color: rgba(255,255,255,0.25);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="section-spacer">↓ スクロールすると数字がカウントアップします</div>
+
+  <div class="stats-section">
+    <div class="stats-grid">
+      <div class="stat-item js-countup" data-target="120" data-suffix="+">
+        <div class="stat-item__num"><span class="js-num">0</span><span class="stat-item__suffix">+</span></div>
+        <p class="stat-item__label">Effects</p>
+      </div>
+      <div class="stat-item js-countup" data-target="5000" data-suffix="+">
+        <div class="stat-item__num"><span class="js-num">0</span><span class="stat-item__suffix">+</span></div>
+        <p class="stat-item__label">Downloads</p>
+      </div>
+      <div class="stat-item js-countup" data-target="99" data-suffix="%">
+        <div class="stat-item__num"><span class="js-num">0</span><span class="stat-item__suffix">%</span></div>
+        <p class="stat-item__label">Pure JS</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="hint">↑ 上にスクロールするとリセットされます</p>
+
+  <script>
+    (function () {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.querySelectorAll('.js-countup').forEach(function(el) {
+          el.querySelector('.js-num').textContent = el.dataset.target;
+        });
+        return;
+      }
+
+      function animateCount(el) {
+        var target = parseInt(el.dataset.target, 10);
+        var numEl = el.querySelector('.js-num');
+        var start = 0;
+        var duration = 1600;
+        var startTime = null;
+
+        function step(ts) {
+          if (!startTime) startTime = ts;
+          var progress = Math.min((ts - startTime) / duration, 1);
+          var ease = 1 - Math.pow(1 - progress, 3);
+          numEl.textContent = Math.floor(ease * target);
+          if (progress < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            animateCount(entry.target);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.4 });
+
+      document.querySelectorAll('.js-countup').forEach(function(el) {
+        observer.observe(el);
+      });
+    })();
+  </script>
+</body>
+</html>

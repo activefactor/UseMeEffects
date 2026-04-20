@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preview: Ripple Click Button</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { min-height: 100vh; background: #0a0a18; display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap; padding: 40px 24px; font-family: -apple-system, "Segoe UI", sans-serif; }
+
+    .ripple-btn {
+      position: relative;
+      overflow: hidden;
+      padding: 14px 32px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .ripple-btn:hover { opacity: 0.9; }
+
+    .ripple-btn--primary { background: linear-gradient(135deg, #7c3aed, #5b21b6); }
+    .ripple-btn--cyan    { background: linear-gradient(135deg, #0891b2, #06b6d4); }
+    .ripple-btn--dark    { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); }
+
+    /* 波紋 */
+    .ripple-btn__ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.35);
+      transform: scale(0);
+      animation: ripple-expand 0.6s linear;
+      pointer-events: none;
+    }
+
+    @keyframes ripple-expand {
+      to { transform: scale(4); opacity: 0; }
+    }
+
+    .demo-label {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 11px;
+      color: rgba(255,255,255,0.3);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <button class="ripple-btn ripple-btn--primary">Primary</button>
+  <button class="ripple-btn ripple-btn--cyan">Cyan</button>
+  <button class="ripple-btn ripple-btn--dark">Ghost</button>
+
+  <p class="demo-label">クリックすると波紋が広がります</p>
+
+  <script>
+    document.querySelectorAll('.ripple-btn').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        var rect = btn.getBoundingClientRect();
+        var size = Math.max(rect.width, rect.height);
+        var x = e.clientX - rect.left - size / 2;
+        var y = e.clientY - rect.top - size / 2;
+
+        var ripple = document.createElement('span');
+        ripple.className = 'ripple-btn__ripple';
+        ripple.style.width = ripple.style.height = size + 'px';
+        ripple.style.left = x + 'px';
+        ripple.style.top = y + 'px';
+        btn.appendChild(ripple);
+
+        ripple.addEventListener('animationend', function () { ripple.remove(); });
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preview: Video Modal</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { min-height: 100vh; background: #0a0a18; font-family: -apple-system, "Segoe UI", sans-serif; color: #fff; display: flex; align-items: center; justify-content: center; padding: 32px 24px; }
+
+    .thumb-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      max-width: 480px;
+      width: 100%;
+    }
+
+    .thumb {
+      position: relative;
+      aspect-ratio: 16/9;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      background: #111;
+    }
+
+    .thumb video {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    .thumb__overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .thumb:hover .thumb__overlay { background: rgba(0,0,0,0.1); }
+
+    .thumb__play {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(6px);
+      border: 1.5px solid rgba(255,255,255,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .thumb:hover .thumb__play {
+      transform: scale(1.1);
+      background: rgba(124,58,237,0.5);
+    }
+
+    /* モーダル */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    .modal.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal__inner {
+      width: 100%;
+      max-width: 640px;
+      background: #111;
+      border-radius: 14px;
+      overflow: hidden;
+      transform: scale(0.95);
+      transition: transform 0.2s;
+    }
+
+    .modal.is-open .modal__inner { transform: scale(1); }
+
+    .modal__video {
+      width: 100%;
+      aspect-ratio: 16/9;
+      display: block;
+      background: #000;
+    }
+
+    .modal__close {
+      position: absolute;
+      top: 16px; right: 16px;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .modal__close:hover { background: rgba(255,255,255,0.2); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .modal, .modal__inner { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="thumb-grid">
+    <div class="thumb" data-src="../../../src/assets/video/sample_movie_01.mp4">
+      <video src="../../../src/assets/video/sample_movie_01.mp4" muted loop playsinline aria-hidden="true"></video>
+      <div class="thumb__overlay"><div class="thumb__play">▶</div></div>
+    </div>
+    <div class="thumb" data-src="../../../src/assets/video/sample_movie_01.mp4">
+      <video src="../../../src/assets/video/sample_movie_01.mp4" muted loop playsinline aria-hidden="true"></video>
+      <div class="thumb__overlay"><div class="thumb__play">▶</div></div>
+    </div>
+    <div class="thumb" data-src="../../../src/assets/video/sample_movie_01.mp4">
+      <video src="../../../src/assets/video/sample_movie_01.mp4" muted loop playsinline aria-hidden="true"></video>
+      <div class="thumb__overlay"><div class="thumb__play">▶</div></div>
+    </div>
+    <div class="thumb" data-src="../../../src/assets/video/sample_movie_01.mp4">
+      <video src="../../../src/assets/video/sample_movie_01.mp4" muted loop playsinline aria-hidden="true"></video>
+      <div class="thumb__overlay"><div class="thumb__play">▶</div></div>
+    </div>
+  </div>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="動画プレイヤー">
+    <div class="modal__inner">
+      <video class="modal__video" id="modal-video" controls></video>
+    </div>
+    <button class="modal__close" id="modal-close" aria-label="閉じる">×</button>
+  </div>
+
+  <script>
+    var modal = document.getElementById('modal');
+    var modalVideo = document.getElementById('modal-video');
+
+    document.querySelectorAll('.thumb').forEach(function(thumb) {
+      var v = thumb.querySelector('video');
+      thumb.addEventListener('mouseenter', function() { v.play().catch(function(){}); });
+      thumb.addEventListener('mouseleave', function() { v.pause(); v.currentTime = 0; });
+      thumb.addEventListener('click', function() {
+        modalVideo.src = thumb.dataset.src;
+        modal.classList.add('is-open');
+        modalVideo.play().catch(function(){});
+      });
+    });
+
+    document.getElementById('modal-close').addEventListener('click', closeModal);
+    modal.addEventListener('click', function(e) { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeModal(); });
+
+    function closeModal() {
+      modal.classList.remove('is-open');
+      modalVideo.pause();
+      modalVideo.src = '';
+    }
+  </script>
+</body>
+</html>

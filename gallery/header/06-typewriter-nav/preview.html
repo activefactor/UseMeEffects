@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preview: Typewriter Nav Header</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #050510; font-family: -apple-system, "Segoe UI", sans-serif; color: #fff; min-height: 100vh; display: flex; flex-direction: column; }
+
+    .tw-header {
+      position: sticky;
+      top: 0;
+      background: rgba(5,5,16,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      z-index: 100;
+    }
+
+    .tw-header__inner {
+      max-width: 800px;
+      margin: 0 auto;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      gap: 16px;
+    }
+
+    .tw-header__logo {
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .tw-header__tagline {
+      font-size: 12px;
+      color: #a78bfa;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0;
+      overflow: hidden;
+    }
+
+    .tw-header__text {
+      white-space: nowrap;
+    }
+
+    .tw-header__cursor {
+      display: inline-block;
+      width: 2px;
+      height: 14px;
+      background: #a78bfa;
+      margin-left: 1px;
+      animation: blink-cursor 0.7s step-end infinite;
+    }
+
+    @keyframes blink-cursor {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .tw-header__nav {
+      display: flex;
+      gap: 4px;
+      margin-left: auto;
+    }
+
+    .tw-header__nav a {
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      transition: color 0.2s, background 0.2s;
+    }
+
+    .tw-header__nav a:hover {
+      color: #fff;
+      background: rgba(255,255,255,0.06);
+    }
+
+    .hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 60px 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(24px, 5vw, 40px);
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: 13px;
+      color: rgba(255,255,255,0.4);
+      text-align: center;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tw-header__cursor { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="tw-header">
+    <div class="tw-header__inner">
+      <span class="tw-header__logo">UseMe Effects</span>
+      <span class="tw-header__tagline">
+        <span class="tw-header__text" id="tw-text"></span>
+        <span class="tw-header__cursor" aria-hidden="true"></span>
+      </span>
+      <nav class="tw-header__nav">
+        <a href="#">Works</a>
+        <a href="#">Blog</a>
+        <a href="#">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <h1>Typewriter<br>Animation</h1>
+    <p>ヘッダーのタグラインがタイピングで切り替わります</p>
+  </div>
+
+  <script>
+    (function () {
+      var phrases = [
+        'Web Effects Gallery',
+        'Pure HTML / CSS / JS',
+        'Copy & Paste Ready',
+        'No Libraries Needed',
+      ];
+      var el = document.getElementById('tw-text');
+      var phraseIdx = 0;
+      var charIdx = 0;
+      var deleting = false;
+      var pause = 0;
+
+      function tick() {
+        var current = phrases[phraseIdx];
+        if (pause > 0) { pause--; setTimeout(tick, 80); return; }
+
+        if (!deleting) {
+          charIdx++;
+          el.textContent = current.slice(0, charIdx);
+          if (charIdx === current.length) { deleting = true; pause = 18; }
+          setTimeout(tick, 80);
+        } else {
+          charIdx--;
+          el.textContent = current.slice(0, charIdx);
+          if (charIdx === 0) {
+            deleting = false;
+            phraseIdx = (phraseIdx + 1) % phrases.length;
+            pause = 4;
+          }
+          setTimeout(tick, 40);
+        }
+      }
+      tick();
+    })();
+  </script>
+</body>
+</html>

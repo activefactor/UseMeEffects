@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preview: Gradient Border Button</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { min-height: 100vh; background: #0a0a18; display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap; padding: 40px 24px; font-family: -apple-system, "Segoe UI", sans-serif; }
+
+    /* グラデーションボーダーはpseudo要素で実現 */
+    .grad-btn {
+      position: relative;
+      padding: 14px 32px;
+      background: #0a0a18;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      z-index: 0;
+      transition: color 0.3s;
+    }
+
+    /* グラデーションボーダー層 */
+    .grad-btn::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #7c3aed, #06b6d4, #7c3aed);
+      background-size: 200% 200%;
+      animation: grad-rotate 3s linear infinite;
+      z-index: -1;
+    }
+
+    /* 内側を塗りつぶして枠線のみ見せる */
+    .grad-btn::after {
+      content: '';
+      position: absolute;
+      inset: 2px;
+      border-radius: 8px;
+      background: #0a0a18;
+      z-index: -1;
+      transition: background 0.3s;
+    }
+
+    .grad-btn:hover::after {
+      background: rgba(124,58,237,0.12);
+    }
+
+    .grad-btn:hover { color: #a78bfa; }
+
+    @keyframes grad-rotate {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* バリエーション: 塗り潰し */
+    .grad-btn--fill {
+      background: linear-gradient(135deg, #7c3aed, #06b6d4);
+      background-size: 200% 200%;
+      animation: grad-rotate 3s linear infinite;
+    }
+    .grad-btn--fill::before { display: none; }
+    .grad-btn--fill::after { display: none; }
+    .grad-btn--fill:hover { opacity: 0.88; color: #fff; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .grad-btn::before { animation: none; }
+      .grad-btn--fill { animation: none; }
+    }
+
+    .demo-label {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 11px;
+      color: rgba(255,255,255,0.3);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <button class="grad-btn">Gradient Border</button>
+  <button class="grad-btn grad-btn--fill">Gradient Fill</button>
+  <p class="demo-label">ボーダーがアニメーションします</p>
+</body>
+</html>

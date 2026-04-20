@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preview: Skeleton Screen</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { min-height: 100vh; background: #0a0a18; font-family: -apple-system, "Segoe UI", sans-serif; padding: 32px 24px; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+
+    .sk-card {
+      width: 100%;
+      max-width: 320px;
+      background: #111122;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .sk-thumb {
+      width: 100%;
+      aspect-ratio: 16/9;
+    }
+
+    .sk-body { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .sk-line { border-radius: 4px; height: 12px; }
+
+    /* シマーアニメーション */
+    .skeleton {
+      background: linear-gradient(90deg,
+        rgba(255,255,255,0.04) 0%,
+        rgba(255,255,255,0.10) 50%,
+        rgba(255,255,255,0.04) 100%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s ease-in-out infinite;
+    }
+
+    @keyframes shimmer {
+      0%   { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .sk-avatar {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .sk-meta { display: flex; align-items: center; gap: 10px; }
+    .sk-meta-lines { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+
+    .controls { display: flex; gap: 12px; }
+    .ctrl-btn {
+      padding: 8px 18px;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 6px;
+      background: none;
+      color: rgba(255,255,255,0.5);
+      font-size: 12px;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .ctrl-btn:hover { border-color: #7c3aed; color: #a78bfa; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .skeleton { animation: none; background: rgba(255,255,255,0.07); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Skeleton Card -->
+  <div class="sk-card" id="sk-card">
+    <div class="sk-thumb skeleton"></div>
+    <div class="sk-body">
+      <div class="sk-meta">
+        <div class="sk-avatar skeleton"></div>
+        <div class="sk-meta-lines">
+          <div class="sk-line skeleton" style="width:70%;"></div>
+          <div class="sk-line skeleton" style="width:45%;height:9px;"></div>
+        </div>
+      </div>
+      <div class="sk-line skeleton" style="width:90%;"></div>
+      <div class="sk-line skeleton" style="width:75%;"></div>
+      <div class="sk-line skeleton" style="width:55%;"></div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="ctrl-btn" id="toggle-btn">コンテンツを表示</button>
+  </div>
+
+  <script>
+    var loaded = false;
+    document.getElementById('toggle-btn').addEventListener('click', function() {
+      var card = document.getElementById('sk-card');
+      if (!loaded) {
+        card.innerHTML = '<img src="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'320\' height=\'180\'%3E%3Crect width=\'320\' height=\'180\' fill=\'%237c3aed22\'/%3E%3C/svg%3E" style="width:100%;aspect-ratio:16/9;display:block;">' +
+          '<div style="padding:16px;display:flex;flex-direction:column;gap:8px;">' +
+          '<div style="display:flex;align-items:center;gap:10px;"><div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#06b6d4);flex-shrink:0;"></div><div><p style="font-size:13px;font-weight:700;color:#fff;">UseMe Effects</p><p style="font-size:11px;color:rgba(255,255,255,0.4);">Web UI Gallery</p></div></div>' +
+          '<p style="font-size:12px;color:rgba(255,255,255,0.6);">コンテンツが読み込まれました！スケルトンスクリーンはローディング中のプレースホルダーです。</p>' +
+          '</div>';
+        this.textContent = 'スケルトンに戻す';
+        loaded = true;
+      } else {
+        location.reload();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preview: Sticky Section</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #050510; font-family: -apple-system, "Segoe UI", sans-serif; color: #fff; }
+
+    .sticky-wrap {
+      display: flex;
+      align-items: flex-start;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .sticky-left {
+      position: sticky;
+      top: 0;
+      width: 50%;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      gap: 12px;
+    }
+
+    .sticky-left__num {
+      font-size: 64px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #7c3aed, #06b6d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+    }
+
+    .sticky-left__label {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+    }
+
+    .sticky-right {
+      width: 50%;
+    }
+
+    .sticky-panel {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 60px 32px;
+      border-left: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .sticky-panel__tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #a78bfa;
+      margin-bottom: 12px;
+    }
+
+    .sticky-panel__title {
+      font-size: clamp(18px, 3vw, 24px);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .sticky-panel__text {
+      font-size: 13px;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.7;
+    }
+
+    .hint {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 11px;
+      color: rgba(255,255,255,0.25);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="sticky-wrap">
+    <div class="sticky-left">
+      <span class="sticky-left__num" id="step-num">01</span>
+      <span class="sticky-left__label">Step</span>
+    </div>
+    <div class="sticky-right">
+      <div class="sticky-panel" data-step="01">
+        <p class="sticky-panel__tag">Step 01</p>
+        <h2 class="sticky-panel__title">HTMLをコピーする</h2>
+        <p class="sticky-panel__text">左側が固定されたまま、右側のコンテンツがスクロールして切り替わります。position: sticky で簡単に実装できます。</p>
+      </div>
+      <div class="sticky-panel" data-step="02">
+        <p class="sticky-panel__tag">Step 02</p>
+        <h2 class="sticky-panel__title">CSSを追加する</h2>
+        <p class="sticky-panel__text">left カラムに position: sticky と top: 0、height: 100vh を設定するだけです。</p>
+      </div>
+      <div class="sticky-panel" data-step="03">
+        <p class="sticky-panel__tag">Step 03</p>
+        <h2 class="sticky-panel__title">JSで番号を更新する</h2>
+        <p class="sticky-panel__text">IntersectionObserver で各パネルの表示を検知して、左側の番号を動的に更新します。</p>
+      </div>
+    </div>
+  </div>
+  <p class="hint">↓ スクロールしてください</p>
+
+  <script>
+    var numEl = document.getElementById('step-num');
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          numEl.textContent = entry.target.dataset.step;
+        }
+      });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.sticky-panel').forEach(function(el) {
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>

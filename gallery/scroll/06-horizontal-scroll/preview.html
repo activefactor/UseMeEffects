@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preview: Horizontal Scroll</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #050510; font-family: -apple-system, "Segoe UI", sans-serif; color: #fff; }
+
+    .section-spacer {
+      min-height: 40vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.15);
+      font-size: 13px;
+    }
+
+    /* 縦スクロールを横移動に変換するコンテナ */
+    .h-scroll-outer {
+      position: relative;
+      /* パネル数 × 100vw の高さでスクロール量を確保 */
+      height: calc(4 * 100vh);
+    }
+
+    .h-scroll-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .h-scroll-track {
+      display: flex;
+      height: 100%;
+      will-change: transform;
+    }
+
+    .h-panel {
+      min-width: 100vw;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 40px;
+      flex-shrink: 0;
+    }
+
+    .h-panel:nth-child(1) { background: linear-gradient(135deg, #0f0520, #1a0a30); }
+    .h-panel:nth-child(2) { background: linear-gradient(135deg, #051a20, #0a2030); }
+    .h-panel:nth-child(3) { background: linear-gradient(135deg, #0a1505, #102010); }
+    .h-panel:nth-child(4) { background: linear-gradient(135deg, #1a1005, #302010); }
+
+    .h-panel__num {
+      font-size: 80px;
+      font-weight: 900;
+      opacity: 0.1;
+      line-height: 1;
+    }
+
+    .h-panel__title {
+      font-size: clamp(20px, 4vw, 32px);
+      font-weight: 800;
+    }
+
+    .h-panel__text {
+      font-size: 13px;
+      color: rgba(255,255,255,0.4);
+      text-align: center;
+      max-width: 360px;
+    }
+
+    .h-progress {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+    }
+
+    .h-progress__dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    .h-progress__dot.is-active {
+      background: #a78bfa;
+      transform: scale(1.4);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .h-scroll-track { will-change: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="section-spacer">↓ 縦スクロールで横移動します</div>
+
+  <div class="h-scroll-outer" id="h-outer">
+    <div class="h-scroll-sticky">
+      <div class="h-scroll-track" id="h-track">
+        <div class="h-panel"><span class="h-panel__num">01</span><h2 class="h-panel__title">Panel One</h2><p class="h-panel__text">縦スクロールが横移動に変換されます</p></div>
+        <div class="h-panel"><span class="h-panel__num">02</span><h2 class="h-panel__title">Panel Two</h2><p class="h-panel__text">position: sticky でスクロール量を横移動量に変換</p></div>
+        <div class="h-panel"><span class="h-panel__num">03</span><h2 class="h-panel__title">Panel Three</h2><p class="h-panel__text">requestAnimationFrame でパフォーマンス最適化</p></div>
+        <div class="h-panel"><span class="h-panel__num">04</span><h2 class="h-panel__title">Panel Four</h2><p class="h-panel__text">ドット進捗インジケーターでナビゲーションを補助</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="h-progress" id="h-progress">
+    <div class="h-progress__dot is-active"></div>
+    <div class="h-progress__dot"></div>
+    <div class="h-progress__dot"></div>
+    <div class="h-progress__dot"></div>
+  </div>
+
+  <script>
+    (function () {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      var outer = document.getElementById('h-outer');
+      var track = document.getElementById('h-track');
+      var dots = document.querySelectorAll('.h-progress__dot');
+      var panelCount = 4;
+      var ticking = false;
+
+      function update() {
+        var rect = outer.getBoundingClientRect();
+        var scrolled = -rect.top;
+        var total = outer.offsetHeight - window.innerHeight;
+        var pct = Math.max(0, Math.min(1, scrolled / total));
+        var maxX = track.scrollWidth - window.innerWidth;
+        track.style.transform = 'translateX(-' + (pct * maxX) + 'px)';
+
+        var idx = Math.round(pct * (panelCount - 1));
+        dots.forEach(function(d, i) {
+          d.classList.toggle('is-active', i === idx);
+        });
+        ticking = false;
+      }
+
+      window.addEventListener('scroll', function () {
+        if (!ticking) { requestAnimationFrame(update); ticking = true; }
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>

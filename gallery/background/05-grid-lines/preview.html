@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preview: Grid Lines Background</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { min-height: 100vh; background: #050510; font-family: -apple-system, "Segoe UI", sans-serif; color: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
+
+    .grid-bg {
+      position: absolute;
+      inset: 0;
+    }
+
+    /* グリッドライン */
+    .grid-bg__lines {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* 光る点（交差点） */
+    .grid-bg__dots {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(124,58,237,0.5) 1px, transparent 1px);
+      background-size: 48px 48px;
+      background-position: -0.5px -0.5px;
+      animation: dot-pulse 4s ease-in-out infinite;
+    }
+
+    @keyframes dot-pulse {
+      0%, 100% { opacity: 0.4; }
+      50%       { opacity: 0.9; }
+    }
+
+    /* グラデーションマスクでフェード */
+    .grid-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 30%, #050510 80%);
+    }
+
+    /* 中央の光 */
+    .grid-bg__glow {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(124,58,237,0.15) 0%, transparent 70%);
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 24px;
+    }
+
+    .content h1 {
+      font-size: clamp(24px, 5vw, 40px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+
+    .content p { font-size: 13px; color: rgba(255,255,255,0.45); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .grid-bg__dots { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-bg" aria-hidden="true">
+    <div class="grid-bg__lines"></div>
+    <div class="grid-bg__dots"></div>
+    <div class="grid-bg__glow"></div>
+  </div>
+  <div class="content">
+    <h1>Grid Lines</h1>
+    <p>グリッドライン＋光る交差点の背景</p>
+  </div>
+</body>
+</html>

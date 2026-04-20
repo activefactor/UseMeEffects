@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preview: Mega Menu Header</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0a0a18; font-family: -apple-system, "Segoe UI", sans-serif; color: #fff; min-height: 100vh; }
+
+    .mega-header {
+      position: sticky;
+      top: 0;
+      background: rgba(12,12,24,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      z-index: 100;
+    }
+
+    .mega-header__inner {
+      max-width: 800px;
+      margin: 0 auto;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      gap: 32px;
+    }
+
+    .mega-header__logo {
+      font-size: 14px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #a78bfa, #06b6d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      white-space: nowrap;
+    }
+
+    .mega-header__nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: auto;
+    }
+
+    .mega-nav-item {
+      position: relative;
+    }
+
+    .mega-nav-item__btn {
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.65);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 12px;
+      cursor: pointer;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.15s, background 0.15s;
+    }
+
+    .mega-nav-item__btn::after {
+      content: '▾';
+      font-size: 9px;
+      transition: transform 0.2s;
+    }
+
+    .mega-nav-item:hover .mega-nav-item__btn {
+      color: #fff;
+      background: rgba(255,255,255,0.06);
+    }
+
+    .mega-nav-item:hover .mega-nav-item__btn::after {
+      transform: rotate(180deg);
+    }
+
+    /* メガメニュー本体 */
+    .mega-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-8px);
+      width: 480px;
+      background: rgba(18,18,36,0.98);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .mega-nav-item:hover .mega-dropdown {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .mega-dropdown__item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+
+    .mega-dropdown__item:hover {
+      background: rgba(124,58,237,0.12);
+    }
+
+    .mega-dropdown__icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, rgba(124,58,237,0.3), rgba(6,182,212,0.2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .mega-dropdown__label {
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 2px;
+    }
+
+    .mega-dropdown__desc {
+      font-size: 10px;
+      color: rgba(255,255,255,0.35);
+      line-height: 1.4;
+    }
+
+    .mega-header__cta {
+      background: linear-gradient(135deg, #7c3aed, #06b6d4);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .page-body {
+      max-width: 800px;
+      margin: 60px auto 0;
+      padding: 40px 24px;
+    }
+
+    .page-body h1 {
+      font-size: 24px;
+      opacity: 0.5;
+      text-align: center;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mega-dropdown { transition: none; }
+      .mega-nav-item__btn::after { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="mega-header">
+    <div class="mega-header__inner">
+      <span class="mega-header__logo">UseMe Effects</span>
+      <nav class="mega-header__nav">
+        <div class="mega-nav-item">
+          <button class="mega-nav-item__btn">Products</button>
+          <div class="mega-dropdown">
+            <a href="#" class="mega-dropdown__item">
+              <div class="mega-dropdown__icon">✦</div>
+              <div><p class="mega-dropdown__label">Header Effects</p><p class="mega-dropdown__desc">スクロール追従・グラスモーフィズム</p></div>
+            </a>
+            <a href="#" class="mega-dropdown__item">
+              <div class="mega-dropdown__icon">◈</div>
+              <div><p class="mega-dropdown__label">Button Effects</p><p class="mega-dropdown__desc">ネオン・マグネティック・リップル</p></div>
+            </a>
+            <a href="#" class="mega-dropdown__item">
+              <div class="mega-dropdown__icon">▣</div>
+              <div><p class="mega-dropdown__label">Scroll Effects</p><p class="mega-dropdown__desc">フェードイン・パララックス</p></div>
+            </a>
+            <a href="#" class="mega-dropdown__item">
+              <div class="mega-dropdown__icon">▶</div>
+              <div><p class="mega-dropdown__label">Video Effects</p><p class="mega-dropdown__desc">ヒーロービデオ・ビデオカード</p></div>
+            </a>
+          </div>
+        </div>
+        <div class="mega-nav-item">
+          <button class="mega-nav-item__btn">Docs</button>
+          <div class="mega-dropdown" style="width:320px; grid-template-columns:1fr;">
+            <a href="#" class="mega-dropdown__item">
+              <div class="mega-dropdown__icon">📖</div>
+              <div><p class="mega-dropdown__label">Getting Started</p><p class="mega-dropdown__desc">クイックスタートガイド</p></div>
+            </a>
+            <a href="#" class="mega-dropdown__item">
+              <div class="mega-dropdown__icon">🔧</div>
+              <div><p class="mega-dropdown__label">Installation</p><p class="mega-dropdown__desc">HTMLへの組み込み方法</p></div>
+            </a>
+            <a href="#" class="mega-dropdown__item">
+              <div class="mega-dropdown__icon">💡</div>
+              <div><p class="mega-dropdown__label">Examples</p><p class="mega-dropdown__desc">実装サンプル一覧</p></div>
+            </a>
+          </div>
+        </div>
+        <button class="mega-header__cta">Get Started</button>
+      </nav>
+    </div>
+  </header>
+  <div class="page-body">
+    <h1>ナビをホバーしてください</h1>
+  </div>
+</body>
+</html>
