@@ -52,7 +52,70 @@
       <div class="code-section">
         <h2 class="code-section__title">コード</h2>
         <div class="code-tabs" data-tabs>
-          <div class="code-tabs__list" role="tablist"><button class="code-tabs__btn is-active" role="tab" aria-selected="true" data-tab="css">CSS</button></div><div class="code-tabs__panel is-active" data-panel="css"><div class="code-block"><button class="code-copy-btn" type="button">コピー</button><pre><code>/* preview.html の style タグを参照してください */</code></pre></div></div>
+          <div class="code-tabs__list" role="tablist">
+            <button class="code-tabs__btn is-active" role="tab" aria-selected="true" data-tab="html">HTML</button>
+            <button class="code-tabs__btn" role="tab" aria-selected="false" data-tab="css">CSS</button>
+          </div>
+          <div class="code-tabs__panel is-active" data-panel="html">
+            <div class="code-block"><button class="code-copy-btn" type="button">コピー</button>
+<pre><code>&lt;div class="blob-bg" aria-hidden="true"&gt;
+  &lt;div class="blob blob--1"&gt;&lt;/div&gt;
+  &lt;div class="blob blob--2"&gt;&lt;/div&gt;
+  &lt;div class="blob blob--3"&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+          </div>
+          <div class="code-tabs__panel" data-panel="css">
+            <div class="code-block"><button class="code-copy-btn" type="button">コピー</button>
+<pre><code>.blob {
+  position: absolute;
+  filter: blur(40px);
+  opacity: 0.7;
+}
+
+.blob--1 {
+  width: 50vmin; height: 50vmin;
+  background: rgba(124,58,237,0.5);
+  animation: blob1 10s ease-in-out infinite;
+}
+
+.blob--2 {
+  width: 40vmin; height: 40vmin;
+  background: rgba(6,182,212,0.45);
+  animation: blob2 13s ease-in-out infinite;
+}
+
+@keyframes blob1 {
+  0%,100% {
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    transform: translate(0, 0);
+  }
+  33% {
+    border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+    transform: translate(5%, 8%);
+  }
+  66% {
+    border-radius: 50% 60% 20% 70% / 40% 50% 60% 30%;
+    transform: translate(-8%, 4%);
+  }
+}
+
+@keyframes blob2 {
+  0%,100% {
+    border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+    transform: translate(-12%, -8%);
+  }
+  50% {
+    border-radius: 60% 40% 30% 70% / 60% 40% 70% 30%;
+    transform: translate(12%, 10%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blob { animation: none; }
+}</code></pre>
+            </div>
+          </div>
         </div>
       </div>
       <div class="library-section">

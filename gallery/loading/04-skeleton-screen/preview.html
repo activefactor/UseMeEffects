@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; frame-src 'self';">
   <title>Preview: Skeleton Screen</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -94,11 +95,60 @@
     document.getElementById('toggle-btn').addEventListener('click', function() {
       var card = document.getElementById('sk-card');
       if (!loaded) {
-        card.innerHTML = '<img src="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'320\' height=\'180\'%3E%3Crect width=\'320\' height=\'180\' fill=\'%237c3aed22\'/%3E%3C/svg%3E" style="width:100%;aspect-ratio:16/9;display:block;">' +
-          '<div style="padding:16px;display:flex;flex-direction:column;gap:8px;">' +
-          '<div style="display:flex;align-items:center;gap:10px;"><div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#06b6d4);flex-shrink:0;"></div><div><p style="font-size:13px;font-weight:700;color:#fff;">UseMe Effects</p><p style="font-size:11px;color:rgba(255,255,255,0.4);">Web UI Gallery</p></div></div>' +
-          '<p style="font-size:12px;color:rgba(255,255,255,0.6);">コンテンツが読み込まれました！スケルトンスクリーンはローディング中のプレースホルダーです。</p>' +
-          '</div>';
+        while (card.firstChild) {
+          card.removeChild(card.firstChild);
+        }
+
+        var image = document.createElement('img');
+        image.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='180'%3E%3Crect width='320' height='180' fill='%237c3aed22'/%3E%3C/svg%3E";
+        image.alt = '';
+        image.style.width = '100%';
+        image.style.aspectRatio = '16/9';
+        image.style.display = 'block';
+
+        var body = document.createElement('div');
+        body.style.padding = '16px';
+        body.style.display = 'flex';
+        body.style.flexDirection = 'column';
+        body.style.gap = '8px';
+
+        var meta = document.createElement('div');
+        meta.style.display = 'flex';
+        meta.style.alignItems = 'center';
+        meta.style.gap = '10px';
+
+        var avatar = document.createElement('div');
+        avatar.style.width = '36px';
+        avatar.style.height = '36px';
+        avatar.style.borderRadius = '50%';
+        avatar.style.background = 'linear-gradient(135deg,#7c3aed,#06b6d4)';
+        avatar.style.flexShrink = '0';
+
+        var textWrap = document.createElement('div');
+        var title = document.createElement('p');
+        title.textContent = 'UseMe Effects';
+        title.style.fontSize = '13px';
+        title.style.fontWeight = '700';
+        title.style.color = '#fff';
+
+        var subtitle = document.createElement('p');
+        subtitle.textContent = 'Web UI Gallery';
+        subtitle.style.fontSize = '11px';
+        subtitle.style.color = 'rgba(255,255,255,0.4)';
+
+        var description = document.createElement('p');
+        description.textContent = 'コンテンツが読み込まれました！スケルトンスクリーンはローディング中のプレースホルダーです。';
+        description.style.fontSize = '12px';
+        description.style.color = 'rgba(255,255,255,0.6)';
+
+        textWrap.appendChild(title);
+        textWrap.appendChild(subtitle);
+        meta.appendChild(avatar);
+        meta.appendChild(textWrap);
+        body.appendChild(meta);
+        body.appendChild(description);
+        card.appendChild(image);
+        card.appendChild(body);
         this.textContent = 'スケルトンに戻す';
         loaded = true;
       } else {

@@ -52,7 +52,61 @@
       <div class="code-section">
         <h2 class="code-section__title">コード</h2>
         <div class="code-tabs" data-tabs>
-          <div class="code-tabs__list" role="tablist"><button class="code-tabs__btn is-active" role="tab" aria-selected="true" data-tab="css">CSS</button></div><div class="code-tabs__panel is-active" data-panel="css"><div class="code-block"><button class="code-copy-btn" type="button">コピー</button><pre><code>/* preview.html の style タグを参照してください */</code></pre></div></div>
+          <div class="code-tabs__list" role="tablist">
+            <button class="code-tabs__btn is-active" role="tab" aria-selected="true" data-tab="html">HTML</button>
+            <button class="code-tabs__btn" role="tab" aria-selected="false" data-tab="css">CSS</button>
+          </div>
+          <div class="code-tabs__panel is-active" data-panel="html">
+            <div class="code-block"><button class="code-copy-btn" type="button">コピー</button>
+<pre><code>&lt;div class="grid-bg" aria-hidden="true"&gt;
+  &lt;div class="grid-bg__lines"&gt;&lt;/div&gt;
+  &lt;div class="grid-bg__dots"&gt;&lt;/div&gt;
+  &lt;div class="grid-bg__glow"&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+          </div>
+          <div class="code-tabs__panel" data-panel="css">
+            <div class="code-block"><button class="code-copy-btn" type="button">コピー</button>
+<pre><code>/* グリッドライン */
+.grid-bg__lines {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* 光る交差点 */
+.grid-bg__dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    circle, rgba(124,58,237,0.5) 1px, transparent 1px
+  );
+  background-size: 48px 48px;
+  background-position: -0.5px -0.5px;
+  animation: dot-pulse 4s ease-in-out infinite;
+}
+
+@keyframes dot-pulse {
+  0%, 100% { opacity: 0.4; }
+  50%       { opacity: 0.9; }
+}
+
+/* 周辺フェード */
+.grid-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 30%, #050510 80%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grid-bg__dots { animation: none; }
+}</code></pre>
+            </div>
+          </div>
         </div>
       </div>
       <div class="library-section">

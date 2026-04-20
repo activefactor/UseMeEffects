@@ -52,7 +52,103 @@
       <div class="code-section">
         <h2 class="code-section__title">コード</h2>
         <div class="code-tabs" data-tabs>
-          <div class="code-tabs__list" role="tablist"><button class="code-tabs__btn is-active" role="tab" aria-selected="true" data-tab="html">HTML</button><button class="code-tabs__btn" role="tab" aria-selected="false" data-tab="css">CSS</button><button class="code-tabs__btn" role="tab" aria-selected="false" data-tab="js">JS</button></div><div class="code-tabs__panel is-active" data-panel="html"><div class="code-block"><button class="code-copy-btn" type="button">コピー</button><pre><code>&lt;!-- preview.html のコードを参照してください --&gt;</code></pre></div></div><div class="code-tabs__panel" data-panel="css"><div class="code-block"><button class="code-copy-btn" type="button">コピー</button><pre><code>/* preview.html の style タグを参照してください */</code></pre></div></div><div class="code-tabs__panel" data-panel="js"><div class="code-block"><button class="code-copy-btn" type="button">コピー</button><pre><code>// preview.html の script タグを参照してください</code></pre></div></div>
+          <div class="code-tabs__list" role="tablist">
+            <button class="code-tabs__btn is-active" role="tab" aria-selected="true" data-tab="html">HTML</button>
+            <button class="code-tabs__btn" role="tab" aria-selected="false" data-tab="css">CSS</button>
+            <button class="code-tabs__btn" role="tab" aria-selected="false" data-tab="js">JS</button>
+          </div>
+          <div class="code-tabs__panel is-active" data-panel="html">
+            <div class="code-block"><button class="code-copy-btn" type="button">コピー</button>
+<pre><code>&lt;div class="player"&gt;
+  &lt;video class="player__video" id="pv" src="video.mp4" preload="metadata"&gt;&lt;/video&gt;
+  &lt;div class="player__controls"&gt;
+    &lt;div class="player__progress" id="progress"&gt;
+      &lt;div class="player__progress-fill" id="progress-fill"&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="player__bottom"&gt;
+      &lt;button class="player__btn" id="play-btn" aria-label="再生"&gt;▶&lt;/button&gt;
+      &lt;span class="player__time" id="time"&gt;0:00 / 0:00&lt;/span&gt;
+      &lt;div class="player__volume"&gt;
+        &lt;button class="player__btn" id="mute-btn"&gt;🔊&lt;/button&gt;
+        &lt;input class="player__vol-slider" id="vol" type="range"
+               min="0" max="1" step="0.05" value="1" aria-label="音量"&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+          </div>
+          <div class="code-tabs__panel" data-panel="css">
+            <div class="code-block"><button class="code-copy-btn" type="button">コピー</button>
+<pre><code>.player__progress {
+  width: 100%;
+  height: 4px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.player__progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(to right, #7c3aed, #06b6d4);
+  border-radius: 2px;
+  transition: width 0.1s linear;
+  pointer-events: none;
+}
+
+.player__vol-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 64px; height: 3px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.player__vol-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: #a78bfa;
+}</code></pre>
+            </div>
+          </div>
+          <div class="code-tabs__panel" data-panel="js">
+            <div class="code-block"><button class="code-copy-btn" type="button">コピー</button>
+<pre><code>var video = document.getElementById('pv');
+var playBtn = document.getElementById('play-btn');
+var fill = document.getElementById('progress-fill');
+var progress = document.getElementById('progress');
+var timeEl = document.getElementById('time');
+var vol = document.getElementById('vol');
+
+function fmt(s) {
+  var m = Math.floor(s / 60);
+  return m + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+}
+
+playBtn.addEventListener('click', function() {
+  if (video.paused) { video.play(); playBtn.textContent = '⏸'; }
+  else { video.pause(); playBtn.textContent = '▶'; }
+});
+
+video.addEventListener('timeupdate', function() {
+  if (!video.duration) return;
+  fill.style.width = (video.currentTime / video.duration * 100) + '%';
+  timeEl.textContent = fmt(video.currentTime) + ' / ' + fmt(video.duration);
+});
+
+progress.addEventListener('click', function(e) {
+  var rect = progress.getBoundingClientRect();
+  video.currentTime = ((e.clientX - rect.left) / rect.width) * video.duration;
+});
+
+vol.addEventListener('input', function() {
+  video.volume = parseFloat(vol.value);
+});</code></pre>
+            </div>
+          </div>
         </div>
       </div>
       <div class="library-section">

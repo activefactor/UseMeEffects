@@ -52,7 +52,51 @@
       <div class="code-section">
         <h2 class="code-section__title">コード</h2>
         <div class="code-tabs" data-tabs>
-          <div class="code-tabs__list" role="tablist"><button class="code-tabs__btn is-active" role="tab" aria-selected="true" data-tab="css">CSS</button></div><div class="code-tabs__panel is-active" data-panel="css"><div class="code-block"><button class="code-copy-btn" type="button">コピー</button><pre><code>/* preview.html の style タグを参照してください */</code></pre></div></div>
+          <div class="code-tabs__list" role="tablist">
+            <button class="code-tabs__btn is-active" role="tab" aria-selected="true" data-tab="html">HTML</button>
+            <button class="code-tabs__btn" role="tab" aria-selected="false" data-tab="css">CSS</button>
+          </div>
+          <div class="code-tabs__panel is-active" data-panel="html">
+            <div class="code-block"><button class="code-copy-btn" type="button">コピー</button>
+<pre><code>&lt;div class="ring ring--md ring--purple"
+     role="status"
+     aria-label="読み込み中"&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+          </div>
+          <div class="code-tabs__panel" data-panel="css">
+            <div class="code-block"><button class="code-copy-btn" type="button">コピー</button>
+<pre><code>.ring {
+  display: inline-block;
+  border-radius: 50%;
+  border-style: solid;
+  border-color: rgba(255,255,255,0.1);
+  animation: ring-spin 0.9s linear infinite;
+}
+
+.ring--sm  { width: 32px; height: 32px; border-width: 3px; }
+.ring--md  { width: 48px; height: 48px; border-width: 4px; }
+.ring--lg  { width: 64px; height: 64px; border-width: 5px; }
+
+.ring--purple { border-top-color: #7c3aed; }
+.ring--cyan   { border-top-color: #06b6d4; }
+
+/* マルチカラー */
+.ring--multi {
+  border-top-color: #7c3aed;
+  border-right-color: #06b6d4;
+  border-bottom-color: #a78bfa;
+}
+
+@keyframes ring-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring { animation: none; }
+}</code></pre>
+            </div>
+          </div>
         </div>
       </div>
       <div class="library-section">

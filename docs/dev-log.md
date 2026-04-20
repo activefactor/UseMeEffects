@@ -14,6 +14,7 @@ AIが交代しても経緯が分かるよう、指示の意図・背景も含め
 | 3 | 2026-04-20 | Phase 2 実施指示。ヘッダーギャラリー作成を依頼。 | gallery.css 追加。gallery/header/ 一覧・3サンプル（Sticky Fade / Glass Morphism / Split Header）計8ファイル作成。セキュリティチェック全項目クリア。 |
 | 4 | 2026-04-20 | 全フェーズ（Phase 3〜9）一気に作成依頼。並行作成OK。完了時のチェック徹底を指示。dev-logが不十分との指摘あり → build-policy に運用ルールを追記し、dev-log を遡及修正するよう指示。 | build-policy.md にdev-log運用ルール追記。dev-log遡及修正。Phase 3〜9 全ファイル作成。 |
 | 5 | 2026-04-20 | 「続きをお願い」— コンテキスト圧縮後の継続作業。Scroll/Loading/Background/Video の残りサンプルindex.html・Background preview.html・Video全ファイルが未作成だったため作成指示。 | Scroll 3件・Loading 3件・Background 6件・Video 7件（gallery index含む）作成。build-steps.md・dev-log更新。 |
+| 6 | 2026-04-21 | ClaudeCode のトークン上限到達に伴う引き継ぎ依頼。 | 作業ツリー・build-steps・dev-logを確認。Phase 10拡張済み状態を整理し、未完了の品質確認へ移行。 |
 
 ---
 
@@ -33,6 +34,8 @@ AIが交代しても経緯が分かるよう、指示の意図・背景も含め
 | 2026-04-20 | Phase 6 | gallery/loading/ 一覧・3サンプル（Dot Pulse / Morphing Shape / Progress Screen）作成完了。 | Claude (claude-sonnet-4-6) |
 | 2026-04-20 | Phase 7 | gallery/background/ 一覧・3サンプル（Particle Network / Gradient Animation / Noise Texture）作成完了。 | Claude (claude-sonnet-4-6) |
 | 2026-04-20 | Phase 8 | gallery/video/ 一覧・3サンプル（Hero Video BG / Video Card / Video Overlay）作成完了。 | Claude (claude-sonnet-4-6) |
+| 2026-04-21 | Phase 10 | 全カテゴリを6件構成へ拡張済みであることを確認。Scroll/Loading/Background/Video の 04〜06 index.html に実装コードタブを追加。全 preview.html にCSPメタタグを追加。 | Codex (引き継ぎ確認・補完) |
+| 2026-04-21 | Phase 9 一部 | 品質確認として危険API検索、CSPメタタグ確認、iframe sandbox件数確認、実行時ローカルリンク/参照ファイル確認を実施。 | Codex |
 
 ---
 
@@ -51,6 +54,7 @@ AIが交代しても経緯が分かるよう、指示の意図・背景も含め
 | 2026-04-20 | Phase 6 | gallery/loading/ | innerHTML未使用✓ / eval未使用✓ / setInterval/setTimeout のみ✓ / iframe全件sandbox済み✓ / CSP全7ページ設定済み✓ | 全項目クリア |
 | 2026-04-20 | Phase 7 | gallery/background/ | innerHTML未使用✓ / eval未使用✓ / Canvas API Vanilla JS のみ（外部ライブラリなし）✓ / SVG data URI使用（外部URL参照なし）✓ / iframe全件sandbox済み✓ / CSP全7ページ設定済み✓ | 全項目クリア |
 | 2026-04-20 | Phase 8 | gallery/video/ | innerHTML未使用✓ / eval未使用✓ / video.play().catch()でエラー補足✓ / iframe全件sandbox済み✓ / CSP全7ページ設定済み✓ | 全項目クリア |
+| 2026-04-21 | Phase 10 / Phase 9 | 全HTML/JS | innerHTML・document.write・eval・new Function・javascript: 未使用✓ / CSP全HTML設定済み✓ / iframe 42件すべてsandbox済み✓ / 実行時ローカルhref/src参照切れなし✓ | 全項目クリア。macOS付属tidyはHTML5タグ未対応のため正式HTMLバリデーションには使用不可。 |
 
 ---
 
@@ -60,7 +64,7 @@ AIが交代しても経緯が分かるよう、指示の意図・背景も含め
 
 | 日付 | バグ内容 | 原因 | 修正内容 | 重要度 |
 |---|---|---|---|---|
-| — | — | — | — | — |
+| 2026-04-21 | loading/04-skeleton-screen/preview.html が `innerHTML` で表示内容を差し替えていた | 固定文字列のみだが、プロジェクトのセキュリティ方針ではDOM API利用が望ましいため | `createElement` / `textContent` / `appendChild` に置き換え | 低 |
 
 ---
 
@@ -74,3 +78,4 @@ AIが交代しても経緯が分かるよう、指示の意図・背景も含め
 | 2026-04-20 | Phase 1 | 共通CSS・JS・トップページの構造確認。CSP設定・セキュリティチェック確認。 | 問題なし。デザイントークン設計OK。Phase 2 へ進む。 |
 | 2026-04-20 | Phase 2 | ヘッダーギャラリー3件の確認。iframeプレビュー・sandbox設定・コードタブ動作確認。 | 問題なし。iframe sandbox属性が複数行記述でgrepに誤検知（実装は正しい）→ チェックスクリプト改善余地あり。Phase 3 へ進む。 |
 | 2026-04-20 | Phase 3–8 | 全カテゴリ（Button/Footer/Scroll/Loading/Background/Video）のギャラリー一覧ページ・preview.html・index.html 計42ファイル作成完了。コードタブ・プレビューiframe・設置ガイド・前後ナビ構成が全ページ統一されていることを確認。 | 問題なし。全49 gallery HTMLファイル揃った。Phase 9（品質・公開準備）へ進む。 |
+| 2026-04-21 | Phase 10 / 引き継ぎ | 全カテゴリ6件構成、未コミット差分、CSP、sandbox、危険API、ローカル参照を確認。 | Phase 10の実装状態は概ね良好。残タスクは正式HTMLバリデーション、ブラウザでのレスポンシブ確認、GitHub公開。 |

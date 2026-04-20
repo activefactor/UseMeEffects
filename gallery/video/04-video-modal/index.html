@@ -52,7 +52,102 @@
       <div class="code-section">
         <h2 class="code-section__title">コード</h2>
         <div class="code-tabs" data-tabs>
-          <div class="code-tabs__list" role="tablist"><button class="code-tabs__btn is-active" role="tab" aria-selected="true" data-tab="html">HTML</button><button class="code-tabs__btn" role="tab" aria-selected="false" data-tab="css">CSS</button><button class="code-tabs__btn" role="tab" aria-selected="false" data-tab="js">JS</button></div><div class="code-tabs__panel is-active" data-panel="html"><div class="code-block"><button class="code-copy-btn" type="button">コピー</button><pre><code>&lt;!-- preview.html のコードを参照してください --&gt;</code></pre></div></div><div class="code-tabs__panel" data-panel="css"><div class="code-block"><button class="code-copy-btn" type="button">コピー</button><pre><code>/* preview.html の style タグを参照してください */</code></pre></div></div><div class="code-tabs__panel" data-panel="js"><div class="code-block"><button class="code-copy-btn" type="button">コピー</button><pre><code>// preview.html の script タグを参照してください</code></pre></div></div>
+          <div class="code-tabs__list" role="tablist">
+            <button class="code-tabs__btn is-active" role="tab" aria-selected="true" data-tab="html">HTML</button>
+            <button class="code-tabs__btn" role="tab" aria-selected="false" data-tab="css">CSS</button>
+            <button class="code-tabs__btn" role="tab" aria-selected="false" data-tab="js">JS</button>
+          </div>
+          <div class="code-tabs__panel is-active" data-panel="html">
+            <div class="code-block"><button class="code-copy-btn" type="button">コピー</button>
+<pre><code>&lt;!-- サムネイル: data-src に動画ファイルを指定 --&gt;
+&lt;div class="thumb" data-src="video.mp4"&gt;
+  &lt;video src="video.mp4" muted loop playsinline aria-hidden="true"&gt;&lt;/video&gt;
+  &lt;div class="thumb__overlay"&gt;
+    &lt;div class="thumb__play"&gt;▶&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- モーダル --&gt;
+&lt;div class="modal" id="modal" role="dialog" aria-modal="true"&gt;
+  &lt;div class="modal__inner"&gt;
+    &lt;video class="modal__video" id="modal-video" controls&gt;&lt;/video&gt;
+  &lt;/div&gt;
+  &lt;button class="modal__close" id="modal-close" aria-label="閉じる"&gt;×&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+          </div>
+          <div class="code-tabs__panel" data-panel="css">
+            <div class="code-block"><button class="code-copy-btn" type="button">コピー</button>
+<pre><code>.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.modal.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal__inner {
+  width: 100%;
+  max-width: 640px;
+  background: #111;
+  border-radius: 14px;
+  overflow: hidden;
+  transform: scale(0.95);
+  transition: transform 0.2s;
+}
+
+.modal.is-open .modal__inner { transform: scale(1); }
+
+.modal__video {
+  width: 100%;
+  aspect-ratio: 16/9;
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal, .modal__inner { transition: none; }
+}</code></pre>
+            </div>
+          </div>
+          <div class="code-tabs__panel" data-panel="js">
+            <div class="code-block"><button class="code-copy-btn" type="button">コピー</button>
+<pre><code>var modal = document.getElementById('modal');
+var modalVideo = document.getElementById('modal-video');
+
+document.querySelectorAll('.thumb').forEach(function(thumb) {
+  thumb.addEventListener('click', function() {
+    modalVideo.src = thumb.dataset.src;
+    modal.classList.add('is-open');
+    modalVideo.play().catch(function(){});
+  });
+});
+
+document.getElementById('modal-close').addEventListener('click', closeModal);
+modal.addEventListener('click', function(e) {
+  if (e.target === modal) closeModal();
+});
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeModal();
+});
+
+function closeModal() {
+  modal.classList.remove('is-open');
+  modalVideo.pause();
+  modalVideo.src = '';
+}</code></pre>
+            </div>
+          </div>
         </div>
       </div>
       <div class="library-section">

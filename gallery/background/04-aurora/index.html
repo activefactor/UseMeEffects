@@ -52,7 +52,68 @@
       <div class="code-section">
         <h2 class="code-section__title">コード</h2>
         <div class="code-tabs" data-tabs>
-          <div class="code-tabs__list" role="tablist"><button class="code-tabs__btn is-active" role="tab" aria-selected="true" data-tab="css">CSS</button></div><div class="code-tabs__panel is-active" data-panel="css"><div class="code-block"><button class="code-copy-btn" type="button">コピー</button><pre><code>/* preview.html の style タグを参照してください */</code></pre></div></div>
+          <div class="code-tabs__list" role="tablist">
+            <button class="code-tabs__btn is-active" role="tab" aria-selected="true" data-tab="html">HTML</button>
+            <button class="code-tabs__btn" role="tab" aria-selected="false" data-tab="css">CSS</button>
+          </div>
+          <div class="code-tabs__panel is-active" data-panel="html">
+            <div class="code-block"><button class="code-copy-btn" type="button">コピー</button>
+<pre><code>&lt;div class="aurora" aria-hidden="true"&gt;
+  &lt;div class="aurora__orb aurora__orb--1"&gt;&lt;/div&gt;
+  &lt;div class="aurora__orb aurora__orb--2"&gt;&lt;/div&gt;
+  &lt;div class="aurora__orb aurora__orb--3"&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+          </div>
+          <div class="code-tabs__panel" data-panel="css">
+            <div class="code-block"><button class="code-copy-btn" type="button">コピー</button>
+<pre><code>.aurora {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.aurora__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  mix-blend-mode: screen;
+  animation: aurora-drift 8s ease-in-out infinite alternate;
+}
+
+.aurora__orb--1 {
+  width: 60vw; height: 60vw;
+  background: radial-gradient(circle, rgba(124,58,237,0.6) 0%, transparent 70%);
+  top: -20%; left: -10%;
+  animation-duration: 9s;
+}
+
+.aurora__orb--2 {
+  width: 50vw; height: 50vw;
+  background: radial-gradient(circle, rgba(6,182,212,0.5) 0%, transparent 70%);
+  top: 10%; right: -10%;
+  animation-duration: 11s;
+  animation-delay: -3s;
+}
+
+.aurora__orb--3 {
+  width: 40vw; height: 40vw;
+  background: radial-gradient(circle, rgba(16,185,129,0.4) 0%, transparent 70%);
+  bottom: -10%; left: 30%;
+  animation-duration: 13s;
+  animation-delay: -6s;
+}
+
+@keyframes aurora-drift {
+  0%   { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(6%, 4%) scale(1.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora__orb { animation: none; }
+}</code></pre>
+            </div>
+          </div>
         </div>
       </div>
       <div class="library-section">
