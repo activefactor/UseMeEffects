@@ -27,18 +27,12 @@
       background: #0a0a18;
     }
 
-    /* 動画代替アニメーション */
-    .video-overlay__video-mock {
+    .video-overlay__video {
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, #160730 0%, #071424 50%, #0f2030 100%);
-      background-size: 300% 300%;
-      animation: mock-vid 6s ease infinite;
-    }
-
-    @keyframes mock-vid {
-      0%, 100% { background-position: 0% 0%; }
-      50%       { background-position: 100% 100%; }
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     /* ダークオーバーレイ */
@@ -149,14 +143,17 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .video-overlay__video-mock { animation: none; }
       .video-overlay__badge::before { animation: none; }
     }
   </style>
 </head>
 <body>
   <div class="video-overlay">
-    <div class="video-overlay__video-mock" aria-hidden="true"></div>
+    <video class="video-overlay__video"
+           autoplay muted loop playsinline
+           aria-hidden="true">
+      <source src="../../../src/assets/video/sample_movie_01.mp4" type="video/mp4">
+    </video>
     <div class="video-overlay__dark" aria-hidden="true"></div>
 
     <div class="video-overlay__badge" role="status">LIVE</div>
