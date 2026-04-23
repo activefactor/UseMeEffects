@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; frame-src 'self';">
+  <title>Preview: Countdown Button</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, "Segoe UI", sans-serif;
+      background: #060614;
+      color: #f0f0f0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+      padding: 40px 20px;
+    }
+    .demo-title { font-size: 11px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.3); }
+    .demo-group { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+    .demo-group-label { font-size: 10px; letter-spacing: 0.1em; color: rgba(255,255,255,0.2); text-transform: uppercase; }
+    .demo-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
+
+    .btn-countdown {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 32px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #fff;
+      background: #7c3aed;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      overflow: hidden;
+      min-width: 160px;
+    }
+
+    .btn-countdown__text { position: relative; z-index: 1; transition: opacity 0.2s; }
+    .btn-countdown__timer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .btn-countdown__progress {
+      position: absolute;
+      left: 0; top: 0;
+      height: 100%;
+      width: 0%;
+      background: rgba(255,255,255,0.15);
+      transition: width linear;
+      z-index: 0;
+    }
+
+    .btn-countdown.is-counting .btn-countdown__text { opacity: 0; }
+    .btn-countdown.is-counting .btn-countdown__timer { opacity: 1; }
+    .btn-countdown.is-done { background: #059669; }
+    .btn-countdown.is-done .btn-countdown__timer { opacity: 0; }
+    .btn-countdown.is-done .btn-countdown__text { opacity: 1; }
+  </style>
+</head>
+<body>
+  <p class="demo-title">Countdown Button — カウントダウン後に送信</p>
+
+  <div class="demo-group">
+    <p class="demo-group-label">Click to start countdown</p>
+    <div class="demo-row">
+      <button class="btn-countdown" data-count="3" data-done="Sent!">
+        <span class="btn-countdown__progress"></span>
+        <span class="btn-countdown__text">Send Message</span>
+        <span class="btn-countdown__timer" aria-live="polite"></span>
+      </button>
+      <button class="btn-countdown" style="background:#0891b2;" data-count="5" data-done="Done!">
+        <span class="btn-countdown__progress"></span>
+        <span class="btn-countdown__text">Subscribe</span>
+        <span class="btn-countdown__timer" aria-live="polite"></span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll('.btn-countdown').forEach(function(btn) {
+      var total = parseInt(btn.getAttribute('data-count'), 10);
+      var doneText = btn.getAttribute('data-done');
+      var textEl = btn.querySelector('.btn-countdown__text');
+      var timerEl = btn.querySelector('.btn-countdown__timer');
+      var progressEl = btn.querySelector('.btn-countdown__progress');
+      var counting = false;
+
+      btn.addEventListener('click', function() {
+        if (counting) return;
+        counting = true;
+        var remaining = total;
+        timerEl.textContent = remaining;
+        btn.classList.add('is-counting');
+        progressEl.style.transition = 'none';
+        progressEl.style.width = '0%';
+
+        setTimeout(function() {
+          progressEl.style.transition = 'width ' + total + 's linear';
+          progressEl.style.width = '100%';
+        }, 20);
+
+        var iv = setInterval(function() {
+          remaining--;
+          timerEl.textContent = remaining;
+          if (remaining <= 0) {
+            clearInterval(iv);
+            btn.classList.remove('is-counting');
+            btn.classList.add('is-done');
+            textEl.textContent = doneText;
+            progressEl.style.width = '0%';
+            setTimeout(function() {
+              btn.classList.remove('is-done');
+              textEl.textContent = btn.getAttribute('data-original') || 'Send Message';
+              counting = false;
+            }, 2000);
+          }
+        }, 1000);
+      });
+
+      btn.setAttribute('data-original', textEl.textContent);
+    });
+  </script>
+</body>
+</html>

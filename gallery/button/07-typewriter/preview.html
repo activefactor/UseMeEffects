@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; frame-src 'self';">
+  <title>Preview: Typewriter Button</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, "Segoe UI", sans-serif;
+      background: #060614;
+      color: #f0f0f0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+      padding: 40px 20px;
+    }
+    .demo-title {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+    }
+    .demo-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+    .demo-group-label {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.2);
+      text-transform: uppercase;
+    }
+    .demo-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .btn-typewriter {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 32px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: transparent;
+      background: transparent;
+      border: 1.5px solid #7c3aed;
+      border-radius: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      font-family: 'Courier New', monospace;
+      overflow: hidden;
+      min-width: 160px;
+    }
+
+    .btn-typewriter__text {
+      position: relative;
+      display: inline-block;
+      color: #a78bfa;
+      white-space: nowrap;
+      overflow: hidden;
+      width: 0;
+      transition: none;
+    }
+
+    .btn-typewriter__cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      background: #7c3aed;
+      margin-left: 2px;
+      animation: blink 0.8s step-end infinite;
+      opacity: 0;
+      vertical-align: middle;
+    }
+
+    .btn-typewriter:hover .btn-typewriter__cursor {
+      opacity: 1;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .btn-typewriter--cyan {
+      border-color: #06b6d4;
+    }
+    .btn-typewriter--cyan .btn-typewriter__text {
+      color: #67e8f9;
+    }
+    .btn-typewriter--cyan .btn-typewriter__cursor {
+      background: #06b6d4;
+    }
+
+    .btn-typewriter--green {
+      border-color: #10b981;
+    }
+    .btn-typewriter--green .btn-typewriter__text {
+      color: #6ee7b7;
+    }
+    .btn-typewriter--green .btn-typewriter__cursor {
+      background: #10b981;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn-typewriter__cursor { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <p class="demo-title">Typewriter Button — ホバーでタイプ打ち</p>
+
+  <div class="demo-group">
+    <p class="demo-group-label">Hover to type</p>
+    <div class="demo-row">
+      <a href="#" class="btn-typewriter" data-text="GET STARTED">
+        <span class="btn-typewriter__text"></span>
+        <span class="btn-typewriter__cursor"></span>
+      </a>
+      <a href="#" class="btn-typewriter btn-typewriter--cyan" data-text="LEARN MORE">
+        <span class="btn-typewriter__text"></span>
+        <span class="btn-typewriter__cursor"></span>
+      </a>
+      <a href="#" class="btn-typewriter btn-typewriter--green" data-text="SUBSCRIBE">
+        <span class="btn-typewriter__text"></span>
+        <span class="btn-typewriter__cursor"></span>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll('.btn-typewriter').forEach(function(btn) {
+      const text = btn.getAttribute('data-text');
+      const span = btn.querySelector('.btn-typewriter__text');
+      let timer = null;
+      let charIndex = 0;
+
+      function typeChar() {
+        if (charIndex < text.length) {
+          span.textContent = text.slice(0, charIndex + 1);
+          span.style.width = 'auto';
+          charIndex++;
+          timer = setTimeout(typeChar, 80);
+        }
+      }
+
+      function eraseAll() {
+        clearTimeout(timer);
+        charIndex = 0;
+        span.textContent = '';
+        span.style.width = '0';
+      }
+
+      btn.addEventListener('mouseenter', function() {
+        eraseAll();
+        typeChar();
+      });
+      btn.addEventListener('mouseleave', eraseAll);
+    });
+  </script>
+</body>
+</html>

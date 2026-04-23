@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; frame-src 'self';">
+  <title>Preview: Border Draw Button</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, "Segoe UI", sans-serif;
+      background: #060614;
+      color: #f0f0f0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+      padding: 40px 20px;
+    }
+    .demo-title { font-size: 11px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.3); }
+    .demo-group { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+    .demo-group-label { font-size: 10px; letter-spacing: 0.1em; color: rgba(255,255,255,0.2); text-transform: uppercase; }
+    .demo-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
+
+    .btn-border-draw {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 32px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #a78bfa;
+      background: transparent;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .btn-border-draw::before,
+    .btn-border-draw::after {
+      content: '';
+      position: absolute;
+      transition: width 0.3s ease, height 0.3s ease;
+    }
+
+    /* 上辺 + 右辺 */
+    .btn-border-draw::before {
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #7c3aed;
+      border-radius: 2px 0 0 0;
+      transition: width 0.2s ease 0s;
+    }
+
+    /* 下辺 + 左辺 */
+    .btn-border-draw::after {
+      bottom: 0;
+      right: 0;
+      width: 0;
+      height: 2px;
+      background: #7c3aed;
+      border-radius: 0 0 2px 0;
+      transition: width 0.2s ease 0.2s;
+    }
+
+    .btn-border-draw__inner {
+      position: absolute;
+      inset: 0;
+      border-radius: 6px;
+      pointer-events: none;
+    }
+
+    .btn-border-draw__inner::before,
+    .btn-border-draw__inner::after {
+      content: '';
+      position: absolute;
+      transition: height 0.2s ease;
+    }
+
+    .btn-border-draw__inner::before {
+      top: 0;
+      right: 0;
+      width: 2px;
+      height: 0;
+      background: #7c3aed;
+      transition: height 0.2s ease 0.2s;
+    }
+
+    .btn-border-draw__inner::after {
+      bottom: 0;
+      left: 0;
+      width: 2px;
+      height: 0;
+      background: #7c3aed;
+      transition: height 0.2s ease 0s;
+    }
+
+    .btn-border-draw:hover {
+      color: #c4b5fd;
+    }
+
+    .btn-border-draw:hover::before {
+      width: 100%;
+    }
+
+    .btn-border-draw:hover::after {
+      width: 100%;
+    }
+
+    .btn-border-draw:hover .btn-border-draw__inner::before {
+      height: 100%;
+    }
+
+    .btn-border-draw:hover .btn-border-draw__inner::after {
+      height: 100%;
+    }
+
+    .btn-border-draw--cyan { color: #67e8f9; }
+    .btn-border-draw--cyan::before,
+    .btn-border-draw--cyan::after,
+    .btn-border-draw--cyan .btn-border-draw__inner::before,
+    .btn-border-draw--cyan .btn-border-draw__inner::after {
+      background: #06b6d4;
+    }
+    .btn-border-draw--cyan:hover { color: #a5f3fc; }
+
+    .btn-border-draw--pink { color: #f9a8d4; }
+    .btn-border-draw--pink::before,
+    .btn-border-draw--pink::after,
+    .btn-border-draw--pink .btn-border-draw__inner::before,
+    .btn-border-draw--pink .btn-border-draw__inner::after {
+      background: #ec4899;
+    }
+    .btn-border-draw--pink:hover { color: #fce7f3; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn-border-draw::before,
+      .btn-border-draw::after,
+      .btn-border-draw__inner::before,
+      .btn-border-draw__inner::after { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <p class="demo-title">Border Draw Button — ホバーでボーダーが描かれる</p>
+
+  <div class="demo-group">
+    <p class="demo-group-label">Hover to draw border</p>
+    <div class="demo-row">
+      <a href="#" class="btn-border-draw">
+        <span class="btn-border-draw__inner"></span>
+        Draw Border
+      </a>
+      <a href="#" class="btn-border-draw btn-border-draw--cyan">
+        <span class="btn-border-draw__inner"></span>
+        Outline
+      </a>
+      <a href="#" class="btn-border-draw btn-border-draw--pink">
+        <span class="btn-border-draw__inner"></span>
+        Sketch
+      </a>
+    </div>
+  </div>
+</body>
+</html>

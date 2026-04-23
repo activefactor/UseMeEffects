@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; frame-src 'self';">
+  <title>Preview: Shake Button</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, "Segoe UI", sans-serif;
+      background: #060614;
+      color: #f0f0f0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+      padding: 40px 20px;
+    }
+    .demo-title { font-size: 11px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.3); }
+    .demo-group { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+    .demo-group-label { font-size: 10px; letter-spacing: 0.1em; color: rgba(255,255,255,0.2); text-transform: uppercase; }
+    .demo-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+
+    .btn-shake {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 28px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fff;
+      background: #dc2626;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-shake:hover {
+      animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+    }
+
+    @keyframes shake {
+      10%, 90%  { transform: translateX(-2px); }
+      20%, 80%  { transform: translateX(4px); }
+      30%, 50%, 70% { transform: translateX(-6px); }
+      40%, 60%  { transform: translateX(6px); }
+    }
+
+    .btn-shake--warning {
+      background: #d97706;
+    }
+
+    .btn-shake--attention {
+      background: transparent;
+      border: 2px solid #7c3aed;
+      color: #a78bfa;
+    }
+
+    .btn-shake--attention:hover {
+      border-color: #c4b5fd;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn-shake:hover { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <p class="demo-title">Shake Button — ホバーでシェイク</p>
+
+  <div class="demo-group">
+    <p class="demo-group-label">Hover to shake</p>
+    <div class="demo-row">
+      <a href="#" class="btn-shake">⚠ Delete</a>
+      <a href="#" class="btn-shake btn-shake--warning">⚠ Warning</a>
+      <a href="#" class="btn-shake btn-shake--attention">! Attention</a>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; frame-src 'self';">
+  <title>Preview: Glass Button</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 40%, #0c4a6e 100%);
+      color: #f0f0f0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+      padding: 40px 20px;
+    }
+
+    /* background blobs for glass effect */
+    .bg-blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.5;
+      pointer-events: none;
+    }
+    .bg-blob--1 { width: 300px; height: 300px; background: #7c3aed; top: 10%; left: 10%; }
+    .bg-blob--2 { width: 200px; height: 200px; background: #06b6d4; bottom: 15%; right: 15%; }
+
+    .demo-title { font-size: 11px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+    .demo-group { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+    .demo-group-label { font-size: 10px; letter-spacing: 0.1em; color: rgba(255,255,255,0.25); text-transform: uppercase; }
+    .demo-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+
+    .btn-glass {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 32px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.9);
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.3s ease, border-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    }
+
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.4);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-glass:active {
+      transform: translateY(0);
+    }
+
+    .btn-glass--tinted {
+      background: rgba(124, 58, 237, 0.2);
+      border-color: rgba(167, 139, 250, 0.3);
+      color: #c4b5fd;
+    }
+
+    .btn-glass--tinted:hover {
+      background: rgba(124, 58, 237, 0.35);
+      border-color: rgba(167, 139, 250, 0.5);
+    }
+
+    .btn-glass--dark {
+      background: rgba(0, 0, 0, 0.25);
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .btn-glass--dark:hover {
+      background: rgba(0, 0, 0, 0.4);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn-glass { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-blob bg-blob--1"></div>
+  <div class="bg-blob bg-blob--2"></div>
+
+  <p class="demo-title">Glass Button — フロストガラス風</p>
+
+  <div class="demo-group">
+    <p class="demo-group-label">Glassmorphism</p>
+    <div class="demo-row">
+      <a href="#" class="btn-glass">Glass Clear</a>
+      <a href="#" class="btn-glass btn-glass--tinted">Glass Tinted</a>
+      <a href="#" class="btn-glass btn-glass--dark">Glass Dark</a>
+    </div>
+  </div>
+</body>
+</html>

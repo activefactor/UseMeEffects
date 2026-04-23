@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; frame-src 'self';">
+  <title>Preview: Split Text Button</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, "Segoe UI", sans-serif;
+      background: #060614;
+      color: #f0f0f0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+      padding: 40px 20px;
+    }
+    .demo-title { font-size: 11px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.3); }
+    .demo-group { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+    .demo-group-label { font-size: 10px; letter-spacing: 0.1em; color: rgba(255,255,255,0.2); text-transform: uppercase; }
+    .demo-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
+
+    .btn-split {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 32px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: transparent;
+      background: transparent;
+      border: 1.5px solid #7c3aed;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      overflow: hidden;
+    }
+
+    .btn-split__top,
+    .btn-split__bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 50%;
+      color: #a78bfa;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .btn-split__top {
+      top: 0;
+      align-items: flex-end;
+      padding-bottom: 1px;
+    }
+
+    .btn-split__bottom {
+      bottom: 0;
+      align-items: flex-start;
+      padding-top: 1px;
+    }
+
+    .btn-split:hover .btn-split__top {
+      transform: translateY(-100%);
+    }
+
+    .btn-split:hover .btn-split__bottom {
+      transform: translateY(100%);
+    }
+
+    .btn-split__icon {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(0.6);
+      color: #7c3aed;
+      font-size: 18px;
+      transition: opacity 0.3s ease 0.1s, transform 0.3s ease 0.1s;
+    }
+
+    .btn-split:hover .btn-split__icon {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .btn-split--cyan { border-color: #06b6d4; }
+    .btn-split--cyan .btn-split__top,
+    .btn-split--cyan .btn-split__bottom { color: #67e8f9; }
+    .btn-split--cyan .btn-split__icon { color: #06b6d4; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn-split__top,
+      .btn-split__bottom,
+      .btn-split__icon { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <p class="demo-title">Split Text Button — テキストが上下に分裂</p>
+
+  <div class="demo-group">
+    <p class="demo-group-label">Hover to split</p>
+    <div class="demo-row">
+      <a href="#" class="btn-split">
+        <span class="btn-split__top">EXPLORE</span>
+        <span class="btn-split__bottom">EXPLORE</span>
+        <span class="btn-split__icon" aria-hidden="true">→</span>
+      </a>
+      <a href="#" class="btn-split btn-split--cyan">
+        <span class="btn-split__top">CONTACT</span>
+        <span class="btn-split__bottom">CONTACT</span>
+        <span class="btn-split__icon" aria-hidden="true">✉</span>
+      </a>
+    </div>
+  </div>
+</body>
+</html>

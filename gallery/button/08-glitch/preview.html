@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; frame-src 'self';">
+  <title>Preview: Glitch Button</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, "Segoe UI", sans-serif;
+      background: #060614;
+      color: #f0f0f0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+      padding: 40px 20px;
+    }
+    .demo-title {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+    }
+    .demo-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+    .demo-group-label {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.2);
+      text-transform: uppercase;
+    }
+    .demo-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .btn-glitch {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 32px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #fff;
+      background: #7c3aed;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      overflow: hidden;
+    }
+
+    .btn-glitch::before,
+    .btn-glitch::after {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      opacity: 0;
+    }
+
+    .btn-glitch::before {
+      color: #06b6d4;
+      clip-path: polygon(0 30%, 100% 30%, 100% 50%, 0 50%);
+    }
+
+    .btn-glitch::after {
+      color: #f472b6;
+      clip-path: polygon(0 60%, 100% 60%, 100% 75%, 0 75%);
+    }
+
+    .btn-glitch:hover::before {
+      opacity: 1;
+      animation: glitch-top 0.4s steps(2) infinite;
+    }
+
+    .btn-glitch:hover::after {
+      opacity: 1;
+      animation: glitch-bottom 0.4s steps(2) infinite 0.1s;
+    }
+
+    .btn-glitch:hover {
+      animation: glitch-main 0.4s steps(2) infinite;
+    }
+
+    @keyframes glitch-main {
+      0%   { transform: translate(0); }
+      25%  { transform: translate(-2px, 1px); }
+      50%  { transform: translate(2px, -1px); }
+      75%  { transform: translate(-1px, 2px); }
+      100% { transform: translate(0); }
+    }
+
+    @keyframes glitch-top {
+      0%   { transform: translate(0); }
+      25%  { transform: translate(4px, 0); }
+      50%  { transform: translate(-4px, 0); }
+      75%  { transform: translate(2px, 0); }
+      100% { transform: translate(0); }
+    }
+
+    @keyframes glitch-bottom {
+      0%   { transform: translate(0); }
+      25%  { transform: translate(-3px, 0); }
+      50%  { transform: translate(3px, 0); }
+      75%  { transform: translate(-1px, 0); }
+      100% { transform: translate(0); }
+    }
+
+    /* Dark outline variant */
+    .btn-glitch--outline {
+      background: transparent;
+      border: 1.5px solid #7c3aed;
+      color: #a78bfa;
+    }
+    .btn-glitch--outline::before { color: #06b6d4; }
+    .btn-glitch--outline::after  { color: #f472b6; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn-glitch:hover,
+      .btn-glitch:hover::before,
+      .btn-glitch:hover::after { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <p class="demo-title">Glitch Button — ホバーでグリッチノイズ</p>
+
+  <div class="demo-group">
+    <p class="demo-group-label">Solid</p>
+    <div class="demo-row">
+      <a href="#" class="btn-glitch" data-text="GLITCH">GLITCH</a>
+      <a href="#" class="btn-glitch" data-text="HACK IT">HACK IT</a>
+    </div>
+  </div>
+
+  <div class="demo-group">
+    <p class="demo-group-label">Outline</p>
+    <div class="demo-row">
+      <a href="#" class="btn-glitch btn-glitch--outline" data-text="ERROR">ERROR</a>
+      <a href="#" class="btn-glitch btn-glitch--outline" data-text="SYSTEM">SYSTEM</a>
+    </div>
+  </div>
+</body>
+</html>

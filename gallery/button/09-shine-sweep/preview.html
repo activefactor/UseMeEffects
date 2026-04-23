@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; frame-src 'self';">
+  <title>Preview: Shine Sweep Button</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, "Segoe UI", sans-serif;
+      background: #060614;
+      color: #f0f0f0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+      padding: 40px 20px;
+    }
+    .demo-title {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+    }
+    .demo-group { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+    .demo-group-label { font-size: 10px; letter-spacing: 0.1em; color: rgba(255,255,255,0.2); text-transform: uppercase; }
+    .demo-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+
+    .btn-shine {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 32px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #fff;
+      background: linear-gradient(135deg, #7c3aed, #5b21b6);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-shine::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.35),
+        transparent
+      );
+      transform: skewX(-20deg);
+      transition: left 0.5s ease;
+    }
+
+    .btn-shine:hover::before {
+      left: 160%;
+    }
+
+    .btn-shine:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(124, 58, 237, 0.4);
+    }
+
+    .btn-shine--cyan {
+      background: linear-gradient(135deg, #0891b2, #06b6d4);
+    }
+    .btn-shine--cyan:hover {
+      box-shadow: 0 8px 24px rgba(6, 182, 212, 0.4);
+    }
+
+    .btn-shine--pink {
+      background: linear-gradient(135deg, #be185d, #ec4899);
+    }
+    .btn-shine--pink:hover {
+      box-shadow: 0 8px 24px rgba(236, 72, 153, 0.4);
+    }
+
+    .btn-shine--gold {
+      background: linear-gradient(135deg, #b45309, #f59e0b);
+    }
+    .btn-shine--gold:hover {
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.4);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn-shine::before { transition: none; }
+      .btn-shine { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <p class="demo-title">Shine Sweep Button — 光がスライド</p>
+
+  <div class="demo-group">
+    <p class="demo-group-label">Hover to shine</p>
+    <div class="demo-row">
+      <a href="#" class="btn-shine">Get Started</a>
+      <a href="#" class="btn-shine btn-shine--cyan">Learn More</a>
+      <a href="#" class="btn-shine btn-shine--pink">Subscribe</a>
+      <a href="#" class="btn-shine btn-shine--gold">Premium</a>
+    </div>
+  </div>
+</body>
+</html>

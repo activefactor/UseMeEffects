@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; frame-src 'self';">
+  <title>Preview: Elastic Button</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, "Segoe UI", sans-serif;
+      background: #060614;
+      color: #f0f0f0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+      padding: 40px 20px;
+    }
+    .demo-title { font-size: 11px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.3); }
+    .demo-group { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+    .demo-group-label { font-size: 10px; letter-spacing: 0.1em; color: rgba(255,255,255,0.2); text-transform: uppercase; }
+    .demo-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+
+    .btn-elastic {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 32px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #fff;
+      background: #7c3aed;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.1s ease;
+    }
+
+    .btn-elastic:hover {
+      animation: elastic-bounce 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+
+    .btn-elastic:active {
+      transform: scale(0.92);
+    }
+
+    @keyframes elastic-bounce {
+      0%   { transform: scale(1); }
+      15%  { transform: scale(1.12, 0.9); }
+      30%  { transform: scale(0.92, 1.1); }
+      45%  { transform: scale(1.06, 0.95); }
+      60%  { transform: scale(0.97, 1.03); }
+      75%  { transform: scale(1.02, 0.98); }
+      100% { transform: scale(1); }
+    }
+
+    .btn-elastic--cyan { background: #0891b2; }
+    .btn-elastic--green { background: #059669; }
+    .btn-elastic--outline {
+      background: transparent;
+      border: 2px solid #7c3aed;
+      color: #a78bfa;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn-elastic:hover { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <p class="demo-title">Elastic Button — 弾力のあるバウンス</p>
+
+  <div class="demo-group">
+    <p class="demo-group-label">Hover to bounce</p>
+    <div class="demo-row">
+      <a href="#" class="btn-elastic">Bounce</a>
+      <a href="#" class="btn-elastic btn-elastic--cyan">Spring</a>
+      <a href="#" class="btn-elastic btn-elastic--green">Elastic</a>
+      <a href="#" class="btn-elastic btn-elastic--outline">Jelly</a>
+    </div>
+  </div>
+</body>
+</html>

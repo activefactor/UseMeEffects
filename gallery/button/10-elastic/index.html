@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ホバーでゼリーのように弾力感のあるバウンスアニメーションボタン。Pure CSS。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src 'self';">
+  <title>Elastic Button — Button Gallery — UseMe Effects</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../src/assets/css/base.css">
+  <link rel="stylesheet" href="../../../src/assets/css/layout.css">
+  <link rel="stylesheet" href="../../../src/assets/css/components.css">
+  <link rel="stylesheet" href="../../../src/assets/css/gallery.css">
+</head>
+<body>
+<div class="site-wrapper">
+  <header class="site-header" role="banner">
+    <div class="container"><div class="header-inner">
+      <a href="../../../index.html" class="logo" aria-label="UseMe Effects トップへ"><span class="logo__mark" aria-hidden="true">W</span><span>UseMe Effects</span></a>
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <ul class="site-nav__list" role="list">
+          <li><a href="../../../gallery/header/index.html" class="nav-link">Header</a></li>
+          <li><a href="../../../gallery/button/index.html" class="nav-link">Button</a></li>
+          <li><a href="../../../gallery/footer/index.html" class="nav-link">Footer</a></li>
+          <li><a href="../../../gallery/scroll/index.html" class="nav-link">Scroll</a></li>
+          <li><a href="../../../gallery/loading/index.html" class="nav-link">Loading</a></li>
+          <li><a href="../../../gallery/background/index.html" class="nav-link">Background</a></li>
+          <li><a href="../../../gallery/video/index.html" class="nav-link">Video</a></li>
+        </ul>
+        <button class="hamburger" aria-label="メニューを開く" aria-expanded="false"><span class="hamburger__line" aria-hidden="true"></span><span class="hamburger__line" aria-hidden="true"></span><span class="hamburger__line" aria-hidden="true"></span></button>
+      </nav>
+    </div></div>
+  </header>
+  <main class="site-main" id="main-content">
+    <div class="container"><div class="sample-page">
+      <nav class="breadcrumb" aria-label="パンくずリスト">
+        <a href="../../../index.html" class="breadcrumb__item">Top</a><span class="breadcrumb__separator" aria-hidden="true">/</span>
+        <a href="../index.html" class="breadcrumb__item">Button</a><span class="breadcrumb__separator" aria-hidden="true">/</span>
+        <span class="breadcrumb__item breadcrumb__item--current">Elastic Button</span>
+      </nav>
+      <div class="sample-header">
+        <div class="sample-header__tags">
+          <span class="tag tag--cyan">CSS</span><span class="tag">@keyframes</span><span class="tag">scale</span><span class="tag">Bounce</span>
+        </div>
+        <h1 class="sample-header__title">Elastic Button</h1>
+        <p class="sample-header__description">
+          ホバー時にゼリーのように弾力感のある変形アニメーション。
+          <code style="font-family:monospace;color:#a78bfa;">@keyframes</code> で X/Y 方向の <code style="font-family:monospace;color:#a78bfa;">scale</code> を交互に変化させ、
+          物理的なバウンス感を演出。Pure CSS のみ。
+        </p>
+      </div>
+      <div class="demo-section">
+        <p class="demo-section__label" aria-hidden="true">Live Preview</p>
+        <div class="demo-frame"><iframe src="preview.html" title="Elastic Button デモ" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+      </div>
+      <div class="code-section">
+        <h2 class="code-section__title">コード</h2>
+        <div class="code-tabs" data-tabs>
+          <div class="code-tabs__list" role="tablist">
+            <button class="code-tabs__btn is-active" role="tab" aria-selected="true" data-tab="html">HTML</button>
+            <button class="code-tabs__btn" role="tab" aria-selected="false" data-tab="css">CSS</button>
+          </div>
+          <div class="code-tabs__panel is-active" data-panel="html">
+            <div class="code-block"><button class="code-copy-btn" type="button">コピー</button>
+<pre><code>&lt;a href="#" class="btn-elastic"&gt;Bounce&lt;/a&gt;</code></pre>
+            </div>
+          </div>
+          <div class="code-tabs__panel" data-panel="css">
+            <div class="code-block"><button class="code-copy-btn" type="button">コピー</button>
+<pre><code>.btn-elastic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 32px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fff;
+  background: #7c3aed;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.1s ease;
+}
+
+.btn-elastic:hover {
+  animation: elastic-bounce 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+.btn-elastic:active {
+  transform: scale(0.92);
+}
+
+@keyframes elastic-bounce {
+  0%   { transform: scale(1); }
+  15%  { transform: scale(1.12, 0.9); }
+  30%  { transform: scale(0.92, 1.1); }
+  45%  { transform: scale(1.06, 0.95); }
+  60%  { transform: scale(0.97, 1.03); }
+  75%  { transform: scale(1.02, 0.98); }
+  100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-elastic:hover { animation: none; }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="library-section">
+        <h2 class="library-section__title"><span aria-hidden="true">📦</span> 使用ライブラリ</h2>
+        <p class="library-none">外部ライブラリ不要。Pure CSS のみで動作します。</p>
+      </div>
+      <div class="install-section">
+        <h2 class="install-section__title">設置方法</h2>
+        <ol class="install-steps">
+          <li class="install-step"><div class="install-step__number" aria-hidden="true">1</div><div class="install-step__body"><p class="install-step__title">HTMLをコピーする</p><p class="install-step__text">任意の要素に <code style="font-family:monospace;font-size:0.85em;color:#a78bfa;">btn-elastic</code> クラスを付与します。</p></div></li>
+          <li class="install-step"><div class="install-step__number" aria-hidden="true">2</div><div class="install-step__body"><p class="install-step__title">CSSをコピーする</p><p class="install-step__text">アニメーション時間は <code style="font-family:monospace;font-size:0.85em;color:#a78bfa;">0.5s</code> を変えて調整できます。短くするとスナッピーな印象になります。</p></div></li>
+          <li class="install-step"><div class="install-step__number" aria-hidden="true">3</div><div class="install-step__body"><p class="install-step__title">弾力の調整</p><p class="install-step__text">各 keyframe の scale 値（例: 1.12, 0.9）を変えてバウンスの強さを調整できます。</p></div></li>
+        </ol>
+      </div>
+      <nav class="sample-nav" aria-label="前後のエフェクト">
+        <a href="../09-shine-sweep/index.html" class="sample-nav__link"><span class="sample-nav__label">← 前のエフェクト</span><span class="sample-nav__title">Shine Sweep Button</span></a>
+        <a href="../11-split-text/index.html" class="sample-nav__link" style="text-align:right;"><span class="sample-nav__label">次のエフェクト →</span><span class="sample-nav__title">Split Text Button</span></a>
+      </nav>
+    </div></div>
+  </main>
+  <footer class="site-footer" role="contentinfo"><div class="container"><div class="footer-inner">
+    <span class="footer-logo">UseMe Effects</span>
+    <nav class="footer-links" aria-label="フッターナビゲーション"><a href="../../../index.html" class="footer-link">Top</a><a href="../index.html" class="footer-link">Button Gallery</a></nav>
+    <p class="footer-copy">&copy; <span class="js-year"></span> UseMe Effects.</p>
+  </div></div></footer>
+</div>
+<script src="../../../src/assets/js/main.js"></script>
+<script>
+  document.querySelectorAll('.js-year').forEach(function(el){ el.textContent = new Date().getFullYear(); });
+  document.querySelectorAll('[data-tabs]').forEach(function(tabs) {
+    const btns = tabs.querySelectorAll('.code-tabs__btn');
+    const panels = tabs.querySelectorAll('.code-tabs__panel');
+    btns.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        const target = btn.getAttribute('data-tab');
+        btns.forEach(function(b){ b.classList.remove('is-active'); b.setAttribute('aria-selected','false'); });
+        panels.forEach(function(p){ p.classList.remove('is-active'); });
+        btn.classList.add('is-active'); btn.setAttribute('aria-selected','true');
+        tabs.querySelector('[data-panel="'+target+'"]').classList.add('is-active');
+      });
+    });
+  });
+</script>
+</body>
+</html>

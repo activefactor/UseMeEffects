@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; frame-src 'self';">
+  <title>Preview: Particle Burst Button</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, "Segoe UI", sans-serif;
+      background: #060614;
+      color: #f0f0f0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+      padding: 40px 20px;
+    }
+    .demo-title { font-size: 11px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.3); }
+    .demo-group { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+    .demo-group-label { font-size: 10px; letter-spacing: 0.1em; color: rgba(255,255,255,0.2); text-transform: uppercase; }
+    .demo-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
+
+    .btn-particle {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 32px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #fff;
+      background: linear-gradient(135deg, #7c3aed, #5b21b6);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      overflow: visible;
+      transition: transform 0.1s ease;
+    }
+
+    .btn-particle:active {
+      transform: scale(0.96);
+    }
+
+    .particle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: burst 0.6s ease-out forwards;
+    }
+
+    @keyframes burst {
+      0%   { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .particle { animation: none; display: none; }
+    }
+  </style>
+</head>
+<body>
+  <p class="demo-title">Particle Burst Button — クリックでパーティクル爆発</p>
+
+  <div class="demo-group">
+    <p class="demo-group-label">Click to burst</p>
+    <div class="demo-row">
+      <button class="btn-particle" id="btn1">Click Me!</button>
+      <button class="btn-particle" style="background:linear-gradient(135deg,#0891b2,#06b6d4);" id="btn2">Burst!</button>
+    </div>
+  </div>
+
+  <script>
+    var colors = ['#a78bfa','#67e8f9','#f9a8d4','#fde68a','#6ee7b7','#fff'];
+
+    function burst(btn, e) {
+      var rect = btn.getBoundingClientRect();
+      var cx = e.clientX - rect.left;
+      var cy = e.clientY - rect.top;
+      for (var i = 0; i < 12; i++) {
+        var p = document.createElement('span');
+        p.className = 'particle';
+        var angle = (i / 12) * 360;
+        var dist = 40 + Math.random() * 30;
+        var rad = angle * Math.PI / 180;
+        var tx = Math.cos(rad) * dist;
+        var ty = Math.sin(rad) * dist;
+        p.style.left = cx + 'px';
+        p.style.top  = cy + 'px';
+        p.style.setProperty('--tx', tx + 'px');
+        p.style.setProperty('--ty', ty + 'px');
+        p.style.background = colors[i % colors.length];
+        btn.appendChild(p);
+        p.addEventListener('animationend', function() { this.remove(); });
+      }
+    }
+
+    document.querySelectorAll('.btn-particle').forEach(function(btn) {
+      btn.addEventListener('click', function(e) { burst(btn, e); });
+    });
+  </script>
+</body>
+</html>
